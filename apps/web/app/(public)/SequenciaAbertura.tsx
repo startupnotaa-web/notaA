@@ -64,7 +64,7 @@ export function SequenciaAbertura({
         aoCarregar?.();
       };
       imagem.onerror = () => carregando.delete(indice);
-      imagem.src = `/images/aardvark-sequence/frame_${String(indice).padStart(3, '0')}.webp`;
+      imagem.src = `/images/notaa-sequence/frame_${String(indice).padStart(3, '0')}.webp`;
     };
 
     const processarFila = () => {

@@ -90,16 +90,21 @@ export default function Home() {
               <div className={styles.clubHeroInner}>
                 <div className={styles.clubHeroContent}>
                   <div className={styles.clubHeroCopy}>
-                    <h1 className={styles.clubHeroTitle}>Unbox stories worth talking about</h1>
+                    <h1 className={styles.clubHeroTitle}>
+                      <span>Aprenda.</span>
+                      <span>Ensine.</span>
+                      <span>Transforme.</span>
+                    </h1>
                     <p className={styles.clubHeroParagraph}>
-                      Join the book club that’s anything but traditional. Choose up to 3 new reads every month, delivered to your door. Then dive into the stories, and the conversations.
+                      Trilhas para o ENEM, ferramentas para professores e gestão escolar: cada
+                      etapa da aprendizagem em um só lugar.
                     </p>
                   </div>
-                  <a className={styles.clubHeroAction} href="https://app.aardvarkbookclub.com/books" target="_blank" rel="noreferrer">
+                  <Link className={styles.clubHeroAction} href="#ambientes">
                     <span className={styles.clubButtonTextWrap}>
                       <span className={styles.clubButtonBg} />
                       <span className={styles.clubButtonTextOuter}>
-                        <span className={styles.clubButtonText}>Log-in / Sign-up now</span>
+                        <span className={styles.clubButtonText}>Escolha seu ambiente</span>
                       </span>
                     </span>
                     <span className={styles.clubButtonIconWrap}>
@@ -110,22 +115,19 @@ export default function Home() {
                         </svg>
                       </span>
                     </span>
-                  </a>
+                  </Link>
                   <div className={styles.clubHeroTextWrap}>
                     <div className={styles.clubHeroTextOuter}>
-                      <p className={styles.clubHeroNote}>Shipping to the USA &amp; Canada</p>
+                      <p className={styles.clubHeroNote}>Do ENEM à gestão escolar.</p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <div className={styles.clubHeroMark}>
-              <a href="https://app.aardvarkbookclub.com/books" aria-label="Show Sign up">
-                <svg viewBox="0 0 80 80" aria-hidden="true">
-                  <path fill="currentColor" d="m53.332 55.909-9.81-22.05c1.253-3.071 4.434-12.573 1.132-24.425a.845.845 0 0 0-.602-.6.82.82 0 0 0-.82.24c-.096.12-2.651 2.711-4.507 6.19-2.58 4.799-2.531 8.854.12 11.78 2.917 3.192 3.062 5.423 2.893 6.431l-.555.048c-.988-2.111-4.29-8.062-12.51-13.82a.734.734 0 0 0-.698-.072c-.242.096-.386.336-.41.576-.314 3.839.723 11.3 6.893 12.212 3.881.576 5.183 1.68 5.593 2.136-.121.816-.41 1.871-.989 3.239l-7.28 16.651h-.023a1.456 1.456 0 0 1-.12.288l-.097.192c-1.157 2.471-5.327 6.766-6.99 8.446-.41.431-.7.72-.796.84-.096.12-.385.575.169 1.175.771.84 3.182 1.895 4.315 1.104.337-.24.53-.48.747-.768.627-.816 4.001-4.559 9.424-9.261 0 0 1.76-2.184 4.435-2.52h1.616c1.205 0 2.169.288 2.723 1.512l.892 2.04c.844 1.943.844 2.998-2 3.454v1.296h11.642v-1.248c-2.363-.432-2.869-1.727-4.387-5.086Zm-13.233-7.27a2.284 2.284 0 0 1-2.29-2.28 2.284 2.284 0 0 1 2.29-2.279 2.284 2.284 0 0 1 2.29 2.28c0 1.247-1.037 2.279-2.29 2.279Z" />
-                  <path fill="currentColor" fillRule="evenodd" d="M40.922 0C63.522 0 80 18.401 80 41.1 80 63.8 63.522 80 40.922 80S0 63.8 0 41.1C0 18.402 18.321 0 40.922 0Zm22.857 15.697c-13.817-13.474-36.234-13.754-49.77 0C.473 29.45 2.035 50.379 15.852 63.853 29.67 77.327 52.823 79.81 66.36 66.055c13.537-13.754 11.237-36.884-2.58-50.358Z" clipRule="evenodd" />
-                </svg>
-              </a>
+              <Link href="/cadastro" aria-label="Criar conta na Nota A">
+                <NotaASimbolo className={styles.clubHeroLogo} />
+              </Link>
             </div>
             <FundoAbertura className={styles.clubHeroBackdrop} />
             <SequenciaAbertura
