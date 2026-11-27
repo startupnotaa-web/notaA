@@ -1741,7 +1741,7 @@
   width: 100%;
   height: 87.5em;
   clip-path: inset(0% round 0 0 10em 10em);
-  background: #e2e5f5;
+  background: #4c87ff;
   font-size: clamp(8px, 0.833333vw, 16px);
 }
 
@@ -1756,7 +1756,7 @@
   height: auto;
   align-items: flex-start;
   justify-content: flex-start;
-  color: #b9d9eb;
+  color: #14a3ea;
   pointer-events: none;
 }
 
@@ -1861,7 +1861,7 @@
 .clubHeroNote {
   max-width: 9ch;
   margin: 0;
-  color: var(--primary);
+  color: #fff;
   font-family: "Segoe Script", "Bradley Hand", cursive;
   font-size: 2em;
   font-weight: 400;
@@ -1942,7 +1942,7 @@
   .notaMobileActions { display: flex; gap: 0.5rem; margin-top: 0.35rem; padding: 0.45rem 0.25rem 0.1rem; border-top: 1px solid rgb(22 25 63 / 10%); }
   .notaMobileLogin { display: inline-flex; min-height: 2.75rem; flex: 1; align-items: center; justify-content: center; border-radius: 999px; color: var(--home-navy); font-weight: 650; text-decoration: none; }
   .notaMobileActions .notaSignup { flex: 1; }
-  .clubHero { height: 87.5em; background: #e2e5f5; font-size: clamp(12px, 4vw, 16px); }
+  .clubHero { height: 87.5em; background: #4c87ff; font-size: clamp(12px, 4vw, 16px); }
   .clubHeroContainer { padding-inline: 1.25em; }
   .clubHeroContent { margin-left: 0; padding-top: 12.25em; }
   .clubHeroCopy { gap: 1em; }
