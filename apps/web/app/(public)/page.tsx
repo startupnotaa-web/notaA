@@ -28,7 +28,7 @@ const AMBIENTES = [
   {
     href: '/aluno',
     nome: 'Aluno',
-    texto: 'Prepare-se para o ENEM com trilhas, simulados e correção de redação.',
+    texto: 'Trilhas, simulados e redação para o ENEM.',
     acao: 'Explorar estudos',
     corCaderno: 'Azul',
     descricao: 'Monte sua trilha de estudos, faça simulados e acompanhe sua nota estimada do ENEM.',
@@ -36,7 +36,7 @@ const AMBIENTES = [
   {
     href: '/professores',
     nome: 'Professor',
-    texto: 'Organize suas turmas e acompanhe o progresso de cada aluno.',
+    texto: 'Suas turmas e cada avanço, mais perto.',
     acao: 'Conhecer o painel',
     corCaderno: 'Amarelo',
     descricao: 'Organize suas aulas e turmas e acompanhe o progresso dos alunos em um painel.',
@@ -44,7 +44,7 @@ const AMBIENTES = [
   {
     href: '/escola',
     nome: 'Escola',
-    texto: 'Acompanhe frequência, calcule médias e organize boletins.',
+    texto: 'Frequência, médias e boletins em um só lugar.',
     acao: 'Ver gestão escolar',
     corCaderno: 'Branco',
     descricao: 'Gerencie boletins e frequência e importe as planilhas da secretaria.',
@@ -52,7 +52,7 @@ const AMBIENTES = [
   {
     href: '/faculdade',
     nome: 'Faculdade',
-    texto: 'Conheça o ambiente em preparação para o ENADE.',
+    texto: 'Um novo caminho de preparação para o ENADE.',
     acao: 'Ver o que vem aí',
     corCaderno: 'Rosa',
     descricao:
@@ -61,6 +61,13 @@ const AMBIENTES = [
 ];
 
 const LARGURA = 'mx-auto w-full max-w-landing px-5 md:px-10';
+const PILARES = [
+  { nome: 'Curiosidade que move.', texto: 'Toda descoberta começa com uma pergunta.', numero: '01' },
+  { nome: 'Prática que ensina.', texto: 'Tentar, errar, entender e tentar de novo.', numero: '02' },
+  { nome: 'Progresso que aparece.', texto: 'Pequenas conquistas também são grandes passos.', numero: '03' },
+  { nome: 'Educação que conecta.', texto: 'Aprender ganha força quando a gente caminha junto.', numero: '04' },
+];
+
 const TITULO = 'font-display text-[clamp(2rem,4.5vw,4rem)] font-bold leading-[1.08] tracking-tight';
 
 function CaixaHome() {
@@ -177,28 +184,30 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="ambientes" aria-labelledby="amb" className={styles.paths}>
-            <h2 id="amb">Qual é o seu ambiente?</h2>
+          <section id="possibilidades" aria-labelledby="amb" className={styles.paths}>
+            <div className={styles.pathsIntro}>
+              <p className={styles.pathsEyebrow}>O QUE NOS MOVE</p>
+              <h2 id="amb">Aprender é só <span>o começo.</span></h2>
+              <p className={styles.pathsDescription}>Quatro ideias que dão sentido a cada experiência na Nota A.</p>
+            </div>
             <ul className={styles.bands}>
-              {AMBIENTES.map(({ href, nome, texto, acao }) => (
-                <li key={href}>
-                  <Link href={href} className={`${styles.band} ${FOCO}`}>
+              {PILARES.map(({ nome, texto, numero }) => (
+                <li key={numero}>
+                  <div className={`${styles.band} ${styles.bandManifesto}`}>
                     <div className={styles.bandCopy}>
                       <strong>{nome}</strong>
                       <span>{texto}</span>
                     </div>
-                    <span className={styles.bandAction}>
-                      {acao} <ArrowUpRight aria-hidden="true" />
-                    </span>
-                  </Link>
+                    <span className={styles.bandNumber} aria-hidden="true">{numero}</span>
+                  </div>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section id="como-funciona" aria-labelledby="como-titulo" className={styles.guide}>
+          <section id="ambientes" aria-labelledby="como-titulo" className={styles.guide}>
             <div className={LARGURA}>
-              <div className={styles.guidePanel}>
+              <div id="como-funciona" className={styles.guidePanel}>
                 <div className={styles.guideBackdrop} aria-hidden="true">
                   <i />
                   <i />
@@ -206,7 +215,7 @@ export default function Home() {
                 </div>
                 <div className={styles.guideIntro}>
                   <h2 id="como-titulo" className={TITULO}>
-                    Como funciona
+                    Encontre seu ambiente
                   </h2>
                   <p>Escolha seu ambiente para ver o que você pode fazer no NotaA.</p>
                 </div>
