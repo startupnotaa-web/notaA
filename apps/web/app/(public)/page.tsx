@@ -13,6 +13,7 @@ import styles from './home.module.css';
 import { CartoesHome } from './CartoesHome';
 import { RolagemLenis } from './RolagemLenis';
 import { ConexoesHome } from './ConexoesHome';
+import { FaqEstavel } from './FaqEstavel';
 
 // A CSP com nonce exige HTML gerado por requisição.
 export const dynamic = 'force-dynamic';
@@ -290,8 +291,8 @@ export default function Home() {
               <h2 id="perguntas-titulo" className="font-display">
                 Perguntas frequentes
               </h2>
-              <div className={styles.faqList}>
-                <details>
+              <FaqEstavel>
+                <details name="notaa-perguntas">
                   <summary className={FOCO}>Qual ambiente do NotaA é para mim?</summary>
                   <p>
                     Escolha Aluno para estudar para o ENEM, Professor para acompanhar turmas ou
@@ -299,21 +300,21 @@ export default function Home() {
                     ENADE.
                   </p>
                 </details>
-                <details>
+                <details name="notaa-perguntas">
                   <summary className={FOCO}>Posso estudar para o ENEM pelo NotaA?</summary>
                   <p>
                     Sim. No <Link href="/aluno">ambiente do aluno</Link> você encontra trilhas de
                     estudo, simulados e uma estimativa de nota.
                   </p>
                 </details>
-                <details>
+                <details name="notaa-perguntas">
                   <summary className={FOCO}>Como conhecer o NotaA para minha escola?</summary>
                   <p>
                     Veja os recursos do <Link href="/escola">ambiente da escola</Link> ou{' '}
                     <a href="#contato">entre em contato</a> para conversar com a equipe.
                   </p>
                 </details>
-              </div>
+              </FaqEstavel>
               <a href="#contato" className={`${styles.faqAction} ${BOTAO_HOME.primario} gap-2`}>
                 Fale com a gente <ArrowUpRight size={18} aria-hidden="true" />
               </a>

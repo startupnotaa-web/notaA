@@ -13,7 +13,7 @@ const IDEIAS = [
 ];
 
 interface Movimento { kill: () => void }
-interface Arrastavel { kill: () => void; applyBounds: () => void; update: () => void }
+interface Arrastavel { kill: () => void; applyBounds: () => void; update: () => void; endDrag: () => void }
 interface Motor {
   registerPlugin: (plugin: object) => void;
   context: (setup: () => void, scope: HTMLElement) => { revert: () => void };
@@ -68,7 +68,7 @@ export function ConexoesHome() {
     let entrada: { revert: () => void } | undefined;
     let visivel = false;
     let entrou = false;
-    let animarEntrada = () => undefined as void;
+    let animarEntrada: () => void = () => {};
     let arrastaveis: Arrastavel[] = [];
     const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -119,12 +119,15 @@ export function ConexoesHome() {
           type: 'x,y', bounds: palco, edgeResistance: 0.9, dragResistance: 0.08,
           dragClickables: true, minimumMovement: 8, zIndexBoost: false,
           cursor: 'grab', activeCursor: 'grabbing',
+          onPress: () => { gsap.killTweensOf(nos); arrastaveis.forEach((item) => item.update()); },
           onDragStart: () => { setAtiva(indice); no.dataset.dragging = 'true'; },
           onDrag: agendarLinhas,
           onDragEnd: () => { delete no.dataset.dragging; agendarLinhas(); },
         }));
       }, secao);
       restaurarRef.current = () => {
+        arrastaveis.forEach((item) => item.endDrag());
+        nos.forEach((no) => { delete no.dataset.dragging; });
         gsap.killTweensOf(nos);
         gsap.to(nos, { x: 0, y: 0, duration: movimentoReduzido.matches ? 0 : 0.8,
           ease: 'power3.out', onUpdate: agendarLinhas,

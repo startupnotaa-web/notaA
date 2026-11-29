@@ -1242,14 +1242,20 @@
 
 .faqList {
   display: grid;
+  align-content: start;
+  min-height: var(--faq-reserved-height, 324px);
+  overflow-anchor: none;
   max-width: 48rem;
   margin: auto;
   gap: 8px;
 }
 
 .faqList details {
+  min-width: 0;
   border-radius: 20px;
+  overflow: clip;
   background: color-mix(in srgb, var(--brand-cyan) 10%, var(--surface));
+  transition: background-color 180ms ease;
 }
 
 .faqList summary {
@@ -1260,10 +1266,19 @@
   min-height: clamp(58px, 6vw, 76px);
   padding: 12px clamp(16px, 2.3vw, 28px);
   font-size: clamp(1rem, 1.65vw, 1.3rem);
-  border-radius: inherit;
+  border-radius: 20px;
   cursor: pointer;
   font-weight: 700;
   list-style: none;
+  line-height: 1.4;
+}
+
+.faqList summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.faqList details[open] > summary {
+  border-radius: 20px 20px 0 0;
 }
 
 .faqList summary::-webkit-details-marker {
@@ -1275,6 +1290,8 @@
   color: var(--ink);
   font-size: 24px;
   line-height: 1;
+  flex: 0 0 24px;
+  text-align: center;
 }
 
 .faqList details[open] summary::after {
@@ -1282,7 +1299,11 @@
 }
 
 .faqList details p {
-  padding: 0 18px 16px;
+  margin: 0;
+  padding: 0 clamp(16px, 2.3vw, 28px) 22px;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .faqList details a {
@@ -1519,7 +1540,7 @@
   margin: 20px auto 0;
 }
 
-.faqList summary:hover {
+.faqList details:hover {
   background: color-mix(in srgb, var(--brand-cyan) 16%, var(--surface));
 }
 
