@@ -915,27 +915,12 @@
       view-timeline-name: --home-ribbon;
     }
 
-    .scrollRibbon {
-      animation: ribbon-drift linear both;
-      animation-timeline: --home-ribbon;
-      animation-range: entry 0% exit 100%;
-    }
-
     .scrollRibbon path {
       stroke-dasharray: 1;
       animation: ribbon-unroll linear both;
       animation-timeline: --home-ribbon;
       animation-range: entry 0% cover 75%;
     }
-  }
-}
-
-@keyframes ribbon-drift {
-  from {
-    transform: translate(-4%, -10%) rotate(-3deg);
-  }
-  to {
-    transform: translate(2%, 10%) rotate(2deg);
   }
 }
 
