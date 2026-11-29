@@ -50,6 +50,7 @@ export function CabecalhoAbertura() {
   return (
     <header
       ref={headerRef}
+      data-menu-aberto={menuAberto}
       className={`${styles.notaHeader} ${navbarRecolhida ? styles.notaHeaderHidden : ''}`}
     >
       <div className={styles.notaHeaderInner}>
