@@ -14,24 +14,93 @@ export function MapaHome() {
   const mapa = useRef<SVGSVGElement>(null);
   const [visivel, setVisivel] = useState(false);
 
+  const foco = useRef<SVGCircleElement>(null);
+  const luz = useRef<SVGGElement>(null);
+
   useEffect(() => {
     const elemento = mapa.current;
-    if (!elemento || !('IntersectionObserver' in window)) return;
+    if (!elemento) return;
+    if (!('IntersectionObserver' in window)) { setVisivel(true); return; }
     const observador = new IntersectionObserver(([entrada]) => {
-      if (!entrada?.isIntersecting) return;
-      setVisivel(true);
-      observador.disconnect();
+      setVisivel(Boolean(entrada?.isIntersecting));
     });
     observador.observe(elemento);
     return () => observador.disconnect();
   }, []);
 
+  useEffect(() => {
+    const elemento = mapa.current;
+    if (!elemento) return;
+    const movimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let toque: ReturnType<typeof setTimeout> | undefined;
+    let x = 0, y = 0;
+    const atualizar = () => {
+      frame = 0;
+      const matriz = elemento.getScreenCTM();
+      if (!matriz || movimento.matches) return;
+      const ponto = new DOMPoint(x, y).matrixTransform(matriz.inverse());
+      foco.current?.setAttribute('cx', String(ponto.x));
+      foco.current?.setAttribute('cy', String(ponto.y));
+      luz.current?.setAttribute('data-active', 'true');
+    };
+    const mover = (evento: PointerEvent) => {
+      x = evento.clientX; y = evento.clientY;
+      if (!frame) frame = requestAnimationFrame(atualizar);
+    };
+    const sair = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      luz.current?.setAttribute('data-active', 'false');
+    };
+    const tocar = (evento: PointerEvent) => {
+      mover(evento);
+      if (evento.pointerType !== 'mouse') {
+        clearTimeout(toque);
+        toque = setTimeout(sair, 1100);
+      }
+    };
+    elemento.addEventListener('pointermove', mover, { passive: true });
+    elemento.addEventListener('pointerdown', tocar, { passive: true });
+    elemento.addEventListener('pointerleave', sair);
+    movimento.addEventListener('change', sair);
+    return () => {
+      sair(); clearTimeout(toque);
+      elemento.removeEventListener('pointermove', mover);
+      elemento.removeEventListener('pointerdown', tocar);
+      elemento.removeEventListener('pointerleave', sair);
+      movimento.removeEventListener('change', sair);
+    };
+  }, []);
+
   return (
-    <svg ref={mapa} className={styles.signalMap} viewBox="0 0 400 320" aria-hidden="true">
+    <svg ref={mapa} className={styles.signalMap} data-visible={visivel} viewBox="0 0 400 320" aria-hidden="true">
       <defs>
         <pattern id={`${id}-pontos`} width="6" height="6" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r=".65" fill="var(--home-lavender-end)" />
         </pattern>
+        <pattern id={`${id}-pontos-luz`} width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.05" fill="#eee8ff" />
+        </pattern>
+        <clipPath id={`${id}-contorno`}><path d={BRASIL} /></clipPath>
+        <radialGradient id={`${id}-foco-gradiente`}>
+          <stop stopColor="white" />
+          <stop offset=".4" stopColor="white" stopOpacity=".85" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-onda-gradiente`}>
+          <stop offset=".55" stopColor="white" stopOpacity="0" />
+          <stop offset=".8" stopColor="white" stopOpacity=".85" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`${id}-foco`} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="320">
+          <circle ref={foco} cx="278" cy="146" r="48" fill={`url(#${id}-foco-gradiente)`} />
+        </mask>
+        <mask id={`${id}-ondas`} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="320">
+          <circle cx="248" cy="151" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} />
+          <circle cx="125" cy="92" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} style={{ animationDelay: '-2.5s' }} />
+          <circle cx="202" cy="218" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} style={{ animationDelay: '-5s' }} />
+        </mask>
         <radialGradient id={`${id}-halo`}>
           <stop stopColor="var(--surface)" />
           <stop offset=".11" stopColor="var(--home-lavender)" />
@@ -54,9 +123,15 @@ export function MapaHome() {
         strokeDasharray="1 3"
         strokeLinecap="round"
       />
+      <g clipPath={`url(#${id}-contorno)`} pointerEvents="none">
+        <path d={BRASIL} fill={`url(#${id}-pontos-luz)`} mask={`url(#${id}-ondas)`} />
+        <g ref={luz} className={styles.signalPointer} data-active="false">
+          <path d={BRASIL} fill={`url(#${id}-pontos-luz)`} mask={`url(#${id}-foco)`} />
+        </g>
+      </g>
       <path d={TRAJETORIA} fill="none" stroke={`url(#${id}-trilha)`} strokeWidth="1.6" />
       {visivel && <path d={TRAJETORIA} pathLength="1" fill="none" className={styles.signalPulse} />}
-      <circle cx="278.2" cy="146.0" r="32" fill={`url(#${id}-halo)`} />
+      <circle className={styles.signalBeacon} cx="278.2" cy="146.0" r="32" fill={`url(#${id}-halo)`} />
       <circle cx="278.2" cy="146.0" r="2.7" fill="var(--surface)" />
     </svg>
   );
