@@ -16,6 +16,34 @@ export function CabecalhoAbertura() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [navbarRecolhida, setNavbarRecolhida] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuAberto) return;
+    function fecharComEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setMenuAberto(false);
+        menuToggleRef.current?.focus();
+      }
+    }
+    function fecharAoClicarFora(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuAberto(false);
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 761px)');
+    function fecharNoDesktop() {
+      if (desktop.matches) setMenuAberto(false);
+    }
+    document.addEventListener('keydown', fecharComEscape);
+    document.addEventListener('pointerdown', fecharAoClicarFora);
+    desktop.addEventListener('change', fecharNoDesktop);
+    return () => {
+      document.removeEventListener('keydown', fecharComEscape);
+      document.removeEventListener('pointerdown', fecharAoClicarFora);
+      desktop.removeEventListener('change', fecharNoDesktop);
+    };
+  }, [menuAberto]);
 
   useEffect(() => {
     let ultimaPosicao = window.scrollY;
@@ -24,6 +52,9 @@ export function CabecalhoAbertura() {
     function acompanharRolagem() {
       const posicaoAtual = window.scrollY;
       const deslocamento = posicaoAtual - ultimaPosicao;
+      if (Math.sign(deslocamento) !== Math.sign(deslocamentoAcumulado)) {
+        deslocamentoAcumulado = 0;
+      }
 
       if (menuAberto || posicaoAtual < 96 || headerRef.current?.contains(document.activeElement)) {
         setNavbarRecolhida(false);
@@ -73,6 +104,7 @@ export function CabecalhoAbertura() {
         </div>
 
         <button
+          ref={menuToggleRef}
           className={styles.notaMenuToggle}
           type="button"
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}

@@ -163,7 +163,7 @@ export default function Home() {
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-            <p className={styles.ribbonCallout}>Discover hidden gems and buzzy new releases</p>
+            <p className={styles.ribbonCallout}>Seu próximo passo começa aqui.</p>
             <div className={`${LARGURA} ${styles.ribbonContent}`}>
               <h2 id="manifesto" className={TITULO}>
                 De quem aprende

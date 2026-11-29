@@ -35,6 +35,7 @@ function useAnimacaoFundo(ref: RefObject<SVGSVGElement | null>) {
     };
 
     const observador = new IntersectionObserver(([entrada]) => {
+      if (!entrada) return;
       if (entrada.isIntersecting) {
         iniciar();
         animacoes.forEach((animacao) => animacao.play());

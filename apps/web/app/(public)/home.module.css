@@ -944,7 +944,7 @@
     position: fixed;
     inset: 0;
     isolation: isolate;
-    z-index: 90;
+    z-index: 1100;
     display: grid;
     place-items: center;
     overflow: clip;
@@ -1916,6 +1916,25 @@
 }
 
 .clubButtonText { padding-inline: 1.25em; font-size: 1.25em; }
+.clubButtonTextWrap,
+.clubButtonIconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.clubButtonIconWrap { width: 3.5em; }
+.clubButtonBg { position: absolute; z-index: -1; inset: 0; }
+.clubButtonTextOuter,
+.clubButtonIconOuter { display: flex; align-items: center; justify-content: center; }
+.clubButtonIconOuter svg { display: block; width: 0.9em; height: 0.9em; }
+.clubHeroAction:focus-visible,
+.notaHeader a:focus-visible,
+.notaMenuToggle:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
 .clubHeroAction .clubButtonBg { border-radius: 0.5em; background: var(--primary); }
 .clubHeroAction:hover .clubButtonBg { background: var(--primary-hover); }
 

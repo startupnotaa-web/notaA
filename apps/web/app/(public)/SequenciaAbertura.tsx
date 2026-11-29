@@ -58,12 +58,16 @@ export function SequenciaAbertura({
       carregando.add(indice);
       const imagem = new Image();
       imagem.onload = () => {
+        if (parado) return;
         quadros[indice] = imagem;
         carregando.delete(indice);
         if (indice === quadroAtual) desenhar(imagem);
         aoCarregar?.();
       };
-      imagem.onerror = () => carregando.delete(indice);
+      imagem.onerror = () => {
+        carregando.delete(indice);
+        if (!parado) aoCarregar?.();
+      };
       imagem.src = `/images/notaa-sequence/frame_${String(indice).padStart(3, '0')}.webp`;
     };
 
@@ -124,6 +128,7 @@ export function SequenciaAbertura({
     });
 
     const observador = new IntersectionObserver(([entrada]) => {
+      if (!entrada) return;
       visivel = entrada.isIntersecting;
       if (visivel && !preferenciaMovimentoReduzido) iniciar();
       else {
