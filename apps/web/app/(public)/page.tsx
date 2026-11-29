@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Plus, ShieldCheck, FileText } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Plus, ShieldCheck, FileText } from 'lucide-react';
 import { CabecalhoAbertura } from './CabecalhoAbertura';
 import { FormularioLead } from '../_landing/componentes/FormularioLead';
 import { NotaASimbolo } from '@notaa/ui';
@@ -108,7 +108,7 @@ export default function Home() {
                 <div className={styles.clubHeroContent}>
                   <div className={styles.clubHeroCopy}>
                     <h1 className={styles.clubHeroTitle}>
-                      <span>Aprenda.</span>
+                      <span>Aprenda.<i className={styles.clubHeroStar} aria-hidden="true">✳</i></span>
                       <span>Ensine.</span>
                       <span>Transforme.</span>
                     </h1>
@@ -117,22 +117,14 @@ export default function Home() {
                       em uma plataforma.
                     </p>
                   </div>
-                  <Link className={styles.clubHeroAction} href="#ambientes">
-                    <span className={styles.clubButtonTextWrap}>
-                      <span className={styles.clubButtonBg} />
-                      <span className={styles.clubButtonTextOuter}>
-                        <span className={styles.clubButtonText}>Escolha seu ambiente</span>
-                      </span>
-                    </span>
-                    <span className={styles.clubButtonIconWrap}>
-                      <span className={styles.clubButtonBg} />
-                      <span className={styles.clubButtonIconOuter}>
-                        <svg viewBox="0 0 14 13" aria-hidden="true">
-                          <path d="M13.58 5.66v.845l-5.994 5.66-1.71-2.063a61.427 61.427 0 0 1 4.265-2.988l-.02-.078c-1.828.196-4.107.294-6.387.294H0V4.835h3.734c2.28 0 4.56.098 6.387.294l.02-.059a67.638 67.638 0 0 1-4.265-3.006L7.586 0l5.994 5.66Z" fill="currentColor" />
-                        </svg>
-                      </span>
-                    </span>
-                  </Link>
+                  <div className={styles.clubHeroAction}>
+                    <Link className={styles.clubHeroPrimary} href="/cadastro">
+                      Começar minha jornada <ArrowUpRight size={21} aria-hidden="true" />
+                    </Link>
+                    <a className={styles.clubHeroSecondary} href="#ambientes">
+                      Explorar primeiro <ArrowDown size={16} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

@@ -2121,6 +2121,22 @@
 }
 
 .clubHeroTitle span { display: inline-block; }
+.clubHeroTitle span:last-child { color: var(--on-primary); }
+.clubHeroTitle > span:first-child { position: relative; width: max-content; }
+.clubHeroStar {
+  position: absolute;
+  top: 0.04em;
+  left: calc(100% + 0.12em);
+  color: var(--home-navy);
+  font-family: var(--font-text);
+  font-size: 0.45em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
 
 .clubHeroParagraph {
   max-width: 30.25ch;
@@ -2135,42 +2151,52 @@
 
 .clubHeroAction {
   position: relative;
-  display: inline-flex;
-  height: 3.5em;
-  align-items: stretch;
-  padding: 0;
-  color: #fff;
-  font-family: var(--font-text);
-  font-size: 1em;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.5;
-  text-decoration: none;
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
 }
 
-.clubButtonText { padding-inline: 1.25em; font-size: 1.25em; }
-.clubButtonTextWrap,
-.clubButtonIconWrap {
-  position: relative;
-  display: flex;
+.clubHeroPrimary {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  isolation: isolate;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 19px 24px;
+  border-radius: 12px;
+  background: var(--home-navy);
+  color: var(--on-primary);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background 180ms, transform 220ms;
 }
-.clubButtonIconWrap { width: 3.5em; }
-.clubButtonBg { position: absolute; z-index: -1; inset: 0; }
-.clubButtonTextOuter,
-.clubButtonIconOuter { display: flex; align-items: center; justify-content: center; }
-.clubButtonIconOuter svg { display: block; width: 0.9em; height: 0.9em; }
-.clubHeroAction:focus-visible,
+
+.clubHeroPrimary:hover { transform: translateY(-3px); background: var(--primary-hover); }
+
+.clubHeroSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--home-navy);
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.clubHeroAction svg { flex-shrink: 0; }
+.clubHeroAction a:focus-visible,
 .notaHeader a:focus-visible,
 .notaMenuToggle:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
-.clubHeroAction .clubButtonBg { border-radius: 0.5em; background: var(--primary); }
-.clubHeroAction:hover .clubButtonBg { background: var(--primary-hover); }
 
 .clubHeroTextWrap {
   position: absolute;
@@ -2279,7 +2305,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clubHeroAction { transition: none; }
+  .clubHeroPrimary { transition: none; }
+  .clubHeroPrimary:hover { transform: none; }
   .notaHeader,
   .notaHeaderInner,
   .notaHeaderInner::before,
