@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { NotaASimbolo } from '@notaa/ui';
 import styles from './home.module.css';
@@ -14,9 +14,44 @@ const AMBIENTES = [
 
 export function CabecalhoAbertura() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [navbarRecolhida, setNavbarRecolhida] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let ultimaPosicao = window.scrollY;
+    let deslocamentoAcumulado = 0;
+
+    function acompanharRolagem() {
+      const posicaoAtual = window.scrollY;
+      const deslocamento = posicaoAtual - ultimaPosicao;
+
+      if (menuAberto || posicaoAtual < 96 || headerRef.current?.contains(document.activeElement)) {
+        setNavbarRecolhida(false);
+        deslocamentoAcumulado = 0;
+      } else {
+        deslocamentoAcumulado += deslocamento;
+
+        if (deslocamentoAcumulado > 8) {
+          setNavbarRecolhida(true);
+          deslocamentoAcumulado = 0;
+        } else if (deslocamentoAcumulado < -12) {
+          setNavbarRecolhida(false);
+          deslocamentoAcumulado = 0;
+        }
+      }
+
+      ultimaPosicao = posicaoAtual;
+    }
+
+    window.addEventListener('scroll', acompanharRolagem, { passive: true });
+    return () => window.removeEventListener('scroll', acompanharRolagem);
+  }, [menuAberto]);
 
   return (
-    <header className={styles.notaHeader}>
+    <header
+      ref={headerRef}
+      className={`${styles.notaHeader} ${navbarRecolhida ? styles.notaHeaderHidden : ''}`}
+    >
       <div className={styles.notaHeaderInner}>
         <Link href="/" aria-label="Nota A, página inicial" className={styles.notaBrand}>
           <NotaASimbolo className={styles.notaBrandSymbol} />
