@@ -19,15 +19,15 @@ const H2 = 'font-display text-[clamp(1.875rem,3.4vw,2.75rem)] font-semibold lead
 const RECURSOS: { titulo: string; texto: string }[] = [
   {
     titulo: 'Turmas e alunos',
-    texto: 'Cadastre turmas e importe a lista de alunos da planilha que você já tem.',
+    texto: 'Crie e organize suas turmas no painel do professor independente.',
   },
   {
-    titulo: 'Presença em poucos toques',
-    texto: 'Marque quem veio e quem faltou. O percentual de frequência se atualiza sozinho.',
+    titulo: 'Entrada por convite',
+    texto: 'Compartilhe o código da turma e acompanhe as solicitações de entrada dos alunos.',
   },
   {
-    titulo: 'Notas com a sua regra',
-    texto: 'Você define pesos e média de aprovação. O cálculo segue a regra, sempre igual.',
+    titulo: 'Desempenho dos alunos',
+    texto: 'Acompanhe indicadores da turma e consulte o desempenho e as redações de cada aluno.',
   },
 ];
 

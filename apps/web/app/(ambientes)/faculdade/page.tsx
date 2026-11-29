@@ -5,11 +5,12 @@ import { Rodape } from '../../_landing/componentes/Rodape';
 import { BOTAO_FACULDADE, FOCO, FORM_FACULDADE } from '../../_landing/componentes/estilos';
 import { FallbackFaculdade } from '../../_landing/fallbacks/FallbackFaculdade';
 import { metadadosDaPagina } from '../../../lib/publico/site';
+import { juridicoCompleto } from '../../../lib/publico/juridico';
 
 export const metadata = metadadosDaPagina({
-  titulo: 'Nota A para faculdades: o módulo ENADE, em breve',
+  titulo: 'Nota A para faculdades: módulo ENADE em desenvolvimento',
   descricao:
-    'O módulo Faculdade do Nota A vai reunir simulados no formato do exame, diagnóstico por curso e relatórios para a coordenação. Entre na lista de espera.',
+    'Conheça a proposta do módulo Faculdade do Nota A: preparação para o ENADE e acompanhamento por curso. Em desenvolvimento, ainda sem data de lançamento.',
   caminho: '/faculdade',
   imagem: 'faculdade',
 });
@@ -31,6 +32,7 @@ const ETAPAS = [
 ];
 
 export default function Faculdade() {
+  const esperaAtiva = juridicoCompleto();
   const resumo = `${SERIFA} cursor-pointer list-none items-center justify-between gap-4 py-5 text-[22px] font-medium leading-[30px] [&::-webkit-details-marker]:hidden ${FOCO}`;
   return (
     <>
@@ -49,7 +51,7 @@ export default function Faculdade() {
           secundario={{ href: '/', rotulo: 'Voltar ao Nota A' }}
           acao={
             <a href="#espera" className={`${BOTAO_FACULDADE.primario} ${BOTAO_FACULDADE.compacto}`}>
-              Entrar na lista de espera
+              {esperaAtiva ? 'Entrar na lista de espera' : 'Acompanhar o projeto'}
             </a>
           }
           classeDoLink="rounded-[4px] hover:text-amb-accent hover:underline hover:underline-offset-[5px]"
@@ -58,14 +60,14 @@ export default function Faculdade() {
           <div className="mx-auto flex w-full max-w-landing flex-wrap items-center gap-4 px-5 pb-20 pt-6 md:px-10">
             <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
               <span className="inline-flex animate-landing-fade self-start rounded-[3px] border border-amb-accent px-2.5 py-0.5 font-text text-[13px] font-bold leading-5 text-amb-accent">
-                Em breve
+                Em desenvolvimento
               </span>
               <h1 className="max-w-[700px] animate-landing-fade font-serifa text-[clamp(2.75rem,5.6vw,5rem)] font-medium leading-[1.04] tracking-[-0.02em] [animation-delay:120ms]">
                 ENADE com método e evidência.
               </h1>
               <div className="flex animate-landing-fade flex-wrap gap-3.5 [animation-delay:400ms]">
                 <a href="#espera" className={BOTAO_FACULDADE.primario}>
-                  Entrar na lista de espera
+                  {esperaAtiva ? 'Entrar na lista de espera' : 'Conhecer o projeto'}
                 </a>
                 <a href="#modulo" className={BOTAO_FACULDADE.contorno}>
                   Ver o que está planejado
@@ -135,7 +137,9 @@ export default function Faculdade() {
               p: 'Minha faculdade pode participar do piloto?',
               r: (
                 <>
-                  Deixe seus dados na lista de espera e conte qual curso tem interesse.
+                  {esperaAtiva
+                    ? 'Registre seu interesse na lista de espera e informe a faculdade e o curso. A participação no piloto ainda não está confirmada.'
+                    : 'O piloto ainda está em planejamento. As inscrições não estão abertas e não há data de lançamento.'}
                 </>
               ),
             },
@@ -162,10 +166,12 @@ export default function Faculdade() {
         <div className="flex flex-wrap gap-10 bg-amb-ink p-6 text-amb-on-ink [--amb-focus:var(--amb-on-ink)] md:p-12">
           <div className="flex flex-[1_1_360px] flex-col justify-center gap-3.5">
             <h2 id="esp" className="m-0 font-serifa text-[clamp(2rem,3.6vw,2.875rem)] font-medium leading-[1.1]">
-              Entre na lista de espera.
+              {esperaAtiva ? 'Entre na lista de espera.' : 'Um próximo passo em desenvolvimento.'}
             </h2>
             <p className="m-0 max-w-[440px] text-[18px] leading-[29px] text-amb-on-ink-muted">
-              Avisamos quando o piloto abrir e convidamos a coordenação do curso para conversar. Ainda não há data de abertura.
+              {esperaAtiva
+                ? 'Registre seu interesse em receber novidades sobre o módulo. Ainda não há data de abertura do piloto.'
+                : 'O módulo ENADE ainda não está disponível. As funções apresentadas são planejadas e as inscrições para o piloto não estão abertas.'}
             </p>
           </div>
           <FormularioLead

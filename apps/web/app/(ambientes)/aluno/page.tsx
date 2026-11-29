@@ -136,13 +136,13 @@ export default function Aluno() {
       <section id="nota" aria-labelledby="not" className="mx-auto flex w-full max-w-landing flex-wrap items-center gap-12 px-5 py-14 md:px-10">
         <div className="flex flex-[1_1_380px] flex-col gap-[18px]">
           <h2 id="not" className={TITULO}>
-            Sua nota estimada, sem mistério.
+            Seu desempenho, como referência para estudar.
           </h2>
           <p className="m-0 max-w-[460px] text-[19px] leading-[30px] text-amb-ink-muted">
-            Você vê a nota estimada, a evolução entre os simulados e qual área do ENEM puxa a nota para cima ou para baixo.
+            Acompanhe uma estimativa de desempenho e os resultados por área para orientar suas revisões.
           </p>
           <p className="m-0 max-w-[460px] text-body-sm text-amb-ink-muted">
-            É uma estimativa e não substitui o resultado oficial do ENEM.
+            A estimativa é experimental, ainda não calibrada e não substitui o resultado oficial do ENEM.
           </p>
         </div>
         <div className="flex flex-[1_1_480px] flex-col gap-6 rounded-[30px] border-2 border-[color:var(--amb-line)] bg-amb-bg-2 p-8 shadow-[0_10px_0_var(--amb-bg-deep)]">

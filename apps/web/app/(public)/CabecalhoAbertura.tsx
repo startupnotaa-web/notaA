@@ -15,7 +15,7 @@ const AMBIENTES = [
 
 const SECOES = [
   { href: '#possibilidades', nome: 'Conexões' },
-  { href: '#base', nome: 'Impacto' },
+  { href: '#base', nome: 'Proposta' },
   { href: '#perguntas', nome: 'Dúvidas' },
 ];
 

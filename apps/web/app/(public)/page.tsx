@@ -35,7 +35,7 @@ const AMBIENTES = [
     texto: 'Trilhas, simulados e redação para o ENEM.',
     acao: 'Explorar estudos',
     corCaderno: 'Azul',
-    descricao: 'Monte sua trilha de estudos, faça simulados e acompanhe sua nota estimada do ENEM.',
+    descricao: 'Estude com trilhas, pratique com simulados e acompanhe uma estimativa experimental de desempenho.',
   },
   {
     href: '/professores',
@@ -43,7 +43,7 @@ const AMBIENTES = [
     texto: 'Suas turmas e cada avanço, mais perto.',
     acao: 'Conhecer o painel',
     corCaderno: 'Amarelo',
-    descricao: 'Organize suas aulas e turmas e acompanhe o progresso dos alunos em um painel.',
+    descricao: 'Organize suas turmas e acompanhe o desempenho dos alunos em um painel.',
   },
   {
     href: '/escola',
@@ -60,7 +60,7 @@ const AMBIENTES = [
     acao: 'Ver o que vem aí',
     corCaderno: 'Rosa',
     descricao:
-      'Conheça o ambiente em preparação para o ENADE e veja como entrar na lista de espera.',
+      'Conheça a proposta do módulo ENADE, em desenvolvimento e ainda sem data de lançamento.',
   },
 ];
 
@@ -113,8 +113,8 @@ export default function Home() {
                       <span>Transforme.</span>
                     </h1>
                     <p className={styles.clubHeroParagraph}>
-                      Trilhas para o ENEM, ferramentas para professores e gestão escolar: cada
-                      etapa da aprendizagem em um só lugar.
+                      Preparação para o ENEM, acompanhamento de turmas e gestão acadêmica
+                      em uma plataforma.
                     </p>
                   </div>
                   <Link className={styles.clubHeroAction} href="#ambientes">
@@ -197,7 +197,7 @@ export default function Home() {
                   <h2 id="como-titulo" className={TITULO}>
                     Encontre seu ambiente
                   </h2>
-                  <p>Escolha seu ambiente para ver o que você pode fazer no NotaA.</p>
+                  <p>Conheça os recursos para alunos, professores e escolas. O módulo Faculdade está em desenvolvimento.</p>
                 </div>
                 <CartoesHome>
                   {AMBIENTES.map(({ href, nome, descricao, corCaderno }, indice) => (
@@ -239,12 +239,12 @@ export default function Home() {
             </svg>
             <div className={`${LARGURA} ${styles.impactGrid}`}>
               <div className={styles.impactIntro}>
-                <p className={styles.eyebrow}>Nosso impacto</p>
+                <p className={styles.eyebrow}>Nossa proposta</p>
                 <h2 id="bas">
-                  Uma educação mais forte em <span>todo o Brasil.</span>
+                  Conectar quem aprende a <span>quem ensina.</span>
                 </h2>
                 <a href="#contato" className={`${styles.impactLink} ${FOCO}`}>
-                  Tecnologia, dados e propósito para transformar a educação.
+                  Tecnologia para apoiar o estudo, o ensino e a gestão acadêmica.
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               </div>
@@ -252,19 +252,19 @@ export default function Home() {
                 <MapaHome />
                 <dl className={styles.impactFigures}>
                   <div>
-                    <dt>Estudantes impactados</dt>
-                    <dd>14M+</dd>
+                    <dt>Preparação para o ENEM</dt>
+                    <dd>Estudar</dd>
                   </div>
                   <div>
-                    <dt>Escolas conectadas</dt>
-                    <dd>74 MIL</dd>
+                    <dt>Acompanhamento das turmas</dt>
+                    <dd>Ensinar</dd>
                   </div>
                   <div>
-                    <dt>Municípios</dt>
-                    <dd>5.500</dd>
+                    <dt>Gestão acadêmica</dt>
+                    <dd>Organizar</dd>
                   </div>
                 </dl>
-                <p className={styles.impactNote}>Números ilustrativos</p>
+                <p className={styles.impactNote}>Uma proposta para aproximar alunos, professores e escolas.</p>
               </div>
             </div>
           </section>
@@ -296,30 +296,31 @@ export default function Home() {
               </h2>
               <FaqEstavel>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Qual ambiente do NotaA é para mim?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
+                  <summary className={FOCO}>Qual ambiente do Nota A é para mim?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
                     Escolha Aluno para estudar para o ENEM, Professor para acompanhar turmas ou
-                    Escola para a gestão acadêmica. O ambiente Faculdade está em preparação para o
-                    ENADE.
+                    Escola para a gestão acadêmica. O módulo Faculdade, voltado ao ENADE, está
+                    em desenvolvimento e ainda não está disponível.
                   </p>
                 </details>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Posso estudar para o ENEM pelo NotaA?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
+                  <summary className={FOCO}>Posso estudar para o ENEM pelo Nota A?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
                     Sim. No <Link href="/aluno">ambiente do aluno</Link> você encontra trilhas de
-                    estudo, simulados e uma estimativa de nota.
+                    estudo e simulados. A estimativa de desempenho é experimental, ainda não
+                    calibrada e não substitui o resultado oficial do ENEM.
                   </p>
                 </details>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Como conhecer o NotaA para minha escola?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
+                  <summary className={FOCO}>Como conhecer o Nota A para minha escola?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
-                    Veja os recursos do <Link href="/escola">ambiente da escola</Link> ou{' '}
-                    <a href="#contato">entre em contato</a> para conversar com a equipe.
+                    Explore os recursos do <Link href="/escola">ambiente da escola</Link> e
+                    conheça a proposta de gestão acadêmica. O contato online está em preparação.
                   </p>
                 </details>
               </FaqEstavel>
-              <a href="#contato" className={`${styles.faqAction} ${BOTAO_HOME.primario} gap-2`}>
-                Fale com a gente <ArrowUpRight size={18} aria-hidden="true" />
+              <a href="#ambientes" className={`${styles.faqAction} ${BOTAO_HOME.primario} gap-2`}>
+                Explorar ambientes <ArrowUpRight size={18} aria-hidden="true" />
               </a>
             </div>
           </section>
@@ -356,8 +357,8 @@ export default function Home() {
             </a>
           </div>
           <section id="contato" aria-labelledby="con" className={styles.footerFeatureContact}>
-            <h2 id="con">Vamos conversar?</h2>
-            <p>Conte seu objetivo. Vamos encontrar seu caminho na Nota A.</p>
+            <h2 id="con">Conheça o projeto.</h2>
+            <p>Explore a proposta do Nota A e os recursos de cada ambiente.</p>
             <FormularioLead
               origem="contato"
               botao="Quero conhecer"
@@ -378,7 +379,7 @@ export default function Home() {
                     { valor: 'aluno', rotulo: 'Aluno que estuda para o ENEM' },
                     { valor: 'professor', rotulo: 'Professor com aulas próprias' },
                     { valor: 'gestor', rotulo: 'Gestor de escola ou instituição' },
-                    { valor: 'faculdade', rotulo: 'Da faculdade, quero a lista de espera' },
+                    { valor: 'faculdade', rotulo: 'Tenho interesse no módulo Faculdade' },
                   ],
                 },
               ]}
@@ -392,7 +393,7 @@ export default function Home() {
               <Link href="/" className={`${styles.footerSignatureLogo} ${FOCO}`} aria-label="Nota A, página inicial">
                 <NotaASimbolo className="h-auto w-8" /> Nota A
               </Link>
-              <p>Sua plataforma completa de estudos para o ENEM.</p>
+              <p>Tecnologia para aprender, ensinar e acompanhar a educação.</p>
             </div>
             <nav aria-label="Rodapé" className={styles.footerNav}>
               <a href="#ambientes" className={FOCO}>
@@ -402,13 +403,13 @@ export default function Home() {
                 Sobre
               </a>
               <a href="#base" className={FOCO}>
-                Impacto
+                Proposta
               </a>
               <a href="#perguntas" className={FOCO}>
                 Perguntas frequentes
               </a>
               <a href="#contato" className={FOCO}>
-                Contato
+                Saiba mais
               </a>
             </nav>
             </div>

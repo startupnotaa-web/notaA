@@ -80,7 +80,7 @@ export default function PrevisaoNotaPage() {
     <Pagina>
       <div className="flex flex-col gap-space-3">
         <Voltar />
-        <PageHeader title="Previsão de nota" description="Projeção do seu desempenho com base no modelo TRI do ENEM." />
+        <PageHeader title="Estimativa de desempenho" description="Uma referência experimental para acompanhar seus estudos. Não substitui o resultado oficial do ENEM." />
       </div>
 
       <Section title="Média geral estimada">
@@ -90,8 +90,8 @@ export default function PrevisaoNotaPage() {
             {estimativaNota.naoCalibrado && <Chip tone="warning">Não calibrado</Chip>}
             <p className="m-0 max-w-texto text-body text-ink-muted">
               {estimativaNota.naoCalibrado
-                ? 'Esta é uma estimativa linear provisória. O motor oficial da TRI está em fase de calibração.'
-                : 'Sua nota geral calculada com os pesos padrão do ENEM.'}
+                ? 'Esta estimativa é linear, provisória e ainda não calibrada. Ela não reproduz a nota oficial do ENEM.'
+                : 'Esta é uma estimativa da plataforma para orientar seus estudos, não um resultado oficial do ENEM.'}
             </p>
           </div>
         </div>
