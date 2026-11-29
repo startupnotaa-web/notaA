@@ -2,37 +2,54 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown, ArrowUpRight, GraduationCap, Presentation, School, Landmark } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import styles from './home.module.css';
 
 const AMBIENTES = [
-  { href: '/aluno', nome: 'Aluno' },
-  { href: '/professores', nome: 'Professor' },
-  { href: '/escola', nome: 'Escola' },
-  { href: '/faculdade', nome: 'Faculdade' },
+  { href: '/aluno', nome: 'Aluno', descricao: 'Trilhas, simulados e redação', Icone: GraduationCap },
+  { href: '/professores', nome: 'Professor', descricao: 'Turmas, aulas e acompanhamento', Icone: Presentation },
+  { href: '/escola', nome: 'Escola', descricao: 'Boletins, médias e frequência', Icone: School },
+  { href: '/faculdade', nome: 'Faculdade', descricao: 'Preparação para o ENADE', Icone: Landmark },
+];
+
+const SECOES = [
+  { href: '#possibilidades', nome: 'Conexões' },
+  { href: '#base', nome: 'Impacto' },
+  { href: '#perguntas', nome: 'Dúvidas' },
 ];
 
 export function CabecalhoAbertura() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [ambientesAberto, setAmbientesAberto] = useState(false);
   const [navbarRecolhida, setNavbarRecolhida] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
+  const gatilhoAmbientes = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
-    if (!menuAberto) return;
+    if (!menuAberto && !ambientesAberto) return;
     function fecharComEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setMenuAberto(false);
-        menuToggleRef.current?.focus();
+        if (ambientesAberto) {
+          setAmbientesAberto(false);
+          gatilhoAmbientes.current?.focus();
+        } else {
+          setMenuAberto(false);
+          menuToggleRef.current?.focus();
+        }
       }
     }
     function fecharAoClicarFora(event: PointerEvent) {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
         setMenuAberto(false);
+        setAmbientesAberto(false);
       }
     }
-    const desktop = window.matchMedia('(min-width: 761px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     function fecharNoDesktop() {
+      setAmbientesAberto(false);
       if (desktop.matches) setMenuAberto(false);
     }
     document.addEventListener('keydown', fecharComEscape);
@@ -43,7 +60,7 @@ export function CabecalhoAbertura() {
       document.removeEventListener('pointerdown', fecharAoClicarFora);
       desktop.removeEventListener('change', fecharNoDesktop);
     };
-  }, [menuAberto]);
+  }, [menuAberto, ambientesAberto]);
 
   useEffect(() => {
     let ultimaPosicao = window.scrollY;
@@ -56,7 +73,7 @@ export function CabecalhoAbertura() {
         deslocamentoAcumulado = 0;
       }
 
-      if (menuAberto || posicaoAtual < 96 || headerRef.current?.contains(document.activeElement)) {
+      if (menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.contains(document.activeElement)) {
         setNavbarRecolhida(false);
         deslocamentoAcumulado = 0;
       } else {
@@ -76,12 +93,42 @@ export function CabecalhoAbertura() {
 
     window.addEventListener('scroll', acompanharRolagem, { passive: true });
     return () => window.removeEventListener('scroll', acompanharRolagem);
-  }, [menuAberto]);
+  }, [menuAberto, ambientesAberto]);
+
+  const fecharMenus = () => { setMenuAberto(false); setAmbientesAberto(false); };
+  const botaoAmbientes = (id: string) => (
+    <button type="button" className={styles.notaAmbientesToggle} aria-expanded={ambientesAberto} aria-controls={id}
+      onClick={(evento) => { gatilhoAmbientes.current = evento.currentTarget; setAmbientesAberto((valor) => !valor); }}
+      onKeyDown={(evento) => {
+        if (evento.key !== 'ArrowDown') return;
+        evento.preventDefault();
+        gatilhoAmbientes.current = evento.currentTarget;
+        setAmbientesAberto(true);
+        requestAnimationFrame(() => document.getElementById(id)?.querySelector('a')?.focus());
+      }}>
+      Ambientes <ChevronDown size={15} aria-hidden="true" />
+    </button>
+  );
+  const listaAmbientes = (id: string) => ambientesAberto && (
+    <div id={id} className={styles.notaAmbientesPanel}>
+      <p className={styles.notaDropdownLabel}>ESCOLHA SEU AMBIENTE</p>
+      {AMBIENTES.map(({ href, nome, descricao, Icone }) => (
+        <Link href={href} key={href} className={styles.notaAmbienteItem} onClick={fecharMenus}>
+          <span className={styles.notaAmbienteIcon}><Icone size={20} strokeWidth={1.6} aria-hidden="true" /></span>
+          <span className={styles.notaAmbienteCopy}><strong>{nome}{nome === 'Faculdade' && <em>Em breve</em>}</strong><small>{descricao}</small></span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
+  );
 
   return (
     <header
       ref={headerRef}
-      data-menu-aberto={menuAberto}
+      onBlurCapture={(evento) => {
+        if (evento.relatedTarget instanceof Node && !evento.currentTarget.contains(evento.relatedTarget)) fecharMenus();
+      }}
+      data-menu-aberto={menuAberto || ambientesAberto}
       className={`${styles.notaHeader} ${navbarRecolhida ? styles.notaHeaderHidden : ''}`}
     >
       <div className={styles.notaHeaderInner}>
@@ -90,17 +137,17 @@ export function CabecalhoAbertura() {
           <span>Nota A</span>
         </Link>
 
-        <nav className={styles.notaNavigation} aria-label="Ambientes do Nota A">
-          {AMBIENTES.map(({ href, nome }) => (
-            <Link key={href} className={styles.notaNavigationLink} href={href}>
-              {nome}
-            </Link>
-          ))}
+        <nav className={styles.notaNavigation} aria-label="Navegação principal">
+          {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaNavigationLink} href={href} onClick={fecharMenus}>{nome}</a>)}
+          <div className={styles.notaAmbientesWrap}>
+            {botaoAmbientes('nota-ambientes-desktop')}
+            {listaAmbientes('nota-ambientes-desktop')}
+          </div>
         </nav>
 
         <div className={styles.notaHeaderActions}>
           <Link className={styles.notaLogin} href="/login">Entrar</Link>
-          <Link className={styles.notaSignup} href="/cadastro">Criar conta</Link>
+          <Link className={styles.notaSignup} href="/cadastro">Criar conta <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
 
         <button
@@ -110,7 +157,7 @@ export function CabecalhoAbertura() {
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuAberto}
           aria-controls="nota-menu-mobile"
-          onClick={() => setMenuAberto((aberto) => !aberto)}
+          onClick={() => { setMenuAberto((aberto) => !aberto); setAmbientesAberto(false); }}
         >
           <span />
           <span />
@@ -118,15 +165,14 @@ export function CabecalhoAbertura() {
 
         {menuAberto && (
           <nav id="nota-menu-mobile" className={styles.notaMobilePanel} aria-label="Menu principal">
-            {AMBIENTES.map(({ href, nome }) => (
-              <Link key={href} className={styles.notaMobileLink} href={href} onClick={() => setMenuAberto(false)}>
-                {nome}
-                <span aria-hidden="true">↗</span>
-              </Link>
-            ))}
+            {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaMobileLink} href={href} onClick={fecharMenus}>{nome}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
+            <div className={styles.notaMobileAmbientes}>
+              {botaoAmbientes('nota-ambientes-mobile')}
+              {listaAmbientes('nota-ambientes-mobile')}
+            </div>
             <div className={styles.notaMobileActions}>
-              <Link className={styles.notaMobileLogin} href="/login" onClick={() => setMenuAberto(false)}>Entrar</Link>
-              <Link className={styles.notaSignup} href="/cadastro" onClick={() => setMenuAberto(false)}>Criar conta</Link>
+              <Link className={styles.notaMobileLogin} href="/login" onClick={fecharMenus}>Entrar</Link>
+              <Link className={styles.notaSignup} href="/cadastro" onClick={fecharMenus}>Criar conta <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
           </nav>
         )}
