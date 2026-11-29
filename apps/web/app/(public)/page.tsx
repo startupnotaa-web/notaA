@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, Plus, ShieldCheck, FileText } from 'lucide-react';
 import { CabecalhoAbertura } from './CabecalhoAbertura';
 import { FormularioLead } from '../_landing/componentes/FormularioLead';
 import { NotaASimbolo } from '@notaa/ui';
@@ -342,12 +342,12 @@ export default function Home() {
             </Link>
             <h2>Seu próximo capítulo começa aqui.</h2>
             <div className={styles.footerShortcuts}>
-              <Link href="/cadastro" className={BOTAO_HOME.primario}>
-                Criar conta
+              <Link href="/cadastro" className={`${styles.footerCreate} ${FOCO}`}>
+                Criar conta <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-              <Link href="/login" className={`${BOTAO_HOME.secundario} ${styles.footerLogin}`}>
-                Entrar
-              </Link>
+              <p className={styles.footerAccess}>
+                Já tem uma conta? <Link href="/login" className={FOCO}>Entrar</Link>
+              </p>
             </div>
             <a href="#ambientes" className={`${styles.footerDiscover} ${FOCO}`}>
               Conhecer os ambientes <ArrowUpRight size={18} aria-hidden="true" />
@@ -385,6 +385,12 @@ export default function Home() {
         </div>
         <div className={styles.footerBar}>
           <div className={`${LARGURA} ${styles.footerGrid}`}>
+            <div className={styles.footerSignature}>
+              <Link href="/" className={`${styles.footerSignatureLogo} ${FOCO}`} aria-label="Nota A, página inicial">
+                <NotaASimbolo className="h-auto w-8" /> Nota A
+              </Link>
+              <p>Sua plataforma completa de estudos para o ENEM.</p>
+            </div>
             <nav aria-label="Rodapé" className={styles.footerNav}>
               <a href="#ambientes" className={FOCO}>
                 Soluções
@@ -409,12 +415,12 @@ export default function Home() {
                   {DADOS_JURIDICOS.razaoSocial}, CNPJ {DADOS_JURIDICOS.cnpj}.
                 </p>
               )}
-              <div>
+              <div className={styles.footerLegalLinks}>
                 <Link href="/privacidade" className={FOCO}>
-                  Privacidade
+                  <ShieldCheck size={17} strokeWidth={1.6} aria-hidden="true" /> Privacidade
                 </Link>
                 <Link href="/termos" className={FOCO}>
-                  Termos de uso
+                  <FileText size={17} strokeWidth={1.6} aria-hidden="true" /> Termos de uso
                 </Link>
               </div>
             </div>

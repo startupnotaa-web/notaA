@@ -404,7 +404,33 @@
 .footerBar {
   position: relative;
   z-index: 1;
-  background: color-mix(in srgb, var(--home-navy) 72%, black);
+  isolation: isolate;
+  overflow: clip;
+  border-top: 1px solid color-mix(in srgb, var(--home-lavender) 48%, transparent);
+  background:
+    radial-gradient(ellipse at 28% 0%, color-mix(in srgb, var(--brand-violet) 12%, transparent), transparent 56%),
+    radial-gradient(ellipse at 93% 110%, color-mix(in srgb, var(--brand-violet) 14%, transparent), transparent 36%),
+    color-mix(in srgb, var(--home-navy) 82%, black);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.footerBar::before, .footerBar::after {
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, transparent 14%, color-mix(in srgb, var(--brand-violet) 12%, transparent) 40%, color-mix(in srgb, var(--brand-violet) 38%, transparent));
+  box-shadow: 0 -16px 44px -12px color-mix(in srgb, var(--brand-violet) 24%, transparent);
+  filter: blur(1.5px);
+  pointer-events: none;
+  content: '';
+}
+.footerBar::before { left: -100px; bottom: -205px; }
+.footerBar::after {
+  right: -100px;
+  bottom: -185px;
+  background: radial-gradient(ellipse at 55% 0%, color-mix(in srgb, var(--brand-violet) 48%, transparent), color-mix(in srgb, var(--brand-violet) 12%, transparent) 48%, transparent 80%);
 }
 
 .footerShell::before {
@@ -415,17 +441,6 @@
   opacity: 0.45;
   pointer-events: none;
   content: '';
-}
-
-.footerShortcuts .footerLogin {
-  border-color: color-mix(in srgb, var(--home-lavender) 48%, transparent);
-  background: transparent;
-  color: var(--surface);
-  box-shadow: none;
-}
-.footerShortcuts .footerLogin:hover {
-  background: color-mix(in srgb, var(--home-lavender) 12%, transparent);
-  border-color: var(--home-lavender);
 }
 
 .footerNav a,
@@ -462,6 +477,10 @@
 .legal > div a + a { margin-left: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .footerBar::before, .footerBar::after { animation: footer-corner-light 12s ease-in-out infinite alternate; animation-play-state: paused; }
+  .footerBar::after { animation-delay: -6s; }
+  .footer[data-footer-visible='true'] .footerBar::before,
+  .footer[data-footer-visible='true'] .footerBar::after { animation-play-state: running; }
   .footerShell::before { animation: footer-glow-drift 18s ease-in-out infinite; animation-play-state: paused; }
   .footerShell[data-footer-visible='true']::before { animation-play-state: running; }
   .footer[data-footer-entered='true'] .footerFeatureCopy > h2,
@@ -481,6 +500,10 @@
   0%, 100% { transform: translate(-4%, 0); }
   50% { transform: translate(6%, 3%); }
 }
+@keyframes footer-corner-light {
+  from { opacity: 0.65; translate: 0 0; }
+  to { opacity: 1; translate: 6px -5px; }
+}
 @keyframes footer-item-enter {
   from { opacity: 0; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
@@ -490,14 +513,22 @@
 }
 
 .footerGrid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(170px, 0.7fr) minmax(0, 1.7fr) auto;
   align-items: center;
   gap: 12px 24px;
   min-height: 96px;
   padding-top: 16px;
   padding-bottom: 16px;
 }
+
+.footerSignature { min-width: 0; padding-right: 20px; border-right: 1px solid color-mix(in srgb, var(--home-lavender) 22%, transparent); }
+.footerSignatureLogo { display: inline-flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+.footerSignature p { max-width: 28ch; margin: 6px 0 0; color: var(--home-lavender); font-size: 11px; line-height: 1.5; }
+.footerLegalLinks a { gap: 8px; }
+.footerLegalLinks svg { flex: none; }
+.legal .footerLegalLinks a + a { padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--home-lavender) 28%, transparent); }
+.legal > p { margin: 0; line-height: 1.5; }
 
 .footerLogo,
 .footerNav a,
@@ -516,18 +547,23 @@
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
-  margin-left: clamp(0px, 5vw, 80px);
+  gap: 0 clamp(12px, 1.5vw, 24px);
+  margin-left: 0;
   font-size: 13px;
   font-weight: 700;
 }
 
 .legal {
-  margin-left: auto;
-  padding-left: 28px;
+  margin-left: 0;
+  padding-left: 24px;
   border-left: 1px solid color-mix(in srgb, var(--surface) 22%, transparent);
   color: var(--home-lavender);
   font-size: 12px;
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .footerGrid { grid-template-columns: minmax(0, 1fr) auto; }
+  .footerNav { grid-column: 1 / -1; grid-row: 2; }
 }
 
 .legal a + a {
@@ -548,6 +584,8 @@
 }
 
 @media (max-width: 640px) {
+  .footerGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .footerSignature { border-right: 0; padding-right: 0; }
   .bands {
     padding-left: 36px;
   }
@@ -1657,11 +1695,30 @@
   font-size: 28px;
 }
 
-.footerShortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.footerShortcuts { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.footerCreate {
+  display: inline-flex;
+  width: min(100%, 230px);
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 13px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--home-navy);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 200ms ease;
 }
+.footer .footerCreate:hover { background: var(--home-lavender); text-decoration: none; }
+.footerCreate > svg { flex: none; transition: transform 240ms ease; }
+.footerCreate:is(:hover, :focus-visible) > svg { transform: translate(3px, -3px); }
+.footerAccess { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; margin: 0; color: var(--home-lavender); font-size: 13px; }
+.footerAccess a { display: inline-flex; align-items: center; min-height: 44px; color: var(--surface); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .footerCreate, .footerCreate > svg { transition: none; } }
 
 .footerDiscover {
   display: inline-flex;
