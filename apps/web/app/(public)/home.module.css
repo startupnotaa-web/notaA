@@ -1255,7 +1255,12 @@
   border-radius: 20px;
   overflow: clip;
   background: color-mix(in srgb, var(--brand-cyan) 10%, var(--surface));
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, box-shadow 240ms ease;
+}
+
+.faqList details[open] {
+  background: color-mix(in srgb, var(--brand-cyan) 17%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 55%, transparent);
 }
 
 .faqList summary {
@@ -1285,16 +1290,16 @@
   display: none;
 }
 
-.faqList summary::after {
-  content: '+';
+.faqIcon {
   color: var(--ink);
-  font-size: 24px;
-  line-height: 1;
+  width: 24px;
+  height: 24px;
   flex: 0 0 24px;
-  text-align: center;
+  stroke-width: 1.8;
 }
 
-.faqList details[open] summary::after {
+.faqList details[open] .faqIcon {
+  color: var(--primary);
   transform: rotate(45deg);
 }
 
@@ -1310,6 +1315,20 @@
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@keyframes faq-answer-in {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes faq-background-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqList details { transition: none; }
 }
 
 .footerFeature {
@@ -1540,7 +1559,7 @@
   margin: 20px auto 0;
 }
 
-.faqList details:hover {
+.faqList details:not([open]):hover {
   background: color-mix(in srgb, var(--brand-cyan) 16%, var(--surface));
 }
 
@@ -1583,9 +1602,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .faqList summary::after {
-    transition: transform 240ms ease;
+  .faqIcon {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
   }
+
+  .faqList details[open] > p { animation: faq-answer-in 300ms ease both; }
+  .faqBackdrop { animation: faq-background-drift 14s ease-in-out infinite; animation-play-state: paused; }
+  .faqSection[data-faq-visible='true'] .faqBackdrop { animation-play-state: running; }
 
   @supports (interpolate-size: allow-keywords) {
     .faqList details {

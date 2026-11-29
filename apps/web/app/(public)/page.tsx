@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { CabecalhoAbertura } from './CabecalhoAbertura';
 import { FormularioLead } from '../_landing/componentes/FormularioLead';
 import { NotaASimbolo } from '@notaa/ui';
@@ -293,7 +293,7 @@ export default function Home() {
               </h2>
               <FaqEstavel>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Qual ambiente do NotaA é para mim?</summary>
+                  <summary className={FOCO}>Qual ambiente do NotaA é para mim?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
                     Escolha Aluno para estudar para o ENEM, Professor para acompanhar turmas ou
                     Escola para a gestão acadêmica. O ambiente Faculdade está em preparação para o
@@ -301,14 +301,14 @@ export default function Home() {
                   </p>
                 </details>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Posso estudar para o ENEM pelo NotaA?</summary>
+                  <summary className={FOCO}>Posso estudar para o ENEM pelo NotaA?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
                     Sim. No <Link href="/aluno">ambiente do aluno</Link> você encontra trilhas de
                     estudo, simulados e uma estimativa de nota.
                   </p>
                 </details>
                 <details name="notaa-perguntas">
-                  <summary className={FOCO}>Como conhecer o NotaA para minha escola?</summary>
+                  <summary className={FOCO}>Como conhecer o NotaA para minha escola?<Plus className={styles.faqIcon} aria-hidden="true" /></summary>
                   <p>
                     Veja os recursos do <Link href="/escola">ambiente da escola</Link> ou{' '}
                     <a href="#contato">entre em contato</a> para conversar com a equipe.

@@ -44,12 +44,19 @@ export function FaqEstavel({ children }: { children: ReactNode }) {
     const tamanho = new ResizeObserver(agendar);
     tamanho.observe(lista);
     perguntas.forEach((pergunta) => tamanho.observe(pergunta));
+    const secao = lista.closest('section');
+    const visibilidade = new IntersectionObserver(([entrada]) => {
+      if (secao) secao.dataset.faqVisible = String(Boolean(entrada?.isIntersecting));
+    });
+    if (secao) visibilidade.observe(secao);
     medir();
     void document.fonts.ready.then(agendar);
     return () => {
       encerrado = true;
       cancelAnimationFrame(frame);
       tamanho.disconnect();
+      visibilidade.disconnect();
+      if (secao) delete secao.dataset.faqVisible;
       lista.style.removeProperty('--faq-reserved-height');
     };
   }, []);
