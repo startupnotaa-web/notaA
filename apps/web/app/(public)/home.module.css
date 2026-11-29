@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'NotaAardvarkChamp';
+  src: url('/brand/aardvark-champ.woff') format('woff');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .paths {
   display: grid;
   grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
@@ -985,60 +993,41 @@
     filter: brightness(0) invert(1);
   }
 
-  .heroIntroCopy > :not(h1),
-  .heroIntroArt {
-    animation: hero-intro-arrive 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  .clubHeroBackdrop {
+    clip-path: ellipse(20% 0% at 100% 100%);
+    animation: hero-background-arrive 1100ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
   }
 
-  .heroIntroCopy h1 span {
+  .clubHeroTitle span {
     display: inline-block;
-    animation: hero-intro-word 550ms cubic-bezier(0.2, 0.78, 0.28, 1.14) both;
-    animation-delay: calc(1180ms + var(--intro-word, 0ms));
+    transform-origin: top left;
+    animation: hero-intro-word 875ms cubic-bezier(0.34, 1.56, 0.64, 1) 400ms both;
   }
 
-  .heroIntroCopy h1 span:nth-child(2) {
-    --intro-word: 65ms;
-  }
-  .heroIntroCopy h1 span:nth-child(3) {
-    --intro-word: 130ms;
-  }
-  .heroIntroCopy h1 span:nth-child(4) {
-    --intro-word: 195ms;
-  }
-  .heroIntroCopy h1 span:nth-child(5) {
-    --intro-word: 260ms;
-  }
-  .heroIntroCopy h1 span:nth-child(6) {
-    --intro-word: 325ms;
+  .clubHeroTitle span:nth-child(2) { animation-delay: 488ms; }
+  .clubHeroTitle span:nth-child(3) { animation-delay: 576ms; }
+
+  .clubHeroParagraph,
+  .clubHeroAction {
+    animation: hero-intro-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) 790ms both;
   }
 
-  .heroIntroCopy p {
-    animation-delay: 1500ms;
+  .clubHeroAction { animation-delay: 880ms; }
+  .clubHeroTextWrap { animation: hero-note-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) 950ms both; }
+  .clubHeroMark { animation: hero-mark-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) 720ms both; }
+
+  .clubHeroSequence {
+    animation: hero-intro-art-arrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) 550ms both;
   }
 
-  .heroIntroCopy > div {
-    animation-delay: 1590ms;
+  .notaHeader {
+    animation: home-intro-header 500ms cubic-bezier(0.22, 0.73, 0.26, 1) 120ms both;
   }
 
-  .heroIntroArt {
-    animation-name: hero-intro-art-arrive;
-    animation-duration: 620ms;
-    animation-delay: 1380ms;
-  }
-
-  .homeIntro ~ div > header {
-    animation: home-intro-header 500ms cubic-bezier(0.22, 0.73, 0.26, 1) 1510ms both;
-  }
-
-  .homeIntro:has(~ div :focus-visible),
-  .homeIntro ~ div > header:focus-within,
-  .heroIntroCopy:focus-within > *,
-  .heroIntroCopy:focus-within h1 span {
+  .notaHeader:focus-within,
+  .clubHeroCopy:focus-within > *,
+  .clubHeroCopy:focus-within h1 span {
     animation: none;
-  }
-
-  .homeIntro:has(~ div :focus-visible) {
-    visibility: hidden;
   }
 }
 
@@ -1123,7 +1112,7 @@
 @keyframes hero-intro-arrive {
   from {
     opacity: 0;
-    transform: translateY(16px) rotate(1deg);
+    transform: translateY(-0.75em);
   }
   to {
     opacity: 1;
@@ -1134,7 +1123,24 @@
 @keyframes hero-intro-word {
   from {
     opacity: 0;
-    transform: translate(0.32em, -0.16em) rotate(8deg) scaleY(0.2);
+    transform: translate(40%, -10%) rotate(8deg) scale(0.85, 0.1);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes hero-background-arrive {
+  to {
+    clip-path: ellipse(150% 130% at 100% 100%);
+  }
+}
+
+@keyframes hero-mark-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
   }
   to {
     opacity: 1;
@@ -1145,7 +1151,7 @@
 @keyframes home-intro-header {
   from {
     opacity: 0;
-    transform: translateY(-24px);
+    transform: translateY(-100%);
   }
   to {
     opacity: 1;
@@ -1156,15 +1162,26 @@
 @keyframes hero-intro-art-arrive {
   from {
     opacity: 0;
-    transform: translateY(34px) rotate(-10deg) scale(0.96);
+    transform: translateY(5em) rotate(-43deg);
   }
   76% {
     opacity: 1;
-    transform: translateY(-2px) rotate(1deg) scale(1);
+    transform: translateY(-0.125em) rotate(1deg);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes hero-note-arrive {
+  from {
+    opacity: 0;
+    translate: 0 -0.75em;
+  }
+  to {
+    opacity: 0.75;
+    translate: 0 0;
   }
 }
 
@@ -1809,7 +1826,7 @@
   max-width: 11ch;
   margin: 0;
   color: var(--home-navy);
-  font-family: var(--font-display);
+  font-family: 'NotaAardvarkChamp', var(--font-display);
   font-size: 10em;
   font-weight: 700;
   letter-spacing: -0.01em;
