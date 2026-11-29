@@ -22,7 +22,18 @@ export function SequenciaAbertura({
     const context = canvas?.getContext('2d');
     if (!canvas || !section || !context) return;
 
-    const quadros: Array<HTMLImageElement | undefined> = new Array(TOTAL_DE_QUADROS);
+    const quadros: Array<ImageBitmap | HTMLImageElement | undefined> = new Array(TOTAL_DE_QUADROS);
+    const personalizador = new Worker(new URL('./livros.worker.ts', import.meta.url));
+    const conclusoes = new Map<number, () => void>();
+    personalizador.onmessage = ({ data }: MessageEvent<{ indice: number; quadro?: ImageBitmap }>) => {
+      if (parado) { data.quadro?.close(); return; }
+      if (data.quadro) {
+        quadros[data.indice] = data.quadro;
+        if (data.indice === quadroAtual) desenhar(data.quadro);
+      }
+      conclusoes.get(data.indice)?.();
+      conclusoes.delete(data.indice);
+    };
     const carregando = new Set<number>();
     const fila: Array<[number, number]> = [];
     let processandoFila = false;
@@ -33,11 +44,11 @@ export function SequenciaAbertura({
     let visivel = false;
     let parado = false;
 
-    const desenhar = (imagem?: HTMLImageElement) => {
+    const desenhar = (imagem?: ImageBitmap | HTMLImageElement) => {
       if (!imagem || parado) return;
-      const proporcao = Math.max(canvas.width / imagem.naturalWidth, canvas.height / imagem.naturalHeight);
-      const largura = imagem.naturalWidth * proporcao;
-      const altura = imagem.naturalHeight * proporcao;
+      const proporcao = Math.max(canvas.width / imagem.width, canvas.height / imagem.height);
+      const largura = imagem.width * proporcao;
+      const altura = imagem.height * proporcao;
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(imagem, (canvas.width - largura) / 2, (canvas.height - altura) / 2, largura, altura);
     };
@@ -57,18 +68,26 @@ export function SequenciaAbertura({
       if (parado || indice < 0 || indice >= TOTAL_DE_QUADROS || quadros[indice] || carregando.has(indice)) return;
       carregando.add(indice);
       const imagem = new Image();
-      imagem.onload = () => {
+      imagem.onload = async () => {
         if (parado) return;
-        quadros[indice] = imagem;
-        carregando.delete(indice);
-        if (indice === quadroAtual) desenhar(imagem);
-        aoCarregar?.();
+        try {
+          const bitmap = await createImageBitmap(imagem);
+          if (parado) { bitmap.close(); return; }
+          conclusoes.set(indice, () => {
+            carregando.delete(indice);
+            aoCarregar?.();
+          });
+          personalizador.postMessage({ indice, imagem: bitmap }, [bitmap]);
+        } catch {
+          carregando.delete(indice);
+          if (!parado) aoCarregar?.();
+        }
       };
       imagem.onerror = () => {
         carregando.delete(indice);
         if (!parado) aoCarregar?.();
       };
-      imagem.src = `/images/notaa-sequence/frame_${String(indice).padStart(3, '0')}.webp`;
+      imagem.src = `/images/aardvark-sequence/frame_${String(indice).padStart(3, '0')}.webp`;
     };
 
     const processarFila = () => {
@@ -141,6 +160,9 @@ export function SequenciaAbertura({
 
     return () => {
       parado = true;
+      personalizador.terminate();
+      conclusoes.clear();
+      quadros.forEach((quadro) => { if (quadro instanceof ImageBitmap) quadro.close(); });
       window.cancelAnimationFrame(animacao);
       observador.disconnect();
       window.removeEventListener('resize', redimensionar);
