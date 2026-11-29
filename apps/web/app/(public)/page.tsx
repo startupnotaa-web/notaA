@@ -82,6 +82,17 @@ export default function Home() {
   return (
     <div data-theme="light" className="min-h-screen overflow-x-clip bg-surface font-text text-ink">
       <RolagemLenis />
+      <div className={styles.homeIntro} aria-hidden="true">
+        <svg className={styles.homeIntroRibbon} viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <path
+            d="M-75 -140C-41 65 22 523 135 542C251 560 229 71 355 77C478 83 410 820 523 900C650 988 638 409 773 425C884 438 866 968 1010 1125"
+            pathLength="1"
+          />
+        </svg>
+        <div className={styles.homeIntroMark}>
+          <NotaASimbolo className="h-auto w-full" />
+        </div>
+      </div>
       <div>
         <CabecalhoAbertura />
         <main id="conteudo" tabIndex={-1}>
@@ -123,11 +134,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </div>
-            <div className={styles.clubHeroMark}>
-              <Link href="/cadastro" aria-label="Criar conta na Nota A">
-                <NotaASimbolo className={styles.clubHeroLogo} />
-              </Link>
             </div>
             <FundoAbertura className={styles.clubHeroBackdrop} />
             <SequenciaAbertura
