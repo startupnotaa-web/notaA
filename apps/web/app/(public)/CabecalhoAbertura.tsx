@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ArrowUpRight, GraduationCap, Presentation, School, Landmark } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
@@ -25,8 +25,29 @@ export function CabecalhoAbertura() {
   const [navbarRecolhida, setNavbarRecolhida] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const navegandoPorAncora = useRef(false);
+  const fimDaAncora = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const gatilhoAmbientes = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const retomarRolagemManual = () => {
+      navegandoPorAncora.current = false;
+      clearTimeout(fimDaAncora.current);
+    };
+    const teclaDeRolagem = (evento: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(evento.key)) retomarRolagemManual();
+    };
+    window.addEventListener('wheel', retomarRolagemManual, { passive: true });
+    window.addEventListener('touchstart', retomarRolagemManual, { passive: true });
+    window.addEventListener('keydown', teclaDeRolagem);
+    return () => {
+      clearTimeout(fimDaAncora.current);
+      window.removeEventListener('wheel', retomarRolagemManual);
+      window.removeEventListener('touchstart', retomarRolagemManual);
+      window.removeEventListener('keydown', teclaDeRolagem);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuAberto && !ambientesAberto) return;
@@ -68,12 +89,20 @@ export function CabecalhoAbertura() {
 
     function acompanharRolagem() {
       const posicaoAtual = window.scrollY;
+      if (navegandoPorAncora.current) {
+        setNavbarRecolhida(false);
+        deslocamentoAcumulado = 0;
+        ultimaPosicao = posicaoAtual;
+        clearTimeout(fimDaAncora.current);
+        fimDaAncora.current = setTimeout(() => { navegandoPorAncora.current = false; }, 250);
+        return;
+      }
       const deslocamento = posicaoAtual - ultimaPosicao;
       if (Math.sign(deslocamento) !== Math.sign(deslocamentoAcumulado)) {
         deslocamentoAcumulado = 0;
       }
 
-      if (menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.contains(document.activeElement)) {
+      if (menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.querySelector(':focus-visible')) {
         setNavbarRecolhida(false);
         deslocamentoAcumulado = 0;
       } else {
@@ -96,6 +125,14 @@ export function CabecalhoAbertura() {
   }, [menuAberto, ambientesAberto]);
 
   const fecharMenus = () => { setMenuAberto(false); setAmbientesAberto(false); };
+  const navegarParaSecao = (evento: MouseEvent<HTMLAnchorElement>) => {
+    if (evento.defaultPrevented || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+    navegandoPorAncora.current = true;
+    clearTimeout(fimDaAncora.current);
+    fimDaAncora.current = setTimeout(() => { navegandoPorAncora.current = false; }, 6000);
+    setNavbarRecolhida(false);
+    fecharMenus();
+  };
   const botaoAmbientes = (id: string) => (
     <button type="button" className={styles.notaAmbientesToggle} aria-expanded={ambientesAberto} aria-controls={id}
       onClick={(evento) => { gatilhoAmbientes.current = evento.currentTarget; setAmbientesAberto((valor) => !valor); }}
@@ -138,7 +175,7 @@ export function CabecalhoAbertura() {
         </Link>
 
         <nav className={styles.notaNavigation} aria-label="Navegação principal">
-          {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaNavigationLink} href={href} onClick={fecharMenus}>{nome}</a>)}
+          {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaNavigationLink} href={href} onClick={navegarParaSecao}>{nome}</a>)}
           <div className={styles.notaAmbientesWrap}>
             {botaoAmbientes('nota-ambientes-desktop')}
             {listaAmbientes('nota-ambientes-desktop')}
@@ -165,7 +202,7 @@ export function CabecalhoAbertura() {
 
         {menuAberto && (
           <nav id="nota-menu-mobile" className={styles.notaMobilePanel} aria-label="Menu principal">
-            {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaMobileLink} href={href} onClick={fecharMenus}>{nome}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
+            {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaMobileLink} href={href} onClick={navegarParaSecao}>{nome}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
             <div className={styles.notaMobileAmbientes}>
               {botaoAmbientes('nota-ambientes-mobile')}
               {listaAmbientes('nota-ambientes-mobile')}

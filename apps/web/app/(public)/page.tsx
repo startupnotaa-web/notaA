@@ -15,6 +15,7 @@ import { RolagemLenis } from './RolagemLenis';
 import { ConexoesHome } from './ConexoesHome';
 import { FaqEstavel } from './FaqEstavel';
 import { EfeitosRodape } from './EfeitosRodape';
+import { DesenhoRolagem } from './DesenhoRolagem';
 
 // A CSP com nonce exige HTML gerado por requisição.
 export const dynamic = 'force-dynamic';
@@ -84,8 +85,9 @@ function CaixaHome() {
 
 export default function Home() {
   return (
-    <div data-theme="light" className="min-h-screen overflow-x-clip bg-surface font-text text-ink">
+    <div data-pencil-page data-theme="light" className="relative min-h-screen overflow-x-clip bg-surface font-text text-ink">
       <RolagemLenis />
+      <DesenhoRolagem />
       <div className={styles.homeIntro} aria-hidden="true">
         <svg className={styles.homeIntroRibbon} viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <path
@@ -385,6 +387,7 @@ export default function Home() {
         </div>
         <div className={styles.footerBar}>
           <div className={`${LARGURA} ${styles.footerGrid}`}>
+            <div className={styles.footerBarLeft}>
             <div className={styles.footerSignature}>
               <Link href="/" className={`${styles.footerSignatureLogo} ${FOCO}`} aria-label="Nota A, página inicial">
                 <NotaASimbolo className="h-auto w-8" /> Nota A
@@ -408,6 +411,7 @@ export default function Home() {
                 Contato
               </a>
             </nav>
+            </div>
             <div className={styles.legal}>
               <p>© 2026 Nota A. Todos os direitos reservados.</p>
               {juridicoCompleto() && (
