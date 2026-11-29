@@ -8,7 +8,7 @@ import { FallbackProfessores } from '../../_landing/fallbacks/FallbackProfessore
 import { EstudioProfessor, PainelDemonstrativo } from './EstudioProfessor';
 import styles from './professor.module.css';
 export const metadata = metadadosDaPagina({
-  titulo: 'Nota A Professor — ensinar abre caminhos',
+  titulo: 'Nota A Professor — seu olhar faz a diferença',
   descricao:
     'Um espaço para organizar turmas e acompanhar cada aluno. Explore o ambiente do professor da Nota A e uma demonstração com dados fictícios.',
   caminho: '/professores',
@@ -51,32 +51,35 @@ export default function Professores() {
         </nav>
         <div className={styles.access}>
           <Link href="/login">Entrar</Link>
-          <Link href="/cadastro" className={styles.smallButton}>
+          <Link href="/cadastro" className={styles.smallButton} data-prof-hover>
             Começar <ArrowUpRight size={16} />
           </Link>
         </div>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="professor-titulo">
-          <span className={styles.heroLabel}>QUEM ENSINA TAMBÉM TRANSFORMA.</span>
+          <span className={styles.heroLabel}>NOTA A PARA QUEM ENSINA.</span>
           <h1 id="professor-titulo">
             <span className={styles.titleMask}>
-              <span data-prof-title>Ensinar é</span>
+              <span data-prof-title>Seu olhar</span>
             </span>
             <span className={styles.titleMask}>
               <span data-prof-title>
-                <em>abrir</em>
+                <em>faz a</em>
               </span>
             </span>
             <span className={styles.titleMask}>
               <span data-prof-title>
-                caminhos
+                diferença.
                 <span className={styles.titleStar} aria-hidden="true">
                   ✳
                 </span>
               </span>
             </span>
           </h1>
+          <div className={styles.heroOrbit} aria-hidden="true">
+            <span>✳</span>
+          </div>
           <PalcoProfessores className={styles.scene} fallback={<FallbackProfessores />} />
           <div className={styles.heroCopy}>
             <p>
@@ -84,7 +87,7 @@ export default function Professores() {
               próximo passo.
             </p>
             <div>
-              <Link href="/cadastro" className={styles.button}>
+              <Link href="/cadastro" className={styles.button} data-prof-hover>
                 Começar a ensinar <ArrowUpRight size={19} />
               </Link>
               <a href="#painel" className={styles.inlineLink}>
@@ -97,6 +100,9 @@ export default function Professores() {
             <br />
             um novo caminho.
           </span>
+          <div className={styles.heroTicker} aria-hidden="true">
+            <span data-prof-marquee>ENSINAR É ABRIR CAMINHOS. ✳ ENSINAR É ABRIR CAMINHOS. ✳</span>
+          </div>
           <div className={styles.heroFoot}>
             <a href="#caminhos">
               <ArrowDown size={17} /> ACOMPANHE ESSA IDEIA
@@ -104,16 +110,36 @@ export default function Professores() {
             <span>NOTA A / CADERNO DO PROFESSOR</span>
           </div>
         </section>
+        <section className={styles.reading} aria-labelledby="professor-ideia">
+          <p>O QUE NOS MOVE</p>
+          <h2 id="professor-ideia" data-prof-reading>
+            <span>Uma</span> <span>turma</span> <span>não</span> <span>é</span> <span>um</span>{' '}
+            <span>número.</span> <span>É</span> <span>um</span> <span>mundo</span> <span>de</span>{' '}
+            <span>possibilidades.</span>
+          </h2>
+          <div>
+            <span>01 — UM NOVO JEITO DE ACOMPANHAR</span>
+            <p>Conhecer o conjunto. Perceber os detalhes. Escolher o próximo passo.</p>
+          </div>
+        </section>
         <section
           id="caminhos"
           className={styles.journey}
           aria-label="Três formas de acompanhar a aprendizagem"
-          data-prof-journey
         >
+          <div className={styles.journeyHeading}>
+            <span>SEU OLHAR, EM TRÊS TEMPOS</span>
+            <h2>
+              Do todo
+              <br />
+              <em>ao detalhe.</em>
+            </h2>
+            <p>Informação para apoiar quem está sempre procurando um novo jeito de ensinar.</p>
+          </div>
           <div className={styles.journeyViewport}>
-            <div className={styles.journeyTrack} data-prof-track>
-              <article className={styles.journeyPanel}>
-                <div className={styles.journeyCopy}>
+            <div className={styles.journeyTrack}>
+              <article className={styles.journeyPanel} data-prof-layer>
+                <div className={styles.journeyCopy} data-prof-reveal>
                   <span>01 / O CONJUNTO</span>
                   <h2>
                     Antes de tudo,
@@ -125,10 +151,10 @@ export default function Professores() {
                     perceber o que a turma está vivendo.
                   </p>
                   <span className={styles.scrollPrompt}>
-                    CONTINUE ROLANDO <ArrowRight size={17} />
+                    CONTINUE EXPLORANDO <ArrowRight size={17} />
                   </span>
                 </div>
-                <div className={styles.classArt} aria-hidden="true">
+                <div className={styles.classArt} data-prof-parallax aria-hidden="true">
                   <div className={styles.classArtTitle}>PRESENTES NA MESMA HISTÓRIA.</div>
                   <div>
                     {['Ana', 'Bruno', 'Clara', 'Davi', 'Eva', 'Felipe'].map((name, i) => (
@@ -144,8 +170,11 @@ export default function Professores() {
                   <p>Cada nome importa.</p>
                 </div>
               </article>
-              <article className={`${styles.journeyPanel} ${styles.individualPanel}`}>
-                <div className={styles.journeyCopy}>
+              <article
+                className={`${styles.journeyPanel} ${styles.individualPanel}`}
+                data-prof-layer
+              >
+                <div className={styles.journeyCopy} data-prof-reveal>
                   <span>02 / O DETALHE</span>
                   <h2>
                     De perto,
@@ -157,10 +186,10 @@ export default function Professores() {
                     e redações. Os detalhes ajudam a formular novas perguntas.
                   </p>
                   <span className={styles.scrollPrompt}>
-                    TEM MAIS ADIANTE <ArrowRight size={17} />
+                    CADA ALUNO IMPORTA <ArrowRight size={17} />
                   </span>
                 </div>
-                <div className={styles.individualArt} aria-hidden="true">
+                <div className={styles.individualArt} data-prof-parallax aria-hidden="true">
                   <span>OLHAR INDIVIDUAL</span>
                   <strong>Bruno.</strong>
                   <div>
@@ -175,8 +204,8 @@ export default function Professores() {
                   <small>COMPOSIÇÃO ILUSTRATIVA / DADOS FICTÍCIOS</small>
                 </div>
               </article>
-              <article className={`${styles.journeyPanel} ${styles.nextPanel}`}>
-                <div className={styles.journeyCopy}>
+              <article className={`${styles.journeyPanel} ${styles.nextPanel}`} data-prof-layer>
+                <div className={styles.journeyCopy} data-prof-reveal>
                   <span>03 / O PRÓXIMO PASSO</span>
                   <h2>
                     Outra tentativa.
@@ -191,7 +220,7 @@ export default function Professores() {
                     Agora explore o painel <ArrowDown size={20} />
                   </a>
                 </div>
-                <div className={styles.ideaArt} aria-hidden="true">
+                <div className={styles.ideaArt} data-prof-parallax aria-hidden="true">
                   <span>↗</span>
                   <p>
                     Rever.
@@ -223,7 +252,9 @@ export default function Professores() {
               experimentar, sem cadastro.
             </p>
           </div>
-          <PainelDemonstrativo />
+          <div className={styles.dashboardReveal} data-prof-dashboard>
+            <PainelDemonstrativo />
+          </div>
           <p className={styles.demoNote}>
             Dados fictícios. A demonstração não salva alterações nem substitui o ambiente
             autenticado.
@@ -331,7 +362,7 @@ export default function Professores() {
             Bora ensinar<span aria-hidden="true">?</span>
           </h2>
           <div>
-            <Link href="/cadastro" className={styles.button}>
+            <Link href="/cadastro" className={styles.button} data-prof-hover>
               Criar meu acesso <ArrowUpRight size={20} />
             </Link>
             <Link href="/login" className={styles.inlineLink}>

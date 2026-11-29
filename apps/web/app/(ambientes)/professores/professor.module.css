@@ -21,7 +21,7 @@
   font-weight: 700;
 }
 .dashboardMark svg {
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .demoBadge {
   font:
@@ -54,14 +54,14 @@
 .railLine {
   width: 25px;
   height: 1px;
-  background: var(--home-lavender);
+  background: var(--on-primary);
   margin-block: 29px;
 }
 .dashboardRail small {
   font:
     9px/2.5 ui-monospace,
     monospace;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .railBottom {
   margin-top: auto;
@@ -228,8 +228,8 @@
   background: var(--paper);
 }
 .studentRow[aria-pressed='true'] {
-  background: var(--violet-tint);
-  box-shadow: inset 2px 0 0 var(--primary);
+  background: var(--enem-yellow);
+  box-shadow: inset 2px 0 0 var(--home-navy);
 }
 .studentRow > span:first-child {
   display: flex;
@@ -312,7 +312,7 @@
   place-items: center;
   width: 49px;
   height: 49px;
-  background: var(--home-lavender);
+  background: var(--on-primary);
   color: var(--home-navy);
   font:
     12px ui-monospace,
@@ -371,10 +371,10 @@
   background: var(--line);
 }
 .studentDetail meter::-webkit-meter-optimum-value {
-  background: var(--brand-violet);
+  background: var(--home-navy);
 }
 .studentDetail meter::-moz-meter-bar {
-  background: var(--brand-violet);
+  background: var(--home-navy);
 }
 .focusNote {
   display: flex;
@@ -383,7 +383,7 @@
   padding-top: 20px;
   border-top: 1px solid var(--line);
   margin-top: 25px;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .focusNote > svg {
   flex-shrink: 0;
@@ -431,7 +431,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--home-navy);
   flex-shrink: 0;
 }
 .demoBottom > p {
@@ -548,7 +548,7 @@
   color: var(--on-primary) !important;
 }
 .smallButton:hover {
-  background: var(--primary);
+  background: var(--home-navy);
 }
 .hero {
   position: relative;
@@ -585,7 +585,7 @@
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .titleStar {
   display: inline-block;
@@ -633,7 +633,7 @@
     transform 0.2s;
 }
 .button:hover {
-  background: var(--primary);
+  background: var(--home-navy);
   transform: translateY(-3px);
 }
 .inlineLink {
@@ -653,7 +653,7 @@
     italic 29px/1.05 Georgia,
     serif;
   transform: rotate(-9deg);
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .heroFoot {
   position: relative;
@@ -700,7 +700,7 @@
     9px ui-monospace,
     monospace;
   letter-spacing: 0.08em;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .page h2 {
   font: 700 clamp(48px, 5.7vw, 83px)/1.04 var(--prof-title);
@@ -718,7 +718,7 @@
   line-height: 1.8;
   max-width: 450px;
   margin-top: 26px;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .scrollPrompt {
   display: flex;
@@ -729,14 +729,14 @@
     monospace;
   letter-spacing: 0.06em;
   margin-top: 35px;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .classArt {
   transform: rotate(5deg);
   padding: 32px;
   background: var(--enem-yellow);
   color: var(--home-navy);
-  box-shadow: 12px 14px 0 color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow: 12px 14px 0 color-mix(in srgb, var(--home-navy) 55%, transparent);
 }
 .classArtTitle {
   font:
@@ -771,7 +771,7 @@
   font: 700 33px var(--prof-title);
 }
 .classArt > div > span:nth-child(even) b {
-  background: var(--primary);
+  background: var(--home-navy);
   color: var(--on-primary);
 }
 .classArt svg {
@@ -794,7 +794,29 @@
     serif;
 }
 .individualPanel {
-  background: var(--primary);
+  background: var(--surface);
+  color: var(--home-navy);
+}
+.individualPanel .journeyCopy > span:first-child,
+.individualPanel .journeyCopy > p,
+.individualPanel .scrollPrompt {
+  color: var(--ink-muted);
+}
+.individualPanel .journeyCopy em {
+  color: var(--home-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--enem-yellow);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.08em;
+}
+.individualPanel .individualArt {
+  border: 1px solid var(--line);
+  box-shadow: 12px 12px 0 var(--enem-yellow);
+}
+.individualPanel .individualArt > span {
+  display: block;
+  background: var(--enem-yellow);
+  padding: 12px;
 }
 .individualArt {
   position: relative;
@@ -827,7 +849,7 @@
   display: block;
   height: 8px;
   margin-top: 8px;
-  background: linear-gradient(to right, var(--primary) var(--bar), var(--line) var(--bar));
+  background: linear-gradient(to right, var(--home-navy) var(--bar), var(--line) var(--bar));
   border-radius: 5px;
 }
 .individualArt > p {
@@ -855,7 +877,7 @@
   color: var(--home-navy);
 }
 .nextPanel .journeyCopy em {
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .storyLink {
   display: inline-flex;
@@ -876,7 +898,7 @@
   font:
     400 120px/0.8 Georgia,
     serif;
-  color: var(--primary);
+  color: var(--home-navy);
   padding-left: 48%;
 }
 .ideaArt > p {
@@ -886,12 +908,12 @@
 }
 .ideaArt em {
   font-style: normal;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .ideaArt svg {
   width: 100%;
   height: 65px;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .demoSection {
   padding: 100px 6%;
@@ -916,7 +938,7 @@
 }
 .demoHeading em {
   font-style: normal;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .demoHeading > p {
   font-size: 16px;
@@ -987,7 +1009,7 @@
 .teacherStatement {
   position: relative;
   overflow: hidden;
-  background: var(--primary);
+  background: var(--home-navy);
   color: var(--on-primary);
   padding: 70px 6%;
   text-align: center;
@@ -1010,7 +1032,7 @@
   font-size: 15px;
   line-height: 1.8;
   margin-top: 25px;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .contexts {
   padding: 90px 6%;
@@ -1029,7 +1051,7 @@
 }
 .contextHeading em {
   font-style: normal;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .contextGrid {
   display: grid;
@@ -1107,7 +1129,7 @@
 }
 .faq h2 em {
   font-style: normal;
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .faq details {
   border-top: 1px solid var(--line);
@@ -1164,7 +1186,7 @@
   letter-spacing: -0.055em;
 }
 .closing h2 > span {
-  color: var(--primary);
+  color: var(--home-navy);
 }
 .closing > div:not(.closingDoodle) {
   display: flex;
@@ -1181,7 +1203,7 @@
   font:
     400 420px/0.8 Georgia,
     serif;
-  color: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: color-mix(in srgb, var(--home-navy) 15%, transparent);
   transform: rotate(15deg);
   pointer-events: none;
 }
@@ -1199,7 +1221,7 @@
 }
 .footer > span {
   font-size: 11px;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .footer nav {
   display: flex;
@@ -1211,7 +1233,7 @@
 .footer small {
   width: 100%;
   font-size: 9px;
-  color: var(--home-lavender);
+  color: var(--on-primary);
 }
 .fallbackScene {
   position: absolute;
@@ -1266,29 +1288,7 @@
     transparent 20px 35px
   );
 }
-@media (min-width: 901px) {
-  .page[data-prof-motion='true'] .journey {
-    height: 270svh;
-  }
-  .page[data-prof-motion='true'] .journeyViewport {
-    height: 100svh;
-    position: sticky;
-    top: 0;
-  }
-  .page[data-prof-motion='true'] .journeyTrack {
-    flex-direction: row;
-    width: 300%;
-    height: 100%;
-    will-change: transform;
-  }
-  .page[data-prof-motion='true'] .journeyPanel {
-    flex: 0 0 33.333333%;
-    width: 33.333333%;
-    padding: 45px 2.3%;
-    height: 100%;
-    min-height: 0;
-  }
-}
+
 @media (max-width: 1100px) {
   .header {
     padding: 14px 18px;
@@ -1842,5 +1842,512 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Vertical scroll composition: reveal, depth and overlapping paper layers. */
+.header {
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 27px 5%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--home-navy) 20%, transparent);
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.hero {
+  padding-top: 155px;
+  min-height: 1040px;
+  border-radius: 0 0 44px 44px;
+}
+.hero h1 {
+  font-size: clamp(85px, 9.9vw, 150px);
+  line-height: 0.98;
+  margin-top: 34px;
+}
+.hero h1 em {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--home-navy);
+}
+.heroCopy {
+  width: 42%;
+  margin-top: 30px;
+}
+.heroCopy > p {
+  font-size: 17px;
+  max-width: 390px;
+}
+.scene {
+  inset: 105px -9% 210px 35%;
+}
+.heroOrbit {
+  position: absolute;
+  width: 47vw;
+  height: 47vw;
+  max-width: 720px;
+  max-height: 720px;
+  right: 0;
+  top: 140px;
+  border: 1px solid color-mix(in srgb, var(--home-navy) 18%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(-15deg);
+}
+.heroOrbit::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border: 1px dashed color-mix(in srgb, var(--home-navy) 17%, transparent);
+  border-radius: 50%;
+}
+.heroOrbit > span {
+  position: absolute;
+  right: 14%;
+  top: 0;
+  font: 400 80px/1 var(--font-display);
+  color: var(--surface);
+}
+.handwritten {
+  right: 8%;
+  bottom: 195px;
+  font-size: 28px;
+}
+.heroTicker {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--home-navy) 25%, transparent);
+  margin: 55px -5.6% 0;
+  padding-top: 20px;
+}
+.heroTicker > span {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font: 700 clamp(42px, 5vw, 80px)/1.05 var(--prof-title);
+  letter-spacing: -0.04em;
+  color: var(--home-navy);
+  will-change: transform;
+}
+.heroFoot {
+  margin-top: 25px;
+  border: 0;
+  padding-top: 0;
+}
+.reading {
+  padding: 100px 8% 85px;
+  max-width: 1600px;
+  margin: auto;
+}
+.reading > p {
+  font:
+    9px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.reading h2 {
+  font: 600 clamp(43px, 5.4vw, 82px)/1.18 var(--font-display);
+  letter-spacing: -0.055em;
+  margin-top: 35px;
+  max-width: 1200px;
+}
+.reading h2 > span {
+  display: inline-block;
+}
+.reading > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 35px;
+  margin-top: 45px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.reading > div > span {
+  font:
+    8px/1.8 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+.reading > div > p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 320px;
+  color: var(--ink-muted);
+}
+.journey {
+  background: var(--paper);
+  color: var(--home-navy);
+  padding: 0 4% 70px;
+}
+.journeyHeading {
+  max-width: 1380px;
+  margin: 0 auto 50px;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 35px;
+  align-items: end;
+  padding: 30px 2%;
+}
+.journeyHeading > span {
+  font:
+    8px/1.8 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  align-self: start;
+  padding-top: 10px;
+  color: var(--ink-muted);
+}
+.journeyHeading h2 {
+  font-size: clamp(50px, 6vw, 88px);
+}
+.journeyHeading h2 em {
+  font-style: normal;
+}
+.journeyHeading > p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-muted);
+}
+.journeyViewport {
+  overflow: visible;
+  max-width: 1440px;
+  margin: auto;
+}
+.journeyTrack {
+  gap: 40px;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 0;
+}
+.journeyPanel {
+  background: var(--home-navy);
+  color: var(--on-primary);
+  border-radius: 34px;
+  min-height: 630px;
+  padding: 60px 6%;
+  gap: 9%;
+  transform-origin: 50% 0;
+  box-shadow: 0 -8px 35px color-mix(in srgb, var(--home-navy) 5%, transparent);
+}
+.individualPanel {
+  background: var(--surface);
+  color: var(--home-navy);
+  border: 1px solid var(--line);
+}
+.nextPanel {
+  background: var(--enem-yellow);
+  color: var(--home-navy);
+}
+.journeyPanel .journeyCopy > span:first-child {
+  display: inline-block;
+  padding-bottom: 15px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.classArt,
+.individualArt {
+  box-shadow: 9px 11px 0 color-mix(in srgb, var(--on-primary) 12%, transparent);
+}
+.individualPanel .individualArt {
+  box-shadow: 10px 12px 0 var(--enem-yellow);
+}
+.individualArt i {
+  transform-origin: 0 50%;
+}
+.journeyCopy .scrollPrompt {
+  display: none;
+}
+.dashboardReveal {
+  perspective: 1400px;
+}
+.demoSection {
+  padding-top: 45px;
+}
+.teacherStatement {
+  padding: 85px 6%;
+  border-radius: 40px;
+  width: 92%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.teacherStatement > span {
+  font-size: 110px;
+}
+.teacherStatement h2 {
+  font-size: clamp(40px, 5.1vw, 75px);
+}
+.contexts {
+  padding-top: 100px;
+}
+.contextGrid article {
+  border-radius: 6px 30px 30px 30px;
+}
+.closing {
+  border-radius: 38px 38px 0 0;
+  padding-top: 70px;
+}
+.closing h2 {
+  font-size: clamp(70px, 11.5vw, 170px);
+}
+.button:hover {
+  transform: none;
+}
+@media (min-width: 901px) {
+  .page[data-prof-effects='true'] .journeyPanel {
+    position: sticky;
+    top: 28px;
+  }
+  .page[data-prof-effects='true'] .journeyPanel:nth-child(2) {
+    top: 48px;
+  }
+  .page[data-prof-effects='true'] .journeyPanel:nth-child(3) {
+    top: 68px;
+  }
+}
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 970px;
+  }
+  .scene {
+    inset: 140px -14% 225px 32%;
+  }
+  .hero h1 {
+    font-size: 10vw;
+  }
+  .heroTicker {
+    margin-top: 45px;
+  }
+  .heroOrbit {
+    top: 220px;
+    width: 53vw;
+    height: 53vw;
+    right: -4%;
+  }
+  .handwritten {
+    font-size: 24px;
+    bottom: 175px;
+  }
+  .journeyHeading {
+    grid-template-columns: 0.8fr 1.4fr;
+    gap: 25px;
+  }
+  .journeyHeading > p {
+    grid-column: 2;
+  }
+  .journeyPanel {
+    min-height: 610px;
+    padding: 45px 6%;
+    gap: 7%;
+  }
+  .reading {
+    padding: 75px 7%;
+  }
+  .reading h2 {
+    font-size: 6vw;
+  }
+}
+@media (max-width: 700px) {
+  .header {
+    padding: 21px 5%;
+    gap: 15px;
+  }
+  .hero {
+    padding-top: 117px;
+    min-height: 1070px;
+    border-radius: 0 0 27px 27px;
+  }
+  .heroLabel {
+    font-size: 7px;
+  }
+  .hero h1 {
+    font-size: clamp(50px, 12.2vw, 85px);
+    margin-top: 26px;
+  }
+  .hero h1 em {
+    -webkit-text-stroke: 1px var(--home-navy);
+  }
+  .heroCopy {
+    width: 100%;
+    margin-top: 400px;
+  }
+  .heroCopy > p {
+    font-size: 14px;
+    max-width: none;
+  }
+  .heroOrbit {
+    top: 350px;
+    right: 0;
+    width: 95vw;
+    height: 95vw;
+  }
+  .heroOrbit > span {
+    font-size: 50px;
+  }
+  .scene {
+    inset: 315px -14% 305px -14%;
+  }
+  .handwritten {
+    top: 325px;
+    bottom: auto;
+    right: 7%;
+    font-size: 21px;
+  }
+  .heroTicker {
+    margin-top: 35px;
+    padding-top: 17px;
+  }
+  .heroTicker > span {
+    font-size: 39px;
+  }
+  .heroFoot {
+    margin-top: 20px;
+  }
+  .reading {
+    padding: 55px 6%;
+  }
+  .reading > p {
+    font-size: 7px;
+  }
+  .reading h2 {
+    font-size: clamp(31px, 8.2vw, 47px);
+    line-height: 1.2;
+    margin-top: 25px;
+  }
+  .reading > div {
+    display: block;
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+  .reading > div > span {
+    font-size: 7px;
+  }
+  .reading > div > p {
+    font-size: 12px;
+    margin-top: 18px;
+  }
+  .journey {
+    padding: 0 5% 45px;
+  }
+  .journeyHeading {
+    display: block;
+    margin-bottom: 25px;
+    padding: 0 2% 10px;
+  }
+  .journeyHeading > span {
+    font-size: 7px;
+  }
+  .journeyHeading h2 {
+    font-size: 48px;
+    margin-top: 22px;
+  }
+  .journeyHeading > p {
+    font-size: 12px;
+    margin-top: 22px;
+  }
+  .journeyHeading > p br {
+    display: none;
+  }
+  .journeyTrack {
+    gap: 22px;
+  }
+  .journeyPanel {
+    padding: 35px 8%;
+    min-height: 0;
+    gap: 28px;
+    border-radius: 23px;
+  }
+  .journeyCopy h2 {
+    font-size: 34px;
+  }
+  .journeyCopy > p {
+    font-size: 13px;
+  }
+  .journeyCopy > span:first-child {
+    font-size: 7px;
+  }
+  .classArt {
+    padding: 20px;
+    margin: 0 3px 8px;
+  }
+  .classArt > div:nth-child(2) {
+    gap: 17px 10px;
+  }
+  .classArt b {
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+  }
+  .classArtTitle {
+    font-size: 6px;
+  }
+  .classArt > div > span {
+    font-size: 10px;
+  }
+  .classArt > p {
+    font-size: 20px;
+  }
+  .individualArt {
+    padding: 23px;
+    margin: 0 3px 8px;
+  }
+  .individualArt > strong {
+    font-size: 45px;
+  }
+  .individualArt > div {
+    gap: 12px;
+  }
+  .individualArt > div > div > span {
+    font-size: 11px;
+  }
+  .individualArt > p {
+    font-size: 12px;
+  }
+  .ideaArt > p {
+    font-size: 33px;
+  }
+  .ideaArt > span {
+    font-size: 80px;
+  }
+  .demoSection {
+    padding-top: 10px;
+  }
+  .teacherStatement {
+    width: 90%;
+    padding: 48px 6%;
+    border-radius: 25px;
+  }
+  .teacherStatement > span {
+    font-size: 75px;
+  }
+  .teacherStatement h2 {
+    font-size: 28px;
+  }
+  .teacherStatement > p {
+    font-size: 12px;
+  }
+  .contexts {
+    padding-top: 60px;
+  }
+  .contextGrid article {
+    border-radius: 5px 23px 23px 23px;
+  }
+  .closing {
+    padding-top: 45px;
+    border-radius: 27px 27px 0 0;
+  }
+  .closing h2 {
+    font-size: 12.5vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroTicker > span {
+    will-change: auto;
+  }
+  .journeyPanel {
+    position: static !important;
   }
 }

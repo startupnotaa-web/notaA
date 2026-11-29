@@ -61,7 +61,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
   const key = new DirectionalLight(ctx.cor('surface'), 3);
   key.position.set(-4, 5, 8);
   base.cena.add(key);
-  const rim = new DirectionalLight(ctx.cor('home-lavender'), 1.4);
+  const rim = new DirectionalLight(ctx.cor('surface'), 1.4);
   rim.position.set(4, -1, 3);
   base.cena.add(rim);
   const material = (token: string, roughness = 0.55, metalness = 0) =>
@@ -187,7 +187,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
   kit.add(note);
   const barrel = new Mesh(
     new CylinderGeometry(0.085, 0.085, 3, 12),
-    material('primary', 0.3, 0.15),
+    material('home-navy', 0.3, 0.15),
   );
   pen.add(barrel);
   const ferrule = new Mesh(new CylinderGeometry(0.09, 0.09, 0.2, 12), metal);
@@ -197,7 +197,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
   tip.rotation.z = Math.PI;
   tip.position.y = -1.72;
   pen.add(tip);
-  const cap = new Mesh(new CylinderGeometry(0.09, 0.09, 0.3, 12), material('home-lavender'));
+  const cap = new Mesh(new CylinderGeometry(0.09, 0.09, 0.3, 12), material('enem-yellow'));
   cap.position.y = 1.5;
   pen.add(cap);
   pen.position.set(2.1, -0.4, 0.3);

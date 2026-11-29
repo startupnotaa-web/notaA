@@ -13,47 +13,95 @@ import {
 } from 'lucide-react';
 import styles from './professor.module.css';
 
-interface Context {
-  revert: () => void;
-}
-interface Engine {
+type Context = { revert: () => void };
+type Engine = {
   registerPlugin: (plugin: object) => void;
   context: (fn: () => void, root: Element) => Context;
   from: (target: object, vars: Record<string, unknown>) => unknown;
   fromTo: (target: object, from: Record<string, unknown>, to: Record<string, unknown>) => unknown;
   to: (target: object, vars: Record<string, unknown>) => unknown;
-}
-type AnimatedWindow = Window & { gsap?: Engine; ScrollTrigger?: { refresh: () => void } };
-let loading: Promise<Engine> | undefined;
-function load() {
-  if (loading) return loading;
-  const w = window as AnimatedWindow;
-  const script = (name: string) =>
-    new Promise<void>((resolve, reject) => {
-      const existing = document.querySelector<HTMLScriptElement>(
-        `script[src="/vendor/${name}.min.js"]`,
-      );
-      const el = existing ?? document.createElement('script');
-      el.addEventListener('load', () => resolve(), { once: true });
-      el.addEventListener('error', () => reject(new Error('Animação indisponível')), {
-        once: true,
-      });
-      if (!existing) {
-        el.src = `/vendor/${name}.min.js`;
-        document.head.appendChild(el);
-      }
-    });
-  loading = (async () => {
-    if (!w.gsap) await script('gsap');
-    if (!w.ScrollTrigger) await script('ScrollTrigger');
-    if (!w.gsap || !w.ScrollTrigger) throw new Error('Animação indisponível');
-    w.gsap.registerPlugin(w.ScrollTrigger);
-    return w.gsap;
-  })().catch((error: unknown) => {
-    loading = undefined;
-    throw error;
+  ticker: {
+    add: (fn: (time: number) => void) => void;
+    remove: (fn: (time: number) => void) => void;
+  };
+};
+type MotionControl = { cancel: () => void };
+type MotionEngine = {
+  animate: (
+    target: Element | Element[],
+    values: Record<string, unknown>,
+    options: Record<string, unknown>,
+  ) => MotionControl;
+  hover: (target: Element[], callback: (el: Element) => () => void) => () => void;
+};
+type Trigger = { refresh: () => void; update: () => void };
+type SmoothScroll = {
+  destroy: () => void;
+  raf: (time: number) => void;
+  on: (event: string, callback: () => void) => void;
+  off: (event: string, callback: () => void) => void;
+};
+type BrowserAnimation = {
+  gsap?: Engine;
+  ScrollTrigger?: Trigger;
+  Motion?: MotionEngine;
+  Lenis?: new (options: Record<string, unknown>) => SmoothScroll;
+};
+const browser = () => window as unknown as BrowserAnimation;
+const scripts = new Map<string, Promise<void>>();
+function vendor(name: string) {
+  const available = () =>
+    name === 'lenis'
+      ? !!browser().Lenis
+      : name === 'motion'
+        ? !!browser().Motion
+        : name === 'gsap'
+          ? !!browser().gsap
+          : !!browser().ScrollTrigger;
+  if (available()) return Promise.resolve();
+  if (scripts.has(name)) return scripts.get(name)!;
+  const promise = new Promise<void>((resolve, reject) => {
+    const found = document.querySelector<HTMLScriptElement>(`script[src="/vendor/${name}.min.js"]`);
+    const el = found ?? document.createElement('script');
+    el.addEventListener(
+      'load',
+      () => {
+        if (available()) resolve();
+        else {
+          scripts.delete(name);
+          reject(new Error('Animation unavailable'));
+        }
+      },
+      { once: true },
+    );
+    el.addEventListener(
+      'error',
+      () => {
+        scripts.delete(name);
+        el.remove();
+        reject(new Error('Animation unavailable'));
+      },
+      { once: true },
+    );
+    if (!found) {
+      el.src = `/vendor/${name}.min.js`;
+      el.async = true;
+      document.head.appendChild(el);
+    }
   });
-  return loading;
+  scripts.set(name, promise);
+  return promise;
+}
+async function load() {
+  await vendor('gsap');
+  await vendor('ScrollTrigger');
+  const gsap = browser().gsap!;
+  gsap.registerPlugin(browser().ScrollTrigger!);
+  return gsap;
+}
+async function loadMotion() {
+  await vendor('motion');
+  return browser().Motion!;
 }
 
 export function EstudioProfessor({ children }: { children: ReactNode }) {
@@ -63,24 +111,45 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
     if (!root) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const wide = matchMedia('(min-width: 901px)');
+    const fine = matchMedia('(pointer: fine)');
     let disposed = false;
+    let epoch = 0;
     let context: Context | undefined;
     let refreshFrame = 0;
-    const start = () => {
+    let smooth: SmoothScroll | undefined;
+    let tick: ((time: number) => void) | undefined;
+    let gsapEngine: Engine | undefined;
+    const gestureCleanups: Array<() => void> = [];
+    const motionControls = new Map<Element, MotionControl>();
+    const oldScrollBehavior = document.documentElement.style.scrollBehavior;
+    const stop = () => {
       context?.revert();
-      delete root.dataset.profMotion;
+      context = undefined;
+      delete root.dataset.profEffects;
+      gestureCleanups.splice(0).forEach((fn) => fn());
+      motionControls.forEach((animation) => animation.cancel());
+      motionControls.clear();
+      if (tick) gsapEngine?.ticker.remove(tick);
+      tick = undefined;
+      smooth?.destroy();
+      smooth = undefined;
+      document.documentElement.style.scrollBehavior = oldScrollBehavior;
+    };
+    const start = () => {
+      const ticket = ++epoch;
+      stop();
       if (reduced.matches) return;
       load()
         .then((gsap) => {
-          if (disposed || reduced.matches) return;
-          context?.revert();
-          if (wide.matches) root.dataset.profMotion = 'true';
+          if (disposed || ticket !== epoch || reduced.matches) return;
+          gsapEngine = gsap;
+          root.dataset.profEffects = 'true';
           context = gsap.context(() => {
             gsap.from(root.querySelectorAll('[data-prof-title]'), {
-              yPercent: 115,
+              yPercent: 112,
               rotate: 2,
-              duration: 1.2,
-              stagger: 0.12,
+              duration: 1.25,
+              stagger: 0.13,
               ease: 'power3.out',
               clearProps: 'all',
             });
@@ -88,13 +157,27 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
               .querySelectorAll('[data-prof-reveal]')
               .forEach((el) =>
                 gsap.from(el, {
-                  y: 35,
+                  y: 30,
                   opacity: 0,
-                  duration: 0.9,
+                  duration: 0.85,
                   ease: 'power3.out',
                   clearProps: 'all',
                   scrollTrigger: { trigger: el, start: 'top 94%', once: true },
                 }),
+              );
+            root
+              .querySelectorAll('[data-prof-reading]')
+              .forEach((el) =>
+                gsap.fromTo(
+                  el.querySelectorAll('span'),
+                  { opacity: 0.22 },
+                  {
+                    opacity: 1,
+                    stagger: 0.12,
+                    ease: 'none',
+                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.5 },
+                  },
+                ),
               );
             root.querySelectorAll<SVGPathElement>('[data-prof-draw]').forEach((path) => {
               const length = path.getTotalLength();
@@ -104,26 +187,121 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
                 {
                   strokeDashoffset: 0,
                   ease: 'none',
-                  scrollTrigger: { trigger: path, start: 'top 95%', end: 'top 45%', scrub: 1 },
+                  scrollTrigger: { trigger: path, start: 'top 94%', end: 'top 48%', scrub: 0.7 },
                 },
               );
             });
-            const journey = root.querySelector('[data-prof-journey]');
-            const track = root.querySelector('[data-prof-track]');
-            if (journey && track && wide.matches)
-              gsap.to(track, {
-                xPercent: -66.6666667,
+            const ticker = root.querySelector('[data-prof-marquee]');
+            if (ticker)
+              gsap.to(ticker, {
+                xPercent: -24,
                 ease: 'none',
                 scrollTrigger: {
-                  trigger: journey,
-                  start: 'top top',
-                  end: 'bottom bottom',
-                  scrub: 1.1,
-                  invalidateOnRefresh: true,
+                  trigger: ticker,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 1,
                 },
               });
+            if (wide.matches) {
+              const layers = Array.from(root.querySelectorAll('[data-prof-layer]'));
+              layers
+                .slice(0, -1)
+                .forEach((el, index) =>
+                  gsap.to(el, {
+                    scale: 0.94,
+                    rotate: -0.6,
+                    ease: 'none',
+                    scrollTrigger: {
+                      trigger: layers[index + 1],
+                      start: 'top 95%',
+                      end: 'top 18%',
+                      scrub: 0.5,
+                    },
+                  }),
+                );
+              root
+                .querySelectorAll('[data-prof-parallax]')
+                .forEach((el) =>
+                  gsap.fromTo(
+                    el,
+                    { y: 25 },
+                    {
+                      y: -25,
+                      ease: 'none',
+                      scrollTrigger: {
+                        trigger: el,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 1,
+                      },
+                    },
+                  ),
+                );
+              const dashboard = root.querySelector('[data-prof-dashboard]');
+              if (dashboard)
+                gsap.fromTo(
+                  dashboard,
+                  { y: 55, rotateX: 6, scale: 0.97, transformOrigin: '50% 0' },
+                  {
+                    y: 0,
+                    rotateX: 0,
+                    scale: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                      trigger: dashboard,
+                      start: 'top 95%',
+                      end: 'top 35%',
+                      scrub: 0.7,
+                    },
+                  },
+                );
+            }
           }, root);
-          (window as AnimatedWindow).ScrollTrigger?.refresh();
+          browser().ScrollTrigger?.refresh();
+          if (fine.matches)
+            vendor('lenis')
+              .then(() => {
+                if (disposed || ticket !== epoch || reduced.matches) return;
+                const Lenis = browser().Lenis;
+                if (!Lenis) return;
+                smooth = new Lenis({ lerp: 0.14, autoRaf: false, anchors: true, syncTouch: false });
+                document.documentElement.style.scrollBehavior = 'auto';
+                const update = () => browser().ScrollTrigger?.update();
+                smooth.on('scroll', update);
+                const instance = smooth;
+                tick = (time) => instance.raf(time * 1000);
+                gsap.ticker.add(tick);
+              })
+              .catch(() => {});
+          loadMotion()
+            .then((motion) => {
+              if (disposed || ticket !== epoch || reduced.matches || !fine.matches) return;
+              gestureCleanups.push(
+                motion.hover(Array.from(root.querySelectorAll('[data-prof-hover]')), (el) => {
+                  const arrow = el.querySelector('svg');
+                  if (!arrow) return () => {};
+                  motionControls.get(arrow)?.cancel();
+                  const enter = motion.animate(
+                    arrow,
+                    { x: 3, y: -3, rotate: -8 },
+                    { type: 'spring', stiffness: 320, damping: 22 },
+                  );
+                  motionControls.set(arrow, enter);
+                  return () => {
+                    enter.cancel();
+                    motionControls.delete(arrow);
+                    const leave = motion.animate(
+                      arrow,
+                      { x: 0, y: 0, rotate: 0 },
+                      { type: 'spring', stiffness: 320, damping: 22 },
+                    );
+                    motionControls.set(arrow, leave);
+                  };
+                }),
+              );
+            })
+            .catch(() => {});
         })
         .catch(() => {});
     };
@@ -131,21 +309,23 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
       if (refreshFrame) return;
       refreshFrame = requestAnimationFrame(() => {
         refreshFrame = 0;
-        if (!disposed) (window as AnimatedWindow).ScrollTrigger?.refresh();
+        if (!disposed) browser().ScrollTrigger?.refresh();
       });
     });
     resize.observe(root);
     start();
     reduced.addEventListener('change', start);
     wide.addEventListener('change', start);
+    fine.addEventListener('change', start);
     return () => {
       disposed = true;
-      context?.revert();
-      delete root.dataset.profMotion;
+      ++epoch;
+      stop();
       resize.disconnect();
       cancelAnimationFrame(refreshFrame);
       reduced.removeEventListener('change', start);
       wide.removeEventListener('change', start);
+      fine.removeEventListener('change', start);
     };
   }, []);
   return (
@@ -228,6 +408,7 @@ const CLASSES = [
 const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
 
 export function PainelDemonstrativo() {
+  const detailRef = useRef<HTMLElement>(null);
   const [turmaIndex, setTurmaIndex] = useState(0);
   const [filtrar, setFiltrar] = useState(false);
   const [nome, setNome] = useState('Bruno');
@@ -235,6 +416,31 @@ export function PainelDemonstrativo() {
   const alunos = turma.alunos.filter((aluno) => !filtrar || aluno.revisar);
   const aluno = turma.alunos.find((item) => item.nome === nome) ?? alunos[0] ?? turma.alunos[0]!;
   const revisoes = turma.alunos.filter((item) => item.revisar).length;
+  useEffect(() => {
+    const root = detailRef.current;
+    if (!root) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+    let alive = true;
+    let animation: MotionControl | undefined;
+    const stop = () => animation?.cancel();
+    reduced.addEventListener('change', stop);
+    loadMotion()
+      .then((motion) => {
+        if (!alive || reduced.matches) return;
+        animation = motion.animate(
+          Array.from(root.querySelectorAll('h3, ul')),
+          { opacity: [0.5, 1], y: [8, 0] },
+          { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+        );
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      stop();
+      reduced.removeEventListener('change', stop);
+    };
+  }, [aluno.nome, turma.nome]);
   const mudarFiltro = (active: boolean) => {
     setFiltrar(active);
     if (active && !aluno.revisar) setNome(turma.alunos.find((item) => item.revisar)!.nome);
@@ -369,6 +575,7 @@ export function PainelDemonstrativo() {
           </p>
         </div>
         <section
+          ref={detailRef}
           id="professor-detalhe"
           className={styles.studentDetail}
           aria-labelledby="professor-aluno-nome"
