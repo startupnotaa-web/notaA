@@ -14,6 +14,7 @@ import { CartoesHome } from './CartoesHome';
 import { RolagemLenis } from './RolagemLenis';
 import { ConexoesHome } from './ConexoesHome';
 import { FaqEstavel } from './FaqEstavel';
+import { EfeitosRodape } from './EfeitosRodape';
 
 // A CSP com nonce exige HTML gerado por requisição.
 export const dynamic = 'force-dynamic';
@@ -323,11 +324,13 @@ export default function Home() {
         </main>
       </div>
 
+      <div className={styles.footerShell} data-notaa-footer-shell>
       <div className={styles.footerTransition}>
         <div className={styles.footerCurve} aria-hidden="true" />
       </div>
 
-      <footer className={styles.footer}>
+      <footer data-notaa-footer className={styles.footer}>
+        <EfeitosRodape />
         <div className={`${LARGURA} ${styles.footerFeature}`}>
           <div className={styles.footerFeatureCopy}>
             <Link
@@ -335,15 +338,15 @@ export default function Home() {
               className={`${styles.footerLogo} ${FOCO}`}
               aria-label="Nota A, página inicial"
             >
-              <NotaASimbolo className="h-8 w-auto" /> nota A
+              <NotaASimbolo className="h-8 w-auto" /> Nota A
             </Link>
-            <h2>Qual é o seu próximo passo?</h2>
+            <h2>Seu próximo capítulo começa aqui.</h2>
             <div className={styles.footerShortcuts}>
-              <Link href="/login" className={BOTAO_HOME.secundario}>
-                Entrar
-              </Link>
               <Link href="/cadastro" className={BOTAO_HOME.primario}>
                 Criar conta
+              </Link>
+              <Link href="/login" className={`${BOTAO_HOME.secundario} ${styles.footerLogin}`}>
+                Entrar
               </Link>
             </div>
             <a href="#ambientes" className={`${styles.footerDiscover} ${FOCO}`}>
@@ -352,7 +355,7 @@ export default function Home() {
           </div>
           <section id="contato" aria-labelledby="con" className={styles.footerFeatureContact}>
             <h2 id="con">Vamos conversar?</h2>
-            <p>Conte quem você é e indicamos o ambiente do NotaA para você.</p>
+            <p>Conte seu objetivo. Vamos encontrar seu caminho na Nota A.</p>
             <FormularioLead
               origem="contato"
               botao="Quero conhecer"
@@ -423,6 +426,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
