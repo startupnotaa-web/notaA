@@ -12,6 +12,7 @@ import { MapaHome } from './MapaHome';
 import styles from './home.module.css';
 import { CartoesHome } from './CartoesHome';
 import { RolagemLenis } from './RolagemLenis';
+import { ConexoesHome } from './ConexoesHome';
 
 // A CSP com nonce exige HTML gerado por requisição.
 export const dynamic = 'force-dynamic';
@@ -61,12 +62,6 @@ const AMBIENTES = [
 ];
 
 const LARGURA = 'mx-auto w-full max-w-landing px-5 md:px-10';
-const PILARES = [
-  { nome: 'Curiosidade que move.', texto: 'Toda descoberta começa com uma pergunta.', numero: '01' },
-  { nome: 'Prática que ensina.', texto: 'Tentar, errar, entender e tentar de novo.', numero: '02' },
-  { nome: 'Progresso que aparece.', texto: 'Pequenas conquistas também são grandes passos.', numero: '03' },
-  { nome: 'Educação que conecta.', texto: 'Aprender ganha força quando a gente caminha junto.', numero: '04' },
-];
 
 const TITULO = 'font-display text-[clamp(2rem,4.5vw,4rem)] font-bold leading-[1.08] tracking-tight';
 
@@ -134,12 +129,12 @@ export default function Home() {
                       </span>
                     </span>
                   </Link>
-                  <div className={styles.clubHeroTextWrap}>
-                    <div className={styles.clubHeroTextOuter}>
-                      <p className={styles.clubHeroNote}>Do ENEM à gestão escolar.</p>
-                    </div>
-                  </div>
                 </div>
+              </div>
+            </div>
+            <div className={styles.clubHeroTextWrap}>
+              <div className={styles.clubHeroTextOuter}>
+                <p className={styles.clubHeroNote}>Seu próximo passo<br />começa aqui.</p>
               </div>
             </div>
             <FundoAbertura className={styles.clubHeroBackdrop} />
@@ -184,26 +179,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="possibilidades" aria-labelledby="amb" className={styles.paths}>
-            <div className={styles.pathsIntro}>
-              <p className={styles.pathsEyebrow}>O QUE NOS MOVE</p>
-              <h2 id="amb">Aprender é só <span>o começo.</span></h2>
-              <p className={styles.pathsDescription}>Quatro ideias que dão sentido a cada experiência na Nota A.</p>
-            </div>
-            <ul className={styles.bands}>
-              {PILARES.map(({ nome, texto, numero }) => (
-                <li key={numero}>
-                  <div className={`${styles.band} ${styles.bandManifesto}`}>
-                    <div className={styles.bandCopy}>
-                      <strong>{nome}</strong>
-                      <span>{texto}</span>
-                    </div>
-                    <span className={styles.bandNumber} aria-hidden="true">{numero}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <ConexoesHome />
 
           <section id="ambientes" aria-labelledby="como-titulo" className={styles.guide}>
             <div className={LARGURA}>
