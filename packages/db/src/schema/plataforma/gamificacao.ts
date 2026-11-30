@@ -11,6 +11,7 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core';
 import { usuario } from '../identidade/identidade';
@@ -33,6 +34,9 @@ export const xpLedger = pgTable(
   },
   (t) => [
     index('idx_xp_ledger_estudante_criado').on(t.estudanteId, t.criadoEm),
+    uniqueIndex('uq_xp_ledger_tutor_referencia')
+      .on(t.estudanteId, t.referenciaId)
+      .where(sql`${t.origem} = 'tutor' AND ${t.referenciaId} IS NOT NULL`),
     check('ck_xp_ledger_valor_nao_zero', sql`${t.valor} <> 0`),
   ],
 );

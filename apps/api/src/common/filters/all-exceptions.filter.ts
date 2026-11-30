@@ -6,12 +6,12 @@ import {
   HttpStatus,
   Logger,
 } from '@nestjs/common';
-import type { FastifyReply } from 'fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 
 /**
  * Filtro global de exceções — captura TUDO que não foi tratado antes de chegar
  * ao cliente (doc 03 §4). Garante:
- *  1. Log completo com stack trace (essencial para debug nos logs da Vercel).
+ *  1. Registra metadados seguros do erro sem corpo, URL ou mensagem bruta.
  *  2. Resposta JSON padronizada `{ error: { code, message } }` — consistente
  *     com o contrato que o frontend (`ApiError`) espera.
  *  3. Nunca vaza detalhes internos (stack/query) para o cliente em produção.
@@ -23,6 +23,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const reply = ctx.getResponse<FastifyReply>();
+    const request = ctx.getRequest<FastifyRequest>();
+    const requestContext = {
+      requestId: request.id,
+      method: request.method,
+      route: request.routeOptions.url ?? 'unmatched',
+    };
 
     // Se o NestJS já enviou a resposta (ex: streaming), não faz nada.
     if (reply.sent) return;
@@ -54,14 +60,19 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message = 'Erro interno do servidor. Tente novamente em instantes.';
     }
 
-    // Log completo — stack trace aparece nos logs da Vercel/Render.
+    // Mensagens/stack de exceções podem carregar SQL ou dados enviados pelo aluno.
     if (status >= 500) {
       this.logger.error(
-        `[${status}] ${code}: ${exception instanceof Error ? exception.message : String(exception)}`,
-        exception instanceof Error ? exception.stack : undefined,
+        JSON.stringify({
+          evento: 'http.request.failed',
+          ...requestContext,
+          status,
+          code,
+          tipoErro: exception instanceof Error ? exception.name : 'desconhecido',
+        }),
       );
     } else {
-      this.logger.warn(`[${status}] ${code}: ${message}`);
+      this.logger.warn(JSON.stringify({ evento: 'http.request.rejected', ...requestContext, status, code }));
     }
 
     reply.status(status).send({ error: { code, message } });

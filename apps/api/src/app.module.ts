@@ -61,7 +61,7 @@ import { LeadModule } from './modules/plataforma/lead/lead.module';
     LeadModule,
   ],
   providers: [
-    // Filtro global de exceções — loga erros com stack trace e padroniza a
+    // Filtro global de exceções — registra metadados seguros e padroniza a
     // resposta JSON para o frontend (doc 03 §4). DEVE ser registrado ANTES
     // dos guards para capturar exceções deles também.
     { provide: APP_FILTER, useClass: AllExceptionsFilter },

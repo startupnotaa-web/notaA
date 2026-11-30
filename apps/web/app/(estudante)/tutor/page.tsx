@@ -7,7 +7,12 @@
 // é removido. O Perfil 4D é injetado no backend — o cliente nunca manda contexto.
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { SocraticResponse, SocraticHistoryItem, MeResponse } from '@notaa/contracts';
+import type {
+  SocraticResponse,
+  SocraticHistoryItem,
+  SocraticSessionMessageResponse,
+  MeResponse,
+} from '@notaa/contracts';
 import { Button, EmptyState, Progress, TextArea, cn, toast } from '@notaa/ui';
 import { apiFetch } from '../../../lib/http/api-client';
 import { useUser } from '../../../lib/auth/user-context';
@@ -34,8 +39,7 @@ export default function SocraticoPage() {
   const fimRef = useRef<HTMLDivElement>(null);
   const [historico, setHistorico] = useState<SocraticHistoryItem[]>([]);
   const [me, setMe] = useState<MeResponse | null>(null);
-  const { addXP } = useUser();
-  const [, setInteracoesAtuais] = useState(0);
+  const { refreshPerfil } = useUser();
 
   // Abre a sessão ao montar e carrega histórico + me
   useEffect(() => {
@@ -122,23 +126,19 @@ export default function SocraticoPage() {
     setPensando(true);
 
     try {
-      const resposta = await apiFetch<SocraticResponse>(
+      const retorno = await apiFetch<SocraticSessionMessageResponse>(
         `/socratic/sessions/${conversaId}/messages`,
         { method: 'POST', body: JSON.stringify({ mensagem: texto }) },
       );
+      const { resposta, xpGanho } = retorno;
       setMensagens((m) => [
         ...m,
         { id: tmpId(), papel: 'tutor', conteudo: resposta.mensagem, resposta },
       ]);
-
-      setInteracoesAtuais(prev => {
-        const next = prev + 1;
-        if (next % 4 === 0) {
-          addXP(20);
-          toast('+20 XP. Belo raciocínio socrático!', { variant: 'success' });
-        }
-        return next;
-      });
+      if (xpGanho > 0) {
+        void refreshPerfil();
+        toast(`+${xpGanho} XP. Belo raciocínio socrático!`, { variant: 'success' });
+      }
     } catch {
       setMensagens((m) => m.filter((x) => x.id !== otimista.id));
       setRascunho(texto);

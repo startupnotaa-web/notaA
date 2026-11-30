@@ -18,17 +18,19 @@ import type {
   StartQuizSessionResponse,
   SubmitAnswerResponse,
 } from '@notaa/contracts';
-import { QUIZ_TOTAL_QUESTOES } from '@notaa/contracts';
+import { GenerateQuizResponseSchema, QUIZ_TOTAL_QUESTOES } from '@notaa/contracts';
 import { PROMPT_QUIZ_TEMPLATE, montarPromptQuiz, nomeArea } from '@notaa/prompts';
 import { ErrorDetectorService } from '../error-detector/error-detector.service';
 import { GamificacaoService } from '../../engajamento/gamificacao/gamificacao.service';
 import { ProfilerService } from '../profiler/profiler.service';
 import { QUIZ_REPOSITORY } from '../tokens';
 import { QuizUnitOfWork } from './quiz.unit-of-work';
+import { verificarQualidadeQuestao } from './qualidade-questao';
 
 const HISTORICO_RECENTE_LIMIT = 10; // baseline comportamental p/ ErrorDetector (E5) — ajustável.
 const HISTORICO_PERGUNTAS_IA_LIMIT = 8; // anti-repetição do Quiz com IA (Missão 1).
 const QUIZ_IA_TEMPERATURE = 1.1; // acima do default do Gemini — reduz colisão com o histórico recente.
+const TENTATIVAS_QUALIDADE_QUESTAO = 2;
 
 // XP por resposta — heurística de produto (não é dado oficial a calibrar,
 // diferente dos parâmetros TRI). Ajustável sem impacto em Q-02/03/06.
@@ -140,34 +142,62 @@ export class QuizService {
       instrucaoAntiRepeticao,
     });
 
-    const { GenerateQuizResponseSchema } = await import('@notaa/contracts');
+    let data: GenerateQuizResponse | null = null;
+    let problemas: string[] = [];
+    for (let tentativa = 1; tentativa <= TENTATIVAS_QUALIDADE_QUESTAO; tentativa++) {
+      try {
+        const resultado = await this.llm.complete({
+          sistema:
+            tentativa === 1
+              ? sistema
+              : `${sistema}\n\nA resposta anterior falhou nas verificações: ${problemas.join(', ')}. Gere uma questão nova, corrigindo esses pontos.`,
+          contexto: { questoesRecentes: perguntasRecentes },
+          schema: GenerateQuizResponseSchema,
+          temperature: QUIZ_IA_TEMPERATURE,
+          origem: 'quiz',
+          usuarioId: estudanteId,
+          promptVersao: PROMPT_QUIZ_TEMPLATE.versao,
+          modelo: process.env.LLM_MODEL_QUIZ ?? process.env.LLM_MODEL_SOCRATICA,
+        });
+        const candidata = resultado.data;
+        problemas = verificarQualidadeQuestao(candidata, {
+          dificuldadeDesejada,
+          enunciadosRecentes: perguntasRecentes,
+        });
+        if (problemas.length === 0) {
+          data = candidata;
+          break;
+        }
+        this.logger.warn(
+          `[QUIZ_IA_QUALIDADE] rejeitada tentativa=${tentativa}/${TENTATIVAS_QUALIDADE_QUESTAO} ` +
+            `area=${area} verificacoes=${problemas.join(',')}`,
+        );
+      } catch (error) {
+        this.logger.error(
+          JSON.stringify({
+            evento: 'quiz.ia.falha',
+            etapa: 'geracao',
+            area,
+            tipoErro: error instanceof Error ? error.name : 'desconhecido',
+          }),
+        );
+        const naoConfigurada = error instanceof Error && error.message.includes('GEMINI_API_KEY não configurado');
+        throw new ServiceUnavailableException({
+          error: {
+            code: naoConfigurada ? 'AI_NOT_CONFIGURED' : 'AI_PROVIDER_UNAVAILABLE',
+            message: naoConfigurada
+              ? 'A geração de questões por IA ainda não foi configurada no servidor.'
+              : 'A IA não conseguiu gerar uma questão agora. Tente novamente em instantes.',
+          },
+        });
+      }
+    }
 
-    let data: GenerateQuizResponse;
-    try {
-      const resultado = await this.llm.complete({
-        sistema,
-        contexto: { questoesRecentes: perguntasRecentes },
-        schema: GenerateQuizResponseSchema,
-        temperature: QUIZ_IA_TEMPERATURE,
-        origem: 'quiz',
-        usuarioId: estudanteId,
-        promptVersao: PROMPT_QUIZ_TEMPLATE.versao,
-        modelo: process.env.LLM_MODEL_QUIZ ?? process.env.LLM_MODEL_SOCRATICA,
-      });
-      data = resultado.data;
-    } catch (error) {
-      this.logger.error(
-        `[QUIZ_IA_DIAGNOSTICO] etapa=geracao estudante=${estudanteId} area=${area} tema="${tema}" ` +
-          `erro=${error instanceof Error ? error.message : String(error)}`,
-        error instanceof Error ? error.stack : String(error),
-      );
-      const naoConfigurada = error instanceof Error && error.message.includes('GEMINI_API_KEY não configurado');
+    if (!data) {
       throw new ServiceUnavailableException({
         error: {
-          code: naoConfigurada ? 'AI_NOT_CONFIGURED' : 'AI_PROVIDER_UNAVAILABLE',
-          message: naoConfigurada
-            ? 'A geração de questões por IA ainda não foi configurada no servidor.'
-            : 'A IA não conseguiu gerar uma questão agora. Tente novamente em instantes.',
+          code: 'AI_QUESTION_QUALITY_FAILED',
+          message: 'Não foi possível gerar uma questão que passasse pelas verificações. Tente novamente em instantes.',
         },
       });
     }
@@ -230,9 +260,12 @@ export class QuizService {
       await this.repo.addItem(novoItem);
     } catch (error) {
       this.logger.error(
-        `[QUIZ_IA_DIAGNOSTICO] etapa=persistencia item=${novoItem.itemId} area=${area} ` +
-          `erro=${error instanceof Error ? error.message : String(error)}`,
-        error instanceof Error ? error.stack : String(error),
+        JSON.stringify({
+          evento: 'quiz.ia.falha',
+          etapa: 'persistencia',
+          area,
+          tipoErro: error instanceof Error ? error.name : 'desconhecido',
+        }),
       );
       throw error;
     }
@@ -335,7 +368,7 @@ export class QuizService {
       let atualizado = { theta: habilidadeAtual.theta, erroPadrao: habilidadeAtual.erroPadrao };
       if (item.naoCalibrado) {
         this.logger.warn(
-          `Item ${item.itemId} não calibrado — tentativa registrada sem atualizar theta (estudante=${estudanteId}).`,
+          JSON.stringify({ evento: 'quiz.item.nao_calibrado', area: sessao.area }),
         );
       } else {
         atualizado = motorTRI.updateAbility({

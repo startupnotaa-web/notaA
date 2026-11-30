@@ -61,7 +61,7 @@ export class LeadService {
       this.logger.log(`Lead ${resultado} (origem=${dados.origem}).`);
     } catch (erro) {
       // A mensagem do repositório já vem sem dados pessoais (código do Postgres apenas).
-      this.logger.error(erro instanceof Error ? erro.message : 'Falha ao gravar o lead.');
+      this.logger.error(JSON.stringify({ evento: 'lead.gravacao.falha', tipoErro: erro instanceof Error ? erro.name : 'desconhecido' }));
       throw new ServiceUnavailableException({
         error: { code: 'LEAD_INDISPONIVEL', message: 'Não foi possível enviar agora. Tente de novo em alguns minutos.' },
       });
@@ -87,7 +87,7 @@ export class LeadService {
       contagem = await this.repo.consumirJanela(chave);
     } catch (erro) {
       // Fail-open: o contador não pode derrubar o formulário.
-      this.logger.error(erro instanceof Error ? erro.message : 'Falha no contador de envios.');
+      this.logger.error(JSON.stringify({ evento: 'lead.contador.falha', tipoErro: erro instanceof Error ? erro.name : 'desconhecido' }));
       return;
     }
     if (contagem > limite) {

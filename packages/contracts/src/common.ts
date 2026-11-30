@@ -50,6 +50,7 @@ export const XpOrigemSchema = z.enum([
   'quiz',
   'simulado',
   'redacao',
+  'tutor',
   'streak',
   'conquista',
   'duelo',

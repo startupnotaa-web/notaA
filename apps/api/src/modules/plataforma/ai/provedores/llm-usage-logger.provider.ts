@@ -78,8 +78,11 @@ export class LlmUsageLoggerProvider implements LLMProviderPort {
       });
     } catch (err) {
       this.logger.warn(
-        `falha ao gravar log_uso_ia (origem=${meta.origem ?? '?'}): ` +
-          (err instanceof Error ? err.message : String(err)),
+        JSON.stringify({
+          evento: 'llm.uso_log.falha',
+          origem: meta.origem ?? 'desconhecida',
+          tipoErro: err instanceof Error ? err.name : 'desconhecido',
+        }),
       );
     }
   }

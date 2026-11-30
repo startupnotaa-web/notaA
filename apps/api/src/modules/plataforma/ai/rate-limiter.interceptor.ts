@@ -72,8 +72,12 @@ export class RateLimiterInterceptor implements NestInterceptor {
       contagem = await this.incrementarContador(usuarioId, integracao, limite);
     } catch (error) {
       this.logger.error(
-        `Falha ao aplicar rate limit (usuario=${usuarioId}, integracao=${integracao}) — seguindo fail-open.`,
-        error instanceof Error ? error.stack : String(error),
+        JSON.stringify({
+          evento: 'ai.rate_limit.falha',
+          integracao,
+          tipoErro: error instanceof Error ? error.name : 'desconhecido',
+          modo: 'fail_open',
+        }),
       );
       return next.handle();
     }

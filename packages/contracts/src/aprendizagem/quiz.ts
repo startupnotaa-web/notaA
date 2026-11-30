@@ -73,13 +73,13 @@ export const GenerateQuizRequestSchema = z.object({
 export type GenerateQuizRequest = z.infer<typeof GenerateQuizRequestSchema>;
 
 export const GenerateQuizResponseSchema = z.object({
-  enunciado: z.string(),
-  alternativas: z.array(z.string()).length(5),
-  correta: z.number().min(0).max(4),
-  explicacao: z.string(),
+  enunciado: z.string().trim().min(30),
+  alternativas: z.array(z.string().trim().min(1)).length(5),
+  correta: z.number().int().min(0).max(4),
+  explicacao: z.string().trim().min(20),
   // camelCase como todo o resto dos contratos (redacao.ts, simulado.ts) — a
   // divergência snake_case já quebrou a validação Zod uma vez (auditoria E4).
-  dicaPerfil: z.string(),
+  dicaPerfil: z.string().trim().min(10),
   dificuldade: z.enum(['Fácil', 'Média', 'Difícil']),
 });
 export type GenerateQuizResponse = z.infer<typeof GenerateQuizResponseSchema>;

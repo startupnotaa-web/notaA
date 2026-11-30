@@ -130,7 +130,13 @@ export class StudentProfileService {
     try {
       return await op();
     } catch (err) {
-      this.logger.warn(`fonte '${fonte}' indisponível ao montar perfil do aluno: ${err instanceof Error ? err.message : String(err)}`);
+      this.logger.warn(
+        JSON.stringify({
+          evento: 'perfil.estudante.fonte_indisponivel',
+          fonte,
+          tipoErro: err instanceof Error ? err.name : 'desconhecido',
+        }),
+      );
       return undefined;
     }
   }

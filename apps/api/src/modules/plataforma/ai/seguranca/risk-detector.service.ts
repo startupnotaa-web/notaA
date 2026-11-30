@@ -106,8 +106,8 @@ export class RiskDetectorService {
         });
       } catch (err) {
         this.logger.error(
-          `falha ao notificar protocolo de cuidado (ocorrencia=${ocorrenciaId}): ` +
-            (err instanceof Error ? err.message : String(err)),
+          'Falha ao notificar protocolo de cuidado',
+          err instanceof Error ? err.name : 'UnknownError',
         );
       }
     }

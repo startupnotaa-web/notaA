@@ -13,12 +13,31 @@ const OUTRO = '11111111-0000-4000-8000-0000000000a2';
 
 let banco: BancoDeTeste;
 
-// IA falsa: gabarito 'A' sempre (correta = 0).
+// IA falsa: resposta consistente com o contrato de qualidade; gabarito 'A'.
+let sequenciaQuestao = 0;
 const llm = {
-  complete: async () => ({
-    data: { enunciado: 'Quanto é 2 + 2?', alternativas: ['4', '5', '6', '7', '8'], correta: 0 },
+  complete: async (input: { sistema: string }) => {
+    const dificuldade = input.sistema.match(/- Dificuldade: (Fácil|Média|Difícil)/)?.[1] ?? 'Média';
+    const tema = [
+      'biodiversidade cadeia ecológica bioma', 'mobilidade ônibus ciclovia tráfego',
+      'energia solar turbina eletricidade', 'cidadania participação assembleia direitos',
+      'patrimônio museu memória arquitetura', 'agricultura irrigação colheita sementes',
+      'tecnologia algoritmo sensores robótica', 'clima precipitação temperatura atmosfera',
+      'saúde vacinação prevenção epidemiologia', 'consumo orçamento publicidade escolhas',
+      'trabalho automação sindicatos profissões', 'comunicação jornalismo rádio imprensa',
+    ][sequenciaQuestao++ % 12]!;
+    return {
+    data: {
+      enunciado: `Em um projeto sobre ${tema}, estudantes analisam informações de fontes diferentes e discutem efeitos para a comunidade. Qual conclusão sintetiza melhor essa análise?`,
+      alternativas: ['A conclusão considera as evidências', 'Ignorar os dados do projeto', 'Impedir o debate comunitário', 'Descartar todas as fontes', 'Repetir uma opinião sem análise'],
+      correta: 0,
+      explicacao: 'A alternativa correta relaciona a conclusão às evidências e à análise descrita.',
+      dicaPerfil: 'Compare a conclusão com as evidências reunidas pelos estudantes.',
+      dificuldade,
+    },
     uso: { tokensIn: 0, tokensOut: 0, custoEstimado: 0, latenciaMs: 0 },
-  }),
+    };
+  },
 } as unknown as LLMProviderPort;
 
 function servico(): QuizService {
@@ -54,9 +73,10 @@ afterAll(async () => {
 });
 
 beforeEach(async () => {
+  sequenciaQuestao = 0;
   await banco.pg.exec(`
     DELETE FROM quiz_item_servido; DELETE FROM tentativa_resposta; DELETE FROM sessao_avaliativa;
-    DELETE FROM banco_de_itens;
+    DELETE FROM quiz_ia_gerado; DELETE FROM banco_de_itens;
   `);
 });
 

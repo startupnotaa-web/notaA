@@ -23,10 +23,7 @@ export class GamificacaoController {
       // Erros de negócio (400/404/...) já vêm com o código certo do service —
       // não mascarar como 500 genérico.
       if (error instanceof HttpException) throw error;
-      this.logger.error(
-        `Falha ao buscar XP ledger para estudante ${req.user.sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao buscar XP ledger', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'XP_LOAD_FAILED', message: 'Não foi possível carregar o histórico de XP.' },
       });
@@ -41,10 +38,7 @@ export class GamificacaoController {
       // Erros de negócio (400/404/...) já vêm com o código certo do service —
       // não mascarar como 500 genérico.
       if (error instanceof HttpException) throw error;
-      this.logger.error(
-        `Falha ao buscar streak para estudante ${req.user.sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao buscar streak', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'STREAK_LOAD_FAILED', message: 'Não foi possível carregar a ofensiva.' },
       });
@@ -59,10 +53,7 @@ export class GamificacaoController {
       // Erros de negócio (400/404/...) já vêm com o código certo do service —
       // não mascarar como 500 genérico.
       if (error instanceof HttpException) throw error;
-      this.logger.error(
-        `Falha ao recuperar streak para estudante ${req.user.sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao recuperar streak', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'STREAK_RECOVERY_FAILED', message: 'Não foi possível recuperar a ofensiva.' },
       });
@@ -77,10 +68,7 @@ export class GamificacaoController {
       // Erros de negócio (400/404/...) já vêm com o código certo do service —
       // não mascarar como 500 genérico.
       if (error instanceof HttpException) throw error;
-      this.logger.error(
-        `Falha ao buscar conquistas para estudante ${req.user.sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao buscar conquistas', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'ACHIEVEMENTS_LOAD_FAILED', message: 'Não foi possível carregar as conquistas.' },
       });
