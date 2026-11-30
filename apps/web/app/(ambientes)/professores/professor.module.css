@@ -250,7 +250,6 @@
   background: var(--surface);
 }
 .studentRow strong {
-  font-size: 13px;
   font-weight: 400;
 }
 .studentRow > span:nth-child(2) {
@@ -295,7 +294,6 @@
 .studentDetail {
   border-left: 1px solid var(--line);
   padding: 26px 24px;
-  background: var(--paper);
 }
 .detailEyebrow {
   display: flex;
@@ -409,33 +407,6 @@
 }
 .detailNote > svg {
   flex-shrink: 0;
-}
-.demoBottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  margin-top: 20px;
-  color: var(--ink-muted);
-}
-.demoBottom > span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font:
-    7px/1.6 ui-monospace,
-    monospace;
-  letter-spacing: 0.04em;
-}
-.miniDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--home-navy);
-  flex-shrink: 0;
-}
-.demoBottom > p {
-  font-size: 10px;
 }
 @font-face {
   font-family: 'ProfessorChamp';
@@ -606,7 +577,6 @@
   margin-top: 28px;
 }
 .heroCopy > p {
-  font-size: 17px;
   line-height: 1.7;
   max-width: 460px;
 }
@@ -793,10 +763,6 @@
     italic 25px Georgia,
     serif;
 }
-.individualPanel {
-  background: var(--surface);
-  color: var(--home-navy);
-}
 .individualPanel .journeyCopy > span:first-child,
 .individualPanel .journeyCopy > p,
 .individualPanel .scrollPrompt {
@@ -867,10 +833,6 @@
   letter-spacing: 0.05em;
   margin-top: 18px;
   color: var(--ink-muted);
-}
-.nextPanel {
-  background: var(--enem-yellow);
-  color: var(--home-navy);
 }
 .nextPanel .journeyCopy > span:first-child,
 .nextPanel .journeyCopy > p {
@@ -1327,14 +1289,10 @@
   .heroCopy > div {
     gap: 15px;
   }
-  .handwritten {
-    font-size: 24px;
-  }
   .heroFoot {
     margin-top: 50px;
   }
   .journeyPanel {
-    gap: 7%;
     padding-inline: 6%;
   }
   .classArt {
@@ -1430,9 +1388,6 @@
     padding: 112px 5% 25px;
     min-height: 990px;
   }
-  .heroLabel {
-    font-size: 7px;
-  }
   .hero h1 {
     font-size: clamp(50px, 11.4vw, 83px);
     margin-top: 25px;
@@ -1446,12 +1401,7 @@
   .scene {
     inset: 310px -13% 215px -13%;
   }
-  .heroCopy {
-    width: 100%;
-    margin-top: 400px;
-  }
   .heroCopy > p {
-    font-size: 14px;
     line-height: 1.7;
   }
   .heroCopy > p br {
@@ -1472,7 +1422,6 @@
   }
   .handwritten {
     right: 6%;
-    bottom: auto;
     top: 330px;
     font-size: 22px;
     z-index: 2;
@@ -1489,7 +1438,6 @@
     grid-template-columns: 1fr;
     gap: 35px;
     padding: 50px 8%;
-    min-height: 0;
   }
   .journeyCopy > span:first-child {
     font-size: 8px;
@@ -1789,7 +1737,6 @@
     display: block;
   }
   .closing h2 {
-    font-size: 12.5vw;
     margin-top: 25px;
     letter-spacing: -0.045em;
   }

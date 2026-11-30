@@ -8,8 +8,6 @@
   padding: 52px clamp(20px, 4vw, 64px) 64px;
   color: var(--home-navy);
 }
-.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 26px; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; }
-.eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 8%, transparent); }
 .intro h2 { max-width: 12ch; margin: 0; font-family: 'NotaAardvarkChamp', var(--font-display); font-size: clamp(42px, 4.8vw, 72px); font-weight: 700; line-height: 0.96; letter-spacing: -0.025em; }
 .intro h2 > span { color: var(--primary); }
 .lead { max-width: 35ch; margin: 22px 0 0; color: var(--ink-muted); font-size: 16px; line-height: 1.7; }

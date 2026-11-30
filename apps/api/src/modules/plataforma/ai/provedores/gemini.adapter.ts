@@ -11,11 +11,6 @@ const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS ?? 15_000);
 const MAX_RETRIES = 2;
 const BACKOFF_BASE_MS = 500;
 
-// Fallback quando o chamador não passa `modelo` no input (LLMChamadaMeta) —
-// hoje só battle.service.ts e study-trails.service.ts caem aqui; socrática,
-// redação e quiz sempre passam seu próprio LLM_MODEL_* (ver serviços).
-export const DEFAULT_MODEL = 'gemini-2.5-flash';
-
 // Modelo de último recurso quando LLM_MODEL_*/GEMINI_MODEL vêm com lixo (ver
 // resolverModelo). É o mesmo default de `modeloPadrao`.
 export const MODELO_FALLBACK = 'gemini-3.1-flash-lite';

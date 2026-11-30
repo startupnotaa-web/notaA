@@ -1,34 +1,59 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Plus, Check } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { metadadosDaPagina } from '../../../lib/publico/site';
-import { PalcoFaculdade } from '../../_landing/componentes/Palcos';
-import { FaculdadeEditorial, ArquivoFaculdade } from './FaculdadeEditorial';
+import { FaculdadeEditorial, PropostaFaculdade } from './FaculdadeEditorial';
 import styles from './faculdade.module.css';
 
 export const metadata = metadadosDaPagina({
-  titulo: 'Nota A Faculdade — o conhecimento continua',
+  titulo: 'Nota A Faculdade — a formação continua',
   descricao:
-    'Uma nova perspectiva para o ensino superior. Conheça a proposta do módulo ENADE da Nota A, em desenvolvimento e sem data de lançamento.',
+    'Conheça o próximo capítulo da Nota A para o ensino superior. Módulo ENADE em desenvolvimento, com preparação e acompanhamento por curso no escopo planejado.',
   caminho: '/faculdade',
   imagem: 'faculdade',
 });
-const DUVIDAS = [
+const IDEIAS = [
+  {
+    n: '01',
+    title: 'Estudar com direção.',
+    text: 'Simulados e práticas com conteúdo próprio para o ensino superior e preparação para o ENADE.',
+    detail: 'Preparação para o exame',
+  },
+  {
+    n: '02',
+    title: 'Entender o percurso.',
+    text: 'Um diagnóstico por área para ajudar o estudante a perceber o que merece ser retomado.',
+    detail: 'Acompanhamento da aprendizagem',
+  },
+  {
+    n: '03',
+    title: 'Olhar para o curso.',
+    text: 'Informações por turma e por área para apoiar as conversas da coordenação sobre a formação.',
+    detail: 'Contexto para a coordenação',
+  },
+  {
+    n: '04',
+    title: 'Continuar evoluindo.',
+    text: 'Acompanhar o aprendizado durante a graduação, para além do momento que antecede a prova.',
+    detail: 'Evolução ao longo do curso',
+  },
+];
+const QUESTIONS = [
   [
     'Já posso usar o módulo Faculdade?',
-    'Ainda não. O módulo está em desenvolvimento. As possibilidades desta página são propostas e podem mudar. Não há data de lançamento.',
+    'Ainda não. O ambiente está em desenvolvimento, sem data de lançamento. As funções apresentadas são propostas e podem mudar.',
   ],
   [
-    'O conteúdo do ENEM será usado aqui?',
-    'Não é essa a proposta. O ambiente Faculdade está sendo pensado para o ensino superior e a preparação para o ENADE, com conteúdo próprio.',
+    'A preparação será a mesma do ENEM?',
+    'Não. A proposta é criar um ambiente próprio para o ensino superior e para o ENADE, com conteúdo e acompanhamento adequados a esse contexto.',
   ],
   [
-    'Essas páginas são uma demonstração do sistema?',
-    'Não. O arquivo interativo apresenta ideias para o módulo, sem dados reais, diagnósticos ou recursos acadêmicos em funcionamento.',
+    'Posso participar de um piloto?',
+    'As inscrições ainda não estão abertas. O piloto, o escopo e a forma de participação ainda estão em planejamento.',
   ],
   [
-    'Posso me inscrever no piloto?',
-    'As inscrições para o piloto ainda não estão abertas. O escopo e a forma de participação ainda precisam ser definidos.',
+    'Esta página mostra dados de estudantes?',
+    'Não. Aqui apresentamos a proposta do módulo. Não há dados reais de estudantes, diagnósticos nem resultados de instituições.',
   ],
 ];
 export default function Faculdade() {
@@ -41,240 +66,183 @@ export default function Faculdade() {
         <Link href="/" className={styles.brand} aria-label="Nota A, página inicial">
           <NotaASimbolo />
           <span>Nota A</span>
+          <small>FACULDADE</small>
         </Link>
-        <span className={styles.edition}>
-          FACULDADE
-          <br />
-          UMA NOVA PERSPECTIVA
-        </span>
         <nav aria-label="Navegação Faculdade">
-          <a href="#proposta">
-            A proposta <ArrowUpRight size={14} />
-          </a>
-          <a href="#arquivo">
-            Abra o arquivo <ArrowUpRight size={14} />
-          </a>
+          <a href="#possibilidades">O que vem aí</a>
+          <a href="#proposta">A proposta</a>
+          <a href="#duvidas">Dúvidas</a>
         </nav>
-        <Link href="/" className={styles.homeLink}>
-          Voltar ao início <ArrowUpRight size={16} />
+        <Link className={styles.headerAction} href="/">
+          Outros ambientes <ArrowUpRight size={16} />
         </Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="faculdade-titulo">
-          <div className={styles.heroTop}>
-            <span>ENSINO SUPERIOR / NOTA A</span>
-            <span className={styles.development}>
-              <i /> EM DESENVOLVIMENTO
-            </span>
-          </div>
-          <h1 id="faculdade-titulo">
-            <span data-fac-mask>
-              <span data-fac-line>O conhecimento</span>
-            </span>
-            <span data-fac-mask>
-              <span data-fac-line>não cabe</span>
-            </span>
-            <span data-fac-mask>
-              <span data-fac-line>
-                na <em>prova.</em>
+          <div>
+            <p className={styles.eyebrow}>NOTA A PARA O ENSINO SUPERIOR</p>
+            <h1 id="faculdade-titulo">
+              <span className={styles.titleMask}>
+                <span data-fac-title>A formação</span>
               </span>
-            </span>
-          </h1>
-          <PalcoFaculdade
-            className={styles.sculpture}
-            fallback={
-              <svg className={styles.paperFallback} viewBox="0 0 500 500" aria-hidden="true">
-                <ellipse
-                  cx="250"
-                  cy="250"
-                  rx="165"
-                  ry="190"
-                  fill="none"
-                  stroke="var(--surface)"
-                  strokeWidth="58"
-                  transform="rotate(-28 250 250)"
-                />
-                <path
-                  d="M105 290C125 450 360 470 408 265"
-                  fill="none"
-                  stroke="var(--home-lavender)"
-                  strokeWidth="4"
-                />
-                <text
-                  x="290"
-                  y="115"
-                  fill="var(--home-navy)"
-                  fontSize="17"
-                  transform="rotate(46 290 115)"
-                >
-                  APRENDER
-                </text>
-              </svg>
-            }
-          />
-          <span className={styles.handwritten}>
-            e continua
-            <br />
-            depois dela.
-          </span>
-          <div className={styles.heroBottom}>
-            <a href="#proposta" className={styles.roundLink} aria-label="Conhecer a proposta">
-              <ArrowDown size={24} />
-            </a>
-            <p>
-              Uma formação não se resume ao último exame.
-              <br />
-              Estamos pensando no caminho inteiro.
-            </p>
-          </div>
-        </section>
-        <section id="proposta" className={styles.proposal} aria-labelledby="proposta-titulo">
-          <div className={styles.marginNote}>
-            <span>ABRINDO A CONVERSA</span>
-            <span>01 — 03</span>
-          </div>
-          <div className={styles.proposalBody}>
-            <p className={styles.intro}>
-              Entre o que se aprende
-              <br />e o que se leva para a vida.
-            </p>
-            <h2 id="proposta-titulo" data-fac-reveal>
-              Há muito mais
-              <br />
-              para <em>conectar.</em>
-            </h2>
-            <div className={styles.proposalText}>
-              <span className={styles.asterisk} aria-hidden="true">
-                ✳
+              <span className={styles.titleMask}>
+                <span data-fac-title>
+                  continua<span aria-hidden="true">.</span>
+                </span>
               </span>
-              <div>
-                <p>
-                  A Nota A nasceu para aproximar estudo, ensino e acompanhamento. O ensino superior
-                  é o próximo capítulo dessa ideia.
-                </p>
-                <p>
-                  A proposta do módulo Faculdade é reunir preparação para o ENADE e acompanhamento
-                  da aprendizagem por curso. Um projeto em construção, com espaço para estudantes e
-                  coordenações.
-                </p>
-                <a href="#arquivo">
-                  Veja o que estamos imaginando <ArrowUpRight size={18} />
-                </a>
-              </div>
+            </h1>
+            <p className={styles.heroDescription}>
+              Um novo capítulo para quem estuda e para quem acompanha a graduação. Preparação para o
+              ENADE e aprendizagem ao longo do curso: essa é a nossa proposta.
+            </p>
+            <div className={styles.heroActions}>
+              <a href="#possibilidades" className={styles.button} data-fac-hover>
+                Conhecer o que vem aí <ArrowDown size={18} />
+              </a>
+              <a href="#projeto" className={styles.textLink}>
+                Em que fase estamos <ArrowUpRight size={16} />
+              </a>
             </div>
           </div>
-        </section>
-        <div className={styles.kinetic} aria-hidden="true">
-          <div data-fac-velocity>
-            PENSAR. <em>QUESTIONAR.</em> AVANÇAR. <span>✳</span> PENSAR. <em>QUESTIONAR.</em>{' '}
-            AVANÇAR.
-          </div>
-        </div>
-        <section id="arquivo" className={styles.archive} aria-labelledby="arquivo-titulo">
-          <div className={styles.archiveHeading}>
-            <div>
-              <span>ARQUIVO ABERTO / IDEIAS PARA O MÓDULO</span>
-              <h2 id="arquivo-titulo">
-                O que vem
+          <aside className={styles.notebook} aria-label="Resumo do projeto Faculdade">
+            <div className={styles.notebookTop}>
+              <NotaASimbolo />
+              <span>Nota A</span>
+              <small>ENSINO SUPERIOR</small>
+            </div>
+            <div className={styles.notebookBody}>
+              <span>FACULDADE</span>
+              <h2>
+                Um curso.
                 <br />
-                <em>pela frente?</em>
+                Muitos caminhos.
+              </h2>
+              <p>O próximo passo é continuar aprendendo.</p>
+            </div>
+            <ul>
+              <li>
+                <Check size={16} /> Preparação para o ENADE
+              </li>
+              <li>
+                <Check size={16} /> Acompanhamento por curso
+              </li>
+            </ul>
+            <div className={styles.notebookFoot}>
+              <span>Em desenvolvimento</span>
+              <small>Sem data de lançamento</small>
+            </div>
+          </aside>
+          <div className={styles.heroFoot}>
+            <span>APRENDER NÃO TERMINA NA FORMATURA.</span>
+            <a href="#possibilidades" aria-label="Continuar para as possibilidades">
+              <ArrowDown size={20} />
+            </a>
+          </div>
+        </section>
+        <section
+          id="possibilidades"
+          className={styles.possibilities}
+          aria-labelledby="possibilidades-titulo"
+        >
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>O QUE ESTAMOS IMAGINANDO</p>
+              <h2 id="possibilidades-titulo" data-fac-reveal>
+                Mais contexto para estudar.
+                <br />
+                <em>Mais caminhos para seguir.</em>
               </h2>
             </div>
             <p>
-              Quatro possibilidades em estudo.
-              <br />
-              Arraste as páginas para explorar.
+              Quatro possibilidades para o módulo Faculdade. Todas ainda fazem parte do
+              planejamento.
             </p>
           </div>
-          <ArquivoFaculdade />
+          <div className={styles.ideas}>
+            {IDEIAS.map((item) => (
+              <article key={item.n} data-fac-reveal>
+                <span className={styles.ideaNumber}>{item.n}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span className={styles.ideaDetail}>{item.detail}</span>
+              </article>
+            ))}
+          </div>
         </section>
-        <section className={styles.manifesto} aria-labelledby="manifesto-titulo">
-          <p>UMA INTENÇÃO PARA O ENSINO SUPERIOR</p>
-          <h2 id="manifesto-titulo">
-            <span data-fac-reveal>Preparar para o exame.</span>
-            <span data-fac-reveal>Olhar para o curso.</span>
-            <strong data-fac-reveal>Continuar aprendendo.</strong>
-          </h2>
-          <div className={styles.manifestoFoot}>
-            <span aria-hidden="true">↳</span>
+        <section id="proposta" className={styles.proposal} aria-labelledby="proposta-titulo">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>DOIS OLHARES, A MESMA FORMAÇÃO</p>
+              <h2 id="proposta-titulo" data-fac-reveal>
+                Para quem aprende.
+                <br />
+                <em>Para quem acompanha.</em>
+              </h2>
+            </div>
             <p>
-              O ENADE é um ponto desse percurso.
-              <br />
-              Nossa proposta é dar contexto ao que vem antes.
+              A proposta considera o estudante e a coordenação. Explore o que está sendo pensado
+              para cada um.
             </p>
           </div>
+          <PropostaFaculdade />
         </section>
-        <section className={styles.status} aria-labelledby="status-titulo">
+        <section id="projeto" className={styles.project} aria-labelledby="projeto-titulo">
           <div>
-            <span className={styles.statusLabel}>ONDE ESTAMOS</span>
-            <h2 id="status-titulo">
-              Ainda estamos
+            <span className={styles.status}>Em desenvolvimento</span>
+            <h2 id="projeto-titulo" data-fac-reveal>
+              Um passo
               <br />
-              <em>escrevendo este capítulo.</em>
+              <em>de cada vez.</em>
             </h2>
           </div>
           <div>
             <p>
-              O módulo Faculdade ainda não está disponível. Não há data de lançamento nem inscrições
-              abertas para o piloto.
+              Estamos construindo a proposta do ambiente Faculdade. O escopo ainda precisa ser
+              definido e experimentado antes de abrir esse próximo capítulo.
             </p>
             <p>
-              O próximo passo é aprofundar a proposta e definir o escopo. As ideias apresentadas
-              podem mudar ao longo desse processo.
+              Não há data de lançamento nem inscrições abertas para o piloto. As ideias desta página
+              podem mudar durante o desenvolvimento.
             </p>
-            <span className={styles.statusStamp}>
-              EM DESENVOLVIMENTO <span>↗</span>
+            <span className={styles.projectNote}>
+              Por enquanto, conheça a proposta e explore os outros ambientes da Nota A.
             </span>
           </div>
         </section>
-        <section className={styles.faq} aria-labelledby="duvidas-titulo">
+        <section id="duvidas" className={styles.faq} aria-labelledby="duvidas-titulo">
+          <h2 id="duvidas-titulo">
+            Ficou alguma
+            <br />
+            <em>pergunta?</em>
+          </h2>
           <div>
-            <span>NOTAS DE RODAPÉ</span>
-            <h2 id="duvidas-titulo">
-              Antes de
-              <br />
-              virar a página.
-            </h2>
-          </div>
-          <div>
-            {DUVIDAS.map(([q, a]) => (
-              <details key={q}>
+            {QUESTIONS.map(([question, answer]) => (
+              <details key={question}>
                 <summary>
-                  {q}
+                  {question}
                   <Plus size={20} />
                 </summary>
-                <p>{a}</p>
+                <p>{answer}</p>
               </details>
             ))}
           </div>
         </section>
-        <section className={styles.end} aria-labelledby="fim-titulo">
-          <div className={styles.endTop}>
-            <span>ESTA HISTÓRIA ESTÁ COMEÇANDO.</span>
-            <Link href="/">
-              Explore a Nota A <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <h2 id="fim-titulo" data-fac-reveal>
-            Continua<span>↗</span>
+        <section className={styles.closing} aria-labelledby="proximo-titulo">
+          <p className={styles.eyebrow}>CADA ETAPA ABRE OUTRA POSSIBILIDADE.</p>
+          <h2 id="proximo-titulo" data-fac-reveal>
+            Seu próximo capítulo
+            <br />
+            também passa por aqui.
           </h2>
-          <div className={styles.endBottom}>
-            <p>
-              Enquanto o próximo capítulo é escrito,
+          <div>
+            <Link href="/" className={styles.button} data-fac-hover>
+              Conhecer a Nota A <ArrowUpRight size={19} />
+            </Link>
+            <span>
+              Enquanto o módulo Faculdade ganha forma,
               <br />
-              conheça os outros ambientes.
-            </p>
-            <nav aria-label="Outros ambientes">
-              <Link href="/aluno">
-                Aluno <ArrowUpRight size={17} />
-              </Link>
-              <Link href="/professores">
-                Professor <ArrowUpRight size={17} />
-              </Link>
-              <Link href="/escola">
-                Escola <ArrowUpRight size={17} />
-              </Link>
-            </nav>
+              encontre o ambiente para o seu momento.
+            </span>
           </div>
         </section>
       </main>
@@ -283,12 +251,15 @@ export default function Faculdade() {
           <NotaASimbolo />
           <span>Nota A</span>
         </Link>
-        <span>Faculdade / em desenvolvimento</span>
-        <div>
+        <span>Aprender. Ensinar. Continuar.</span>
+        <nav aria-label="Rodapé Faculdade">
+          <Link href="/aluno">Aluno</Link>
+          <Link href="/professores">Professor</Link>
+          <Link href="/escola">Escola</Link>
           <Link href="/privacidade">Privacidade</Link>
           <Link href="/termos">Termos de uso</Link>
-          <small>© {new Date().getFullYear()}</small>
-        </div>
+        </nav>
+        <small>© {new Date().getFullYear()} Nota A</small>
       </footer>
     </FaculdadeEditorial>
   );
