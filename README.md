@@ -42,3 +42,4 @@ pnpm build
 - [Produto](docs/01-entendimento-produto.md), [arquitetura](docs/03-arquitetura.md) e [perfis de acesso](docs/perfis.md).
 - [Mapa das pastas internas](docs/09-estrutura-repositorio.md) e [levantamento de bugs e melhorias](docs/future.md).
 - [Banco e migrações](supabase/README.md) e [testes de navegador](apps/web/e2e/README.md).
+- [Revisão e limpeza do projeto](docs/11-revisao-e-limpeza.md).

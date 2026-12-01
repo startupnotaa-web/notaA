@@ -30,7 +30,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #963c68;
+  background: var(--faculty-ink);
 }
 .hero h1 {
   font: 700 clamp(58px, 6.8vw, 103px)/1.01 var(--fac-title);
@@ -47,7 +47,7 @@
   display: inline-block;
 }
 .hero h1 em {
-  color: #963c68;
+  color: var(--faculty-ink);
   font-style: normal;
 }
 .description {
@@ -187,7 +187,7 @@
 .bottom a > span {
   width: 6px;
   height: 6px;
-  border: 1px solid #963c68;
+  border: 1px solid var(--faculty-ink);
   border-radius: 50%;
 }
 .bottom > p {

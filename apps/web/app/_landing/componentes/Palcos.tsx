@@ -7,5 +7,3 @@ import { Palco, type PalcoProps } from './Palco';
 type Props = Omit<PalcoProps, 'carregar'>;
 
 export const PalcoAluno = (p: Props) => <Palco carregar={() => import('../cenas/aluno')} {...p} />;
-export const PalcoProfessores = (p: Props) => <Palco carregar={() => import('../cenas/professores')} {...p} />;
-export const PalcoEscola = (p: Props) => <Palco carregar={() => import('../cenas/escola')} {...p} />;

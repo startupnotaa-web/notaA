@@ -16,10 +16,10 @@
   pointer-events: none;
 }
 .background path:first-child {
-  fill: #f2d363;
+  fill: var(--professor-yellow-shade);
 }
 .background path:last-child {
-  fill: #f8e699;
+  fill: var(--professor-yellow-light);
 }
 .composition {
   max-width: 1600px;
@@ -168,15 +168,6 @@
   font:
     italic 12px Georgia,
     serif;
-}
-.visualFoot {
-  display: block;
-  text-align: center;
-  font:
-    8px ui-monospace,
-    monospace;
-  letter-spacing: 0.12em;
-  margin-top: -15px;
 }
 .bottom {
   max-width: 1600px;
@@ -374,7 +365,7 @@
   transition: d 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .foldShadow {
-  fill: #34245e;
+  fill: var(--paper-fold-shadow);
   opacity: 0.08;
   d: path('M466 484L398 552L396 487Q396 481 402 482Z');
   transition:

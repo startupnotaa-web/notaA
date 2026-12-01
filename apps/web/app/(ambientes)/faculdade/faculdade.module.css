@@ -111,7 +111,7 @@
 }
 .page h2 em {
   font-style: normal;
-  color: #963c68;
+  color: var(--faculty-ink);
 }
 .manifesto,
 .pathways,
@@ -341,7 +341,7 @@
 .plannedList svg {
   margin-top: 2px;
   flex-shrink: 0;
-  color: #963c68;
+  color: var(--faculty-ink);
 }
 .development {
   background: var(--home-navy);

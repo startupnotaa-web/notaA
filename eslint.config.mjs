@@ -36,6 +36,9 @@ const config = [
       '**/.turbo/**',
       '**/next-env.d.ts', // gerado pelo Next.js — não editar/lintar
       '**/public/sw.js', // bundle compilado pelo plugin Serwist (next build)
+      '**/public/vendor/**', // distribuições de terceiros, preservadas sem alterações
+      'aardvark-frontend/**', // clone de referência, fora dos workspaces Nota A
+      'tmp/**',
     ],
   },
 ];

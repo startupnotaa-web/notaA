@@ -80,7 +80,7 @@ export function MapaHome() {
           <circle cx="2" cy="2" r=".65" fill="var(--home-lavender-end)" />
         </pattern>
         <pattern id={`${id}-pontos-luz`} width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.05" fill="#eee8ff" />
+          <circle cx="2" cy="2" r="1.05" fill="var(--map-point-light)" />
         </pattern>
         <clipPath id={`${id}-contorno`}><path d={BRASIL} /></clipPath>
         <radialGradient id={`${id}-foco-gradiente`}>

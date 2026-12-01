@@ -232,9 +232,9 @@ export function HeroProfessor() {
                     y2="525"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop stopColor="#faf9ff" />
-                    <stop offset="0.65" stopColor="#e5dfff" />
-                    <stop offset="1" stopColor="#bdb0ea" />
+                    <stop stopColor="var(--paper-fold-light)" />
+                    <stop offset="0.65" stopColor="var(--paper-fold-mid)" />
+                    <stop offset="1" stopColor="var(--paper-fold-dark)" />
                   </linearGradient>
                 </defs>
                 <path className={styles.foldShadow} d="M466 484L398 552L396 487Q396 481 402 482Z" />
@@ -246,7 +246,7 @@ export function HeroProfessor() {
                 <path
                   d="M398 552L466 484"
                   fill="none"
-                  stroke="#b4a7dc"
+                  stroke="var(--paper-fold-edge)"
                   strokeOpacity=".45"
                   strokeWidth=".75"
                 />

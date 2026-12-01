@@ -185,7 +185,7 @@
     radial-gradient(ellipse at 28% 0%, color-mix(in srgb, var(--brand-violet) 12%, transparent), transparent 56%),
     radial-gradient(ellipse at 93% 110%, color-mix(in srgb, var(--brand-violet) 14%, transparent), transparent 36%),
     color-mix(in srgb, var(--home-navy) 82%, black);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+  box-shadow: inset 0 1px 0 var(--home-glass-faint);
 }
 
 .footerBar::before, .footerBar::after {
@@ -734,7 +734,7 @@
   right: 6em;
   width: 14ch;
   margin: 0;
-  color: #3b308f;
+  color: var(--home-footer-glow);
   font-family: "Segoe Script", "Bradley Hand", cursive;
   font-size: 1.25rem;
   letter-spacing: -0.02em;
@@ -1665,10 +1665,10 @@
   width: 100%;
   height: 100%;
   transform: translateX(-50%);
-  border: 1px solid rgb(22 25 63 / 8%);
+  border: 1px solid var(--home-shadow-soft);
   border-radius: 999px;
-  background: rgb(255 255 255 / 88%);
-  box-shadow: 0 12px 36px rgb(22 25 63 / 10%);
+  background: var(--home-glass);
+  box-shadow: 0 12px 36px var(--home-border-soft);
   backdrop-filter: blur(18px);
   content: '';
   pointer-events: none;
@@ -1689,7 +1689,7 @@
 }
 
 .notaHeaderHidden .notaHeaderInner::before {
-  background: #fff;
+  background: var(--home-white);
   backdrop-filter: none;
 }
 
@@ -1744,7 +1744,7 @@
 }
 
 .notaNavigationLink:hover,
-.notaLogin:hover { background: #edf0ff; }
+.notaLogin:hover { background: var(--home-blue-tint); }
 
 .notaHeaderActions { display: flex; flex: 0 0 auto; align-items: center; gap: 0.25rem; }
 .notaLogin { padding-inline: 1rem; }
@@ -1757,7 +1757,7 @@
   padding: 0.65rem 1.25rem;
   border-radius: 999px;
   background: var(--primary);
-  color: #fff;
+  color: var(--home-white);
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
@@ -1776,7 +1776,7 @@
   width: 100%;
   height: 87.5em;
   clip-path: inset(0% round 0 0 10em 10em);
-  background: #4c87ff;
+  background: var(--brand-blue);
   font-size: clamp(8px, 0.833333vw, 16px);
 }
 
@@ -1790,7 +1790,7 @@
   height: auto;
   align-items: flex-start;
   justify-content: flex-start;
-  color: #14a3ea;
+  color: var(--brand-cyan);
   pointer-events: none;
 }
 
@@ -1975,7 +1975,7 @@
     gap: 0.35rem;
     border: 0;
     border-radius: 50%;
-    background: #edf0ff;
+    background: var(--home-blue-tint);
     color: var(--home-navy);
     cursor: pointer;
   }
@@ -1991,10 +1991,10 @@
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.75rem;
-    border: 1px solid rgb(22 25 63 / 8%);
+    border: 1px solid var(--home-shadow-soft);
     border-radius: 1.5rem;
-    background: rgb(255 255 255 / 96%);
-    box-shadow: 0 16px 36px rgb(22 25 63 / 14%);
+    background: var(--home-glass-solid);
+    box-shadow: 0 16px 36px var(--home-border-strong);
     backdrop-filter: blur(18px);
     animation: notaMenuEntrar 180ms ease both;
   }
@@ -2009,15 +2009,15 @@
     font-weight: 650;
     text-decoration: none;
   }
-  .notaMobileLink:hover { background: #edf0ff; }
+  .notaMobileLink:hover { background: var(--home-blue-tint); }
   .notaMobileLink span { color: var(--primary); }
-  .notaMobileActions { display: flex; gap: 0.5rem; margin-top: 0.35rem; padding: 0.45rem 0.25rem 0.1rem; border-top: 1px solid rgb(22 25 63 / 10%); }
+  .notaMobileActions { display: flex; gap: 0.5rem; margin-top: 0.35rem; padding: 0.45rem 0.25rem 0.1rem; border-top: 1px solid var(--home-border-soft); }
   .notaMobileLogin { display: inline-flex; min-height: 2.75rem; flex: 1; align-items: center; justify-content: center; border-radius: 999px; color: var(--home-navy); font-weight: 650; text-decoration: none; }
   .notaMobileActions .notaSignup { flex: 1; }
 }
 
 @media (max-width: 760px) {
-  .clubHero { height: 87.5em; background: #4c87ff; font-size: clamp(12px, 4vw, 16px); }
+  .clubHero { height: 87.5em; background: var(--brand-blue); font-size: clamp(12px, 4vw, 16px); }
   .clubHeroContainer { padding-inline: 1.25em; }
   .clubHeroContent { margin-left: 0; padding-top: 12.25em; }
   .clubHeroCopy { gap: 1em; }
@@ -2074,20 +2074,20 @@
 .notaAmbientesToggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .notaAmbientesPanel {
   position: absolute; z-index: 10; top: calc(100% + 16px); left: 50%; transform: translateX(-50%);
-  width: 326px; padding: 12px; border: 1px solid #e9e5f4; border-radius: 20px;
-  background: white; box-shadow: 0 18px 45px rgb(22 25 63 / 14%);
+  width: 326px; padding: 12px; border: 1px solid var(--home-violet-line); border-radius: 20px;
+  background: white; box-shadow: 0 18px 45px var(--home-border-strong);
   animation: nota-dropdown-enter 200ms ease both;
 }
 .notaDropdownLabel { margin: 4px 10px 10px; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-muted); }
 .notaAmbienteItem { display: grid; grid-template-columns: 38px minmax(0, 1fr) 16px; align-items: center; gap: 10px; padding: 10px 8px; border-radius: 12px; text-decoration: none; color: var(--home-navy); transition: background-color 160ms ease; }
-.notaAmbienteItem:hover { background: #f5f2ff; }
-.notaAmbienteIcon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #efebff; color: var(--primary); }
-.notaAmbienteItem:nth-of-type(2) .notaAmbienteIcon { background: #e9f5ff; color: var(--home-navy); }
+.notaAmbienteItem:hover { background: var(--home-violet-tint); }
+.notaAmbienteIcon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--home-violet-fill); color: var(--primary); }
+.notaAmbienteItem:nth-of-type(2) .notaAmbienteIcon { background: var(--home-cyan-tint); color: var(--home-navy); }
 .notaAmbienteItem:nth-of-type(3) .notaAmbienteIcon { background: var(--home-navy); color: white; }
 .notaAmbienteCopy { display: grid; gap: 2px; }
 .notaAmbienteCopy strong { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
 .notaAmbienteCopy small { font-size: 11px; line-height: 1.5; color: var(--ink-muted); }
-.notaAmbienteCopy em { padding: 2px 5px; border-radius: 4px; background: #efebff; color: var(--primary); font-size: 8px; font-style: normal; }
+.notaAmbienteCopy em { padding: 2px 5px; border-radius: 4px; background: var(--home-violet-fill); color: var(--primary); font-size: 8px; font-style: normal; }
 .notaAmbienteItem > svg { opacity: 0.5; }
 .notaMobileAmbientes .notaAmbientesToggle { justify-content: space-between; width: 100%; min-height: 44px; }
 .notaMobileAmbientes .notaAmbientesPanel { position: static; transform: none; width: 100%; margin-top: 8px; padding: 4px; border: 0; border-radius: 0; box-shadow: none; }
