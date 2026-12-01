@@ -9,6 +9,7 @@ import {
   Check,
 } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { HeroEscola } from './HeroEscola';
 import { EscolaConectada, RotinaEscola, LaboratorioMedia } from './EscolaConectada';
@@ -45,21 +46,7 @@ export default function Escola() {
       <a className={styles.skip} href="#conteudo">
         Ir para o conteúdo
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Nota A, página inicial">
-          <NotaASimbolo />
-          <span>Nota A</span>
-          <small>ESCOLA</small>
-        </Link>
-        <nav aria-label="Navegação Escola">
-          <a href="#rotina">A rotina</a>
-          <a href="#regra">Suas regras</a>
-          <a href="#conexoes">Quem participa</a>
-        </nav>
-        <Link className={styles.headerAccess} href="/login">
-          Acessar <ArrowUpRight size={16} />
-        </Link>
-      </header>
+      <CabecalhoAbertura />
       <main id="conteudo" tabIndex={-1}>
         <HeroEscola />
         <div className={styles.white}>

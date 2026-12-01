@@ -1960,3 +1960,330 @@
     animation: none;
   }
 }
+
+.caseExperience {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--home-navy) 24%, transparent);
+  border-radius: 12px;
+  background: var(--home-navy);
+  box-shadow: 0 26px 80px color-mix(in srgb, var(--home-navy) 17%, transparent);
+}
+.caseTopline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 24px;
+  border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 18%, transparent);
+  color: var(--on-primary);
+  font: 8px ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+.caseTopline b {
+  margin-left: 8px;
+  color: var(--enem-yellow);
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  min-height: 565px;
+}
+.caseQuestion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 64px);
+  background: var(--enem-yellow);
+  color: var(--home-navy);
+}
+.caseEyebrow,
+.caseQuote > span,
+.caseInvestigationHeading,
+.caseReadingLabel,
+.caseQuestionToAsk > span {
+  font: 8px ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+.caseQuestion h3 {
+  max-width: 400px;
+  margin-top: 25px;
+  font: 700 clamp(30px, 3.8vw, 49px)/1.02 var(--prof-title);
+  letter-spacing: -0.045em;
+}
+.caseEquation {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+  margin: 26px 0 30px;
+}
+.caseEquation > span {
+  font: 700 clamp(68px, 9vw, 120px)/0.85 var(--prof-title);
+  letter-spacing: -0.075em;
+}
+.caseEquation > span small {
+  font-size: 0.38em;
+  vertical-align: top;
+  letter-spacing: -0.04em;
+}
+.caseEquation > b {
+  font: italic 16px Georgia, serif;
+}
+.caseEquation > i {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 5vw, 62px);
+  height: clamp(42px, 5vw, 62px);
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--home-navy) 30%, transparent);
+  border-radius: 50%;
+  font: 400 30px Georgia, serif;
+  font-style: normal;
+}
+.caseQuote {
+  width: 100%;
+  margin-top: auto;
+  padding: 19px 21px 21px;
+  background: var(--surface);
+  box-shadow: 8px 9px 0 color-mix(in srgb, var(--home-navy) 15%, transparent);
+  transform: rotate(-1.5deg);
+}
+.caseQuote > span {
+  display: block;
+  color: var(--ink-muted);
+}
+.caseQuote blockquote {
+  margin: 13px 0 0;
+  font: 700 clamp(18px, 2vw, 25px)/1.22 var(--prof-title);
+  letter-spacing: -0.025em;
+}
+.caseQuestionNote {
+  margin-top: 28px !important;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.caseQuestionNote strong {
+  display: block;
+  margin-top: 3px;
+}
+.caseInvestigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 4.5vw, 56px);
+  background: var(--surface);
+}
+.caseInvestigationHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  color: var(--ink-muted);
+}
+.caseInvestigationHeading > span:first-child::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  content: '';
+  animation: casePulse 1.8s ease-in-out infinite;
+}
+.caseInvestigation h4 {
+  max-width: 450px;
+  margin: 25px 0 18px;
+  font: 700 clamp(29px, 3.5vw, 43px)/1.05 var(--prof-title);
+  letter-spacing: -0.04em;
+}
+.caseSteps {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.caseSteps button {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 69px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--home-navy);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.caseSteps button:hover {
+  transform: translateX(3px);
+  border-color: var(--home-navy);
+}
+.caseSteps button[aria-pressed='true'] {
+  border-color: var(--home-navy);
+  background: color-mix(in srgb, var(--enem-yellow) 34%, var(--surface));
+  box-shadow: inset 3px 0 0 var(--home-navy);
+}
+.caseStepNumber {
+  color: var(--ink-muted);
+  font: 9px ui-monospace, monospace;
+}
+.caseStepBody {
+  display: grid;
+  gap: 4px;
+}
+.caseStepBody small {
+  color: var(--ink-muted);
+  font-size: 9px;
+}
+.caseStepBody strong {
+  font: 700 19px/1.1 var(--prof-title);
+}
+.caseSteps button > svg {
+  justify-self: end;
+}
+.caseHint {
+  margin-top: auto !important;
+  padding-top: 23px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.caseReading {
+  width: 100%;
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  animation: caseReveal 240ms ease both;
+}
+.caseReadingLabel,
+.caseQuestionToAsk > span {
+  color: var(--ink-muted);
+}
+.caseReading h5 {
+  margin: 8px 0 6px;
+  font: 700 23px/1.15 var(--prof-title);
+  letter-spacing: -0.02em;
+}
+.caseReading > p,
+.caseQuestionToAsk > p,
+.caseFollowup {
+  font-size: 11px;
+  line-height: 1.7;
+}
+.caseReading > p {
+  color: var(--ink-muted);
+}
+.caseQuestionToAsk {
+  margin-top: 13px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--enem-yellow) 33%, var(--surface));
+}
+.caseQuestionToAsk > span {
+  display: block;
+  margin-bottom: 5px;
+  font: 8px ui-monospace, monospace;
+  letter-spacing: 0.07em;
+}
+.caseFollowup {
+  margin-top: 11px !important;
+  color: var(--ink-muted);
+}
+.caseFooter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 24px;
+  border-top: 1px solid color-mix(in srgb, var(--on-primary) 18%, transparent);
+  color: var(--on-primary);
+  font-size: 10px;
+}
+.caseFooter > svg {
+  color: var(--enem-yellow);
+  flex: 0 0 auto;
+}
+@keyframes casePulse {
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+}
+@keyframes caseReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caseInvestigationHeading > span:first-child::before,
+  .caseSteps button,
+  .caseReading {
+    transition: none;
+    animation: none;
+  }
+}
+@media (max-width: 700px) {
+  .caseTopline {
+    padding: 13px 16px;
+    font-size: 7px;
+  }
+  .caseGrid {
+    grid-template-columns: 1fr;
+  }
+  .caseQuestion,
+  .caseInvestigation {
+    padding: 28px 22px;
+  }
+  .caseQuestion h3 {
+    max-width: 340px;
+    margin-top: 19px;
+    font-size: clamp(32px, 9vw, 46px);
+  }
+  .caseEquation {
+    max-width: 400px;
+    margin-block: 20px 24px;
+  }
+  .caseEquation > span {
+    font-size: clamp(76px, 20vw, 108px);
+  }
+  .caseEquation > b {
+    font-size: 13px;
+  }
+  .caseQuote {
+    max-width: 450px;
+    padding: 16px 18px;
+  }
+  .caseQuote blockquote {
+    font-size: clamp(19px, 5.5vw, 25px);
+  }
+  .caseQuestionNote {
+    margin-top: 20px !important;
+  }
+  .caseInvestigation h4 {
+    margin-top: 19px;
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  .caseSteps button {
+    min-height: 64px;
+    padding: 11px 12px;
+  }
+  .caseStepBody strong {
+    font-size: 18px;
+  }
+  .caseFooter {
+    padding: 13px 16px;
+    font-size: 9px;
+  }
+}

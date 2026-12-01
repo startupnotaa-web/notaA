@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Plus, ArrowRight } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { HeroFaculdade } from './HeroFaculdade';
 import { FaculdadeEditorial, PropostaFaculdade } from './FaculdadeEditorial';
@@ -62,21 +63,7 @@ export default function Faculdade() {
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Nota A, página inicial">
-          <NotaASimbolo />
-          <span>Nota A</span>
-          <small>FACULDADE</small>
-        </Link>
-        <nav aria-label="Navegação Faculdade">
-          <a href="#proposta">A proposta</a>
-          <a href="#olhares">Para quem</a>
-          <a href="#duvidas">Dúvidas</a>
-        </nav>
-        <Link href="/" className={styles.headerAction}>
-          Outros ambientes <ArrowUpRight size={16} />
-        </Link>
-      </header>
+      <CabecalhoAbertura />
       <main id="conteudo" tabIndex={-1}>
         <HeroFaculdade />
         <section id="ideia" className={styles.manifesto} aria-labelledby="ideia-titulo">

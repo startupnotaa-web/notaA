@@ -11,6 +11,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { PalcoAluno } from '../../_landing/componentes/Palcos';
 import { FallbackAluno } from '../../_landing/fallbacks/FallbackAluno';
@@ -58,24 +59,7 @@ export default function Aluno() {
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.logo} aria-label="Nota A, página inicial">
-          <NotaASimbolo />
-          <span>Nota A</span>
-          <small>ALUNO</small>
-        </Link>
-        <nav aria-label="Navegação da página Aluno">
-          <a href="#como">Sua jornada</a>
-          <a href="#ferramentas">Na prática</a>
-          <a href="#nota">Seu progresso</a>
-        </nav>
-        <div className={styles.headerActions}>
-          <Link href="/login">Entrar</Link>
-          <Link href="/cadastro" className={styles.headerCta}>
-            Criar conta <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </header>
+      <CabecalhoAbertura />
       <main id="conteudo" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="aluno-titulo">
           <svg

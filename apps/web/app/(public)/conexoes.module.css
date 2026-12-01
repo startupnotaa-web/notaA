@@ -79,9 +79,19 @@
 .connections .flow[data-active='false'] { display: none; }
 .connections .flow[data-active='true'] { stroke: white; stroke-width: 3; stroke-dasharray: 0.035 0.965; }
 .section[data-in-view='true'] .flow { animation-play-state: running; }
+.node .face { transition: scale 220ms ease, box-shadow 220ms ease, background-color 220ms ease; }
+.node:is(:hover, :focus-visible, [aria-pressed='true']) .face {
+  scale: 1.055;
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--primary) 24%, transparent), 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.center { transition: filter 260ms ease, scale 260ms ease; }
+.center[data-idea='0'] { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--home-lavender) 70%, transparent)); }
+.center[data-idea='1'] { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--enem-yellow) 85%, transparent)); }
+.center[data-idea='2'] { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--home-blue-tint) 90%, var(--primary))); }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
 @media (prefers-reduced-motion: reduce) {
   .section .face { animation: none; }
   .connections .flow { display: none; animation: none; }
+  .node .face, .center { transition: none; }
 }

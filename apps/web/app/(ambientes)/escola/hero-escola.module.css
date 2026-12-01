@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  padding: 45px max(5%, calc((100% - 1440px) / 2)) 0;
+  padding: 135px max(5%, calc((100% - 1440px) / 2)) 0;
   background: var(--surface);
   color: var(--home-navy);
   border-bottom: 1px solid var(--line);
@@ -234,7 +234,7 @@
 }
 @media (max-width: 700px) {
   .hero {
-    padding: 30px 6% 0;
+    padding: 112px 6% 0;
   }
   .kicker {
     font-size: 8px;

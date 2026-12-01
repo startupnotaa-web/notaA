@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowRight, Plus, Check } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { EstudioProfessor, PainelDemonstrativo } from './EstudioProfessor';
 import styles from './professor.module.css';
@@ -37,24 +38,7 @@ export default function Professores() {
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="Nota A, página inicial">
-          <NotaASimbolo />
-          <span>Nota A</span>
-          <small>PROFESSOR</small>
-        </Link>
-        <nav aria-label="Navegação Professor">
-          <a href="#caminhos">O seu olhar</a>
-          <a href="#painel">Explore o painel</a>
-          <a href="#contextos">Seu espaço</a>
-        </nav>
-        <div className={styles.access}>
-          <Link href="/login">Entrar</Link>
-          <Link href="/cadastro" className={styles.smallButton} data-prof-hover>
-            Começar <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </header>
+      <CabecalhoAbertura />
       <main id="conteudo" tabIndex={-1}>
         <HeroProfessor />
         <section className={styles.reading} aria-labelledby="professor-ideia">
@@ -187,16 +171,16 @@ export default function Professores() {
         <section id="painel" className={styles.demoSection} aria-labelledby="painel-titulo">
           <div className={styles.demoHeading}>
             <div>
-              <span>ABRA O SEU ESPAÇO</span>
+              <span>OLHE O CAMINHO, NÃO SÓ O RESULTADO</span>
               <h2 id="painel-titulo" data-prof-reveal>
-                Menos abas.
+                Onde começa
                 <br />
-                <em>Mais contexto.</em>
+                <em>a dúvida?</em>
               </h2>
             </div>
             <p>
-              Troque a turma. Selecione uma pessoa. Explore os indicadores. Uma demonstração para
-              experimentar, sem cadastro.
+              Uma resolução, três pontos para investigar. Toque no trecho que chamaria sua atenção
+              e veja como ele pode abrir a conversa com o aluno.
             </p>
           </div>
           <div className={styles.dashboardReveal} data-prof-dashboard>

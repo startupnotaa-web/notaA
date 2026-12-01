@@ -1,16 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  ArrowUpRight,
-  ArrowRight,
-  UsersRound,
-  Focus,
-  ListFilter,
-  ChevronDown,
-  Check,
-  BookOpen,
-} from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import styles from './professor.module.css';
 
 type Context = { revert: () => void };
@@ -369,342 +360,107 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
   );
 }
 
-const CLASSES = [
-  {
-    nome: 'Turma Aurora',
-    curso: 'Grupo de estudos · ENEM',
-    alunos: [
-      {
-        nome: 'Ana',
-        iniciais: 'AN',
-        questoes: 18,
-        revisar: false,
-        foco: 'Interpretação de texto',
-        areas: [78, 64, 56, 72],
-      },
-      {
-        nome: 'Bruno',
-        iniciais: 'BR',
-        questoes: 12,
-        revisar: true,
-        foco: 'Razão e proporção',
-        areas: [64, 58, 52, 38],
-      },
-      {
-        nome: 'Clara',
-        iniciais: 'CL',
-        questoes: 24,
-        revisar: false,
-        foco: 'Leitura de gráficos',
-        areas: [82, 76, 68, 74],
-      },
-      {
-        nome: 'Davi',
-        iniciais: 'DA',
-        questoes: 9,
-        revisar: true,
-        foco: 'Transformações de energia',
-        areas: [58, 62, 35, 49],
-      },
-    ],
-  },
-  {
-    nome: 'Turma Horizonte',
-    curso: 'Revisão e prática · ENEM',
-    alunos: [
-      {
-        nome: 'Eva',
-        iniciais: 'EV',
-        questoes: 16,
-        revisar: false,
-        foco: 'Análise de argumentos',
-        areas: [74, 72, 62, 65],
-      },
-      {
-        nome: 'Felipe',
-        iniciais: 'FE',
-        questoes: 10,
-        revisar: true,
-        foco: 'Porcentagem',
-        areas: [68, 60, 55, 36],
-      },
-      {
-        nome: 'Giovana',
-        iniciais: 'GI',
-        questoes: 21,
-        revisar: false,
-        foco: 'Ecologia',
-        areas: [79, 75, 72, 68],
-      },
-    ],
-  },
+type EtapaResolucao = 'percentual' | 'operacao' | 'resultado';
+
+const ETAPAS_RESOLUCAO: { id: EtapaResolucao; numero: string; conta: string; rotulo: string }[] = [
+  { id: 'percentual', numero: '01', conta: '30% = 30', rotulo: 'Como entendeu a porcentagem' },
+  { id: 'operacao', numero: '02', conta: '80 − 30 = 50', rotulo: 'Como escolheu a operação' },
+  { id: 'resultado', numero: '03', conta: 'Resposta: 50', rotulo: 'Como avaliou o resultado' },
 ];
-const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
+
+const LEITURAS_RESOLUCAO: Record<EtapaResolucao, { titulo: string; texto: string; pergunta: string }> = {
+  percentual: {
+    titulo: 'O que significa 30%?',
+    texto:
+      'Ele pode estar tratando 30% como 30 unidades, sem relacionar o percentual ao total de 80.',
+    pergunta: '“Como você representaria 30% de cada 100?”',
+  },
+  operacao: {
+    titulo: 'Por que escolheu subtrair?',
+    texto:
+      'A conta sugere que ele interpretou “30%” como retirar 30 unidades. Escutar a explicação ajuda a entender como leu a pergunta.',
+    pergunta: '“O que a questão quer descobrir: quanto sobra ou quanto representa 30%?”',
+  },
+  resultado: {
+    titulo: 'O resultado parece possível?',
+    texto:
+      '30% é menos que a metade. Então, de 80, o resultado deve ser menor que 40. Uma estimativa rápida ajuda a revisar o 50.',
+    pergunta: '“Sem refazer a conta, como você pode conferir se 50 faz sentido?”',
+  },
+};
 
 export function PainelDemonstrativo() {
-  const detailRef = useRef<HTMLElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const [connection, setConnection] = useState<{
-    d: string;
-    width: number;
-    height: number;
-    x: number;
-    y: number;
-  } | null>(null);
-  const [turmaIndex, setTurmaIndex] = useState(0);
-  const [filtrar, setFiltrar] = useState(false);
-  const [nome, setNome] = useState('Bruno');
-  const turma = CLASSES[turmaIndex]!;
-  const alunos = turma.alunos.filter((aluno) => !filtrar || aluno.revisar);
-  const aluno = turma.alunos.find((item) => item.nome === nome) ?? alunos[0] ?? turma.alunos[0]!;
-  const revisoes = turma.alunos.filter((item) => item.revisar).length;
-  useEffect(() => {
-    const body = bodyRef.current;
-    const detail = detailRef.current;
-    if (!body || !detail) return;
-    let frame = 0;
-    const measure = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const row = body.querySelector('[data-student-row][aria-pressed="true"]');
-        if (!row) {
-          setConnection(null);
-          return;
-        }
-        const bounds = body.getBoundingClientRect();
-        const from = row.getBoundingClientRect();
-        const to = detail.getBoundingClientRect();
-        const x1 = from.right - bounds.left + 1;
-        const y1 = from.top + from.height / 2 - bounds.top;
-        const stacked = to.top >= from.bottom;
-        const x2 = stacked ? to.right - bounds.left - 13 : to.left - bounds.left + 10;
-        const y2 = stacked ? to.top - bounds.top + 14 : to.top - bounds.top + 27;
-        const d = stacked
-          ? `M${x1} ${y1}C${x2} ${y1} ${x2} ${y2 - 25} ${x2} ${y2}`
-          : `M${x1} ${y1}C${x1 + 18} ${y1} ${x2 - 18} ${y2} ${x2} ${y2}`;
-        setConnection({ d, width: bounds.width, height: bounds.height, x: x2, y: y2 });
-      });
-    };
-    const resize = new ResizeObserver(measure);
-    resize.observe(body);
-    resize.observe(detail);
-    measure();
-    return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-    };
-  }, [aluno.nome, turma.nome, filtrar]);
-  useEffect(() => {
-    const root = detailRef.current;
-    if (!root) return;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduced.matches) return;
-    let alive = true;
-    let animation: MotionControl | undefined;
-    const stop = () => animation?.cancel();
-    reduced.addEventListener('change', stop);
-    loadMotion()
-      .then((motion) => {
-        if (!alive || reduced.matches) return;
-        animation = motion.animate(
-          Array.from(root.querySelectorAll('h3, ul')),
-          { opacity: [0.5, 1], y: [8, 0] },
-          { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-        );
-      })
-      .catch(() => {});
-    return () => {
-      alive = false;
-      stop();
-      reduced.removeEventListener('change', stop);
-    };
-  }, [aluno.nome, turma.nome]);
-  const mudarFiltro = (active: boolean) => {
-    setFiltrar(active);
-    if (active && !aluno.revisar) setNome(turma.alunos.find((item) => item.revisar)!.nome);
-  };
-  const selecionar = (name: string) => {
-    setNome(name);
-    if (matchMedia('(max-width: 700px)').matches) {
-      requestAnimationFrame(() =>
-        document.getElementById('professor-detalhe')?.scrollIntoView({
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          block: 'start',
-        }),
-      );
-    }
-  };
+  const [etapa, setEtapa] = useState<EtapaResolucao | null>(null);
+  const leitura = etapa ? LEITURAS_RESOLUCAO[etapa] : null;
+
   return (
-    <div className={styles.dashboard}>
-      <div className={styles.dashboardTop}>
-        <span className={styles.dashboardMark}>
-          <Focus size={20} />
-          Seu espaço de acompanhamento
-        </span>
-        <span className={styles.demoBadge}>DEMONSTRAÇÃO INTERATIVA</span>
+    <div className={styles.caseExperience}>
+      <div className={styles.caseTopline}>
+        <span>DESAFIO DE LEITURA <b>01 / 01</b></span>
+        <span>RESOLUÇÃO FICTÍCIA</span>
       </div>
-      <div className={styles.dashboardBody} ref={bodyRef}>
-        {connection && (
-          <svg
-            className={styles.selectionConnection}
-            viewBox={`0 0 ${connection.width} ${connection.height}`}
-            aria-hidden="true"
-          >
-            <path key={`${turma.nome}-${aluno.nome}-${filtrar}`} d={connection.d} pathLength="1" />
-            <circle cx={connection.x} cy={connection.y} r="3" />
-          </svg>
-        )}
-        <aside className={styles.dashboardRail} aria-label="Conteúdo da demonstração">
-          <span>
-            <UsersRound size={19} />
-            Turmas
-          </span>
-          <div className={styles.railLine} />
-          <small>
-            VISÃO GERAL
-            <br />
-            OLHAR INDIVIDUAL
-            <br />
-            PONTOS DE REVISÃO
-          </small>
-          <span className={styles.railBottom}>
-            NOTA A<br />
-            <b>Professor.</b>
-          </span>
-        </aside>
-        <div className={styles.classView}>
-          <div className={styles.classHeading}>
-            <div>
-              <label htmlFor="professor-turma">EXPLORAR UMA TURMA DE EXEMPLO</label>
-              <div className={styles.classSelect}>
-                <select
-                  id="professor-turma"
-                  value={turmaIndex}
-                  onChange={(event) => {
-                    const index = Number(event.target.value);
-                    setTurmaIndex(index);
-                    setNome(CLASSES[index]!.alunos[0]!.nome);
-                    setFiltrar(false);
-                  }}
-                >
-                  {CLASSES.map((item, i) => (
-                    <option key={item.nome} value={i}>
-                      {item.nome}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={17} aria-hidden="true" />
-              </div>
-              <p>{turma.curso}</p>
-            </div>
-            <span className={styles.exampleStamp}>
-              DADOS
-              <br />
-              FICTÍCIOS
-            </span>
+      <div className={styles.caseGrid}>
+        <section className={styles.caseQuestion} aria-labelledby="case-question-title">
+          <span className={styles.caseEyebrow}>MATEMÁTICA · PORCENTAGEM</span>
+          <h3 id="case-question-title">Quanto é 30% de 80?</h3>
+          <div className={styles.caseEquation} aria-hidden="true">
+            <span>30<small>%</small></span>
+            <b>de</b>
+            <span>80</span>
+            <i>?</i>
           </div>
-          <dl className={styles.metrics}>
-            <div>
-              <dt>Alunos neste exemplo</dt>
-              <dd>{turma.alunos.length.toString().padStart(2, '0')}</dd>
-            </div>
-            <div>
-              <dt>Questões registradas</dt>
-              <dd>{turma.alunos.reduce((sum, item) => sum + item.questoes, 0)}</dd>
-            </div>
-            <div>
-              <dt>Com temas para revisar</dt>
-              <dd>{revisoes.toString().padStart(2, '0')}</dd>
-            </div>
-          </dl>
-          <div className={styles.listHeading}>
-            <h3>Olhando de perto.</h3>
-            <div aria-label="Filtrar alunos">
-              <button aria-pressed={!filtrar} onClick={() => mudarFiltro(false)}>
-                Todos
-              </button>
-              <button aria-pressed={filtrar} onClick={() => mudarFiltro(true)}>
-                <ListFilter size={13} />
-                Revisar
-              </button>
-            </div>
+          <div className={styles.caseQuote}>
+            <span>RESPOSTA DE UMA ALUNA</span>
+            <blockquote>“30% é 30. Então fiz 80 menos 30 e deu 50.”</blockquote>
           </div>
-          <div className={styles.studentList}>
-            <div className={styles.tableHeading}>
-              <span>ALUNO</span>
-              <span>QUESTÕES</span>
-              <span>ACOMPANHAMENTO</span>
-            </div>
-            {alunos.map((item) => (
-              <button
-                key={item.nome}
-                data-student-row
-                aria-pressed={aluno.nome === item.nome}
-                aria-controls="professor-detalhe"
-                onClick={() => selecionar(item.nome)}
-                className={styles.studentRow}
-              >
-                <span>
-                  <i>{item.iniciais}</i>
-                  <strong>{item.nome}</strong>
-                </span>
-                <span>{item.questoes}</span>
-                <span>
-                  <span className={styles.status} data-review={item.revisar}>
-                    {item.revisar ? 'Retomar um tema' : 'Em acompanhamento'}
-                  </span>
-                  <ArrowRight size={14} />
-                </span>
-              </button>
-            ))}
-          </div>
-          <p className={styles.listHint}>
-            <ArrowUpRight size={13} />
-            Selecione uma pessoa para explorar seu acompanhamento.
-          </p>
-        </div>
-        <section
-          ref={detailRef}
-          id="professor-detalhe"
-          className={styles.studentDetail}
-          aria-labelledby="professor-aluno-nome"
-          aria-live="polite"
-        >
-          <div className={styles.detailEyebrow}>
-            <span>OLHAR INDIVIDUAL</span>
-            <Focus size={16} />
-          </div>
-          <span className={styles.avatar}>{aluno.iniciais}</span>
-          <h3 id="professor-aluno-nome">{aluno.nome}</h3>
-          <p>Perfil ilustrativo · {turma.nome}</p>
-          <div className={styles.detailLabel}>ACERTOS POR ÁREA / EXEMPLO</div>
-          <ul>
-            {AREAS.map((area, index) => (
-              <li key={area}>
-                <div>
-                  <span>{area}</span>
-                  <b>{aluno.areas[index]}%</b>
-                </div>
-                <meter
-                  min="0"
-                  max="100"
-                  value={aluno.areas[index]}
-                  aria-label={`${area}: ${aluno.areas[index]}% de acertos neste exemplo`}
-                />
-              </li>
-            ))}
-          </ul>
-          <div className={styles.focusNote}>
-            <BookOpen size={17} />
-            <span>
-              Um tema para retomar<strong>{aluno.foco}</strong>
-            </span>
-          </div>
-          <p className={styles.detailNote}>
-            <Check size={13} />
-            Você observa os dados. A decisão pedagógica continua sua.
+          <p className={styles.caseQuestionNote}>
+            A resposta está errada. <strong>Em que passo você começaria a conversa?</strong>
           </p>
         </section>
+        <section className={styles.caseInvestigation} aria-labelledby="case-investigation-title">
+          <div className={styles.caseInvestigationHeading}>
+            <span>TOQUE EM UM TRECHO</span>
+            <span>{etapa ? 'LEITURA 01 / 01' : 'ESCOLHA UM PASSO'}</span>
+          </div>
+          <h4 id="case-investigation-title">Onde você investigaria primeiro?</h4>
+          <div className={styles.caseSteps} role="group" aria-label="Trechos da resolução da aluna">
+            {ETAPAS_RESOLUCAO.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={etapa === item.id}
+                onClick={() => setEtapa(item.id)}
+              >
+                <span className={styles.caseStepNumber}>{item.numero}</span>
+                <span className={styles.caseStepBody}>
+                  <small>{item.rotulo}</small>
+                  <strong>{item.conta}</strong>
+                </span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          {leitura ? (
+            <div className={styles.caseReading} aria-live="polite">
+              <span className={styles.caseReadingLabel}>UM CAMINHO PARA A CONVERSA</span>
+              <h5>{leitura.titulo}</h5>
+              <p>{leitura.texto}</p>
+              <div className={styles.caseQuestionToAsk}>
+                <span>VOCÊ PODERIA PERGUNTAR</span>
+                <p>{leitura.pergunta}</p>
+              </div>
+              <p className={styles.caseFollowup}>
+                No acompanhamento, observe se a dificuldade se repete em outras atividades do tema.
+              </p>
+            </div>
+          ) : (
+            <p className={styles.caseHint}>Escolha uma etapa para descobrir o que ela pode revelar.</p>
+          )}
+        </section>
+      </div>
+      <div className={styles.caseFooter}>
+        <BookOpen size={16} aria-hidden="true" />
+        <span>Os dados dão pistas. A decisão pedagógica continua sendo sua.</span>
       </div>
     </div>
   );
