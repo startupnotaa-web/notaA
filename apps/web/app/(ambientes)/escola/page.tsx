@@ -229,7 +229,7 @@ export default function Escola() {
           <Link href="/privacidade">Privacidade</Link>
           <Link href="/termos">Termos de uso</Link>
         </nav>
-        <small>© {new Date().getFullYear()} Nota A</small>
+        <small>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</small>
       </footer>
     </EscolaConectada>
   );

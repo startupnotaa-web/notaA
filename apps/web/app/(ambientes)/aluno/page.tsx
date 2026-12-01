@@ -371,7 +371,7 @@ export default function Aluno() {
           <Link href="/privacidade">Privacidade</Link>
           <Link href="/termos">Termos de uso</Link>
         </nav>
-        <span>© {new Date().getFullYear()} Nota A</span>
+        <span>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</span>
       </footer>
     </ExperienciaAluno>
   );
