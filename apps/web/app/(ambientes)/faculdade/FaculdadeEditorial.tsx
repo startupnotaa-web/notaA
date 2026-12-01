@@ -137,6 +137,20 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
               ease: 'power3.out',
               clearProps: 'all',
             });
+            root
+              .querySelectorAll('[data-fac-reading]')
+              .forEach((el) =>
+                gsap.fromTo(
+                  el.querySelectorAll('span'),
+                  { opacity: 0.25 },
+                  {
+                    opacity: 1,
+                    stagger: 0.12,
+                    ease: 'none',
+                    scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: 0.6 },
+                  },
+                ),
+              );
             const graphic = root.querySelector('[data-fac-graphic]');
             if (graphic)
               gsap.from(graphic, {
@@ -147,29 +161,25 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
                 ease: 'power3.out',
                 clearProps: 'all',
               });
-            root
-              .querySelectorAll('[data-fac-ink]')
-              .forEach((path) =>
-                gsap.from(path, {
-                  strokeDashoffset: 1,
-                  duration: 1.2,
-                  delay: 0.5,
-                  ease: 'power2.inOut',
-                }),
-              );
-            root
-              .querySelectorAll('[data-fac-path]')
-              .forEach((path) =>
-                gsap.fromTo(
-                  path,
-                  { strokeDashoffset: 1 },
-                  {
-                    strokeDashoffset: 0,
-                    ease: 'none',
-                    scrollTrigger: { trigger: path, start: 'top 90%', end: 'top 45%', scrub: 0.8 },
-                  },
-                ),
-              );
+            root.querySelectorAll('[data-fac-ink]').forEach((path) =>
+              gsap.from(path, {
+                strokeDashoffset: 1,
+                duration: 1.2,
+                delay: 0.5,
+                ease: 'power2.inOut',
+              }),
+            );
+            root.querySelectorAll('[data-fac-path]').forEach((path) =>
+              gsap.fromTo(
+                path,
+                { strokeDashoffset: 1 },
+                {
+                  strokeDashoffset: 0,
+                  ease: 'none',
+                  scrollTrigger: { trigger: path, start: 'top 90%', end: 'top 45%', scrub: 0.8 },
+                },
+              ),
+            );
             root.querySelectorAll('[data-fac-reveal]').forEach((el) =>
               gsap.from(el, {
                 y: 20,
