@@ -1,5 +1,6 @@
+import { HeroFaculdade } from './HeroFaculdade';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowDown, Plus, Check } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { FaculdadeEditorial, PropostaFaculdade } from './FaculdadeEditorial';
@@ -37,6 +38,12 @@ const IDEIAS = [
     text: 'Acompanhar o aprendizado durante a graduação, para além do momento que antecede a prova.',
     detail: 'Evolução ao longo do curso',
   },
+];
+const DESENHOS = [
+  'M18 83C32 6 53 8 64 62S97 101 111 30m-14 9 14-9 7 16',
+  'M20 91V65m27 26V41m27 50V52m27 39V17M13 99h103',
+  'M28 29h69v67H28Z M28 29l69 67M97 29 28 96',
+  'M98 34C67-2 4 32 27 76s83 27 77-15M98 15v23H75',
 ];
 const QUESTIONS = [
   [
@@ -78,67 +85,7 @@ export default function Faculdade() {
         </Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
-        <section className={styles.hero} aria-labelledby="faculdade-titulo">
-          <div>
-            <p className={styles.eyebrow}>NOTA A PARA O ENSINO SUPERIOR</p>
-            <h1 id="faculdade-titulo">
-              <span className={styles.titleMask}>
-                <span data-fac-title>A formação</span>
-              </span>
-              <span className={styles.titleMask}>
-                <span data-fac-title>
-                  continua<span aria-hidden="true">.</span>
-                </span>
-              </span>
-            </h1>
-            <p className={styles.heroDescription}>
-              Um novo capítulo para quem estuda e para quem acompanha a graduação. Preparação para o
-              ENADE e aprendizagem ao longo do curso: essa é a nossa proposta.
-            </p>
-            <div className={styles.heroActions}>
-              <a href="#possibilidades" className={styles.button} data-fac-hover>
-                Conhecer o que vem aí <ArrowDown size={18} />
-              </a>
-              <a href="#projeto" className={styles.textLink}>
-                Em que fase estamos <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-          <aside className={styles.notebook} aria-label="Resumo do projeto Faculdade">
-            <div className={styles.notebookTop}>
-              <NotaASimbolo />
-              <span>Nota A</span>
-              <small>ENSINO SUPERIOR</small>
-            </div>
-            <div className={styles.notebookBody}>
-              <span>FACULDADE</span>
-              <h2>
-                Um curso.
-                <br />
-                Muitos caminhos.
-              </h2>
-              <p>O próximo passo é continuar aprendendo.</p>
-            </div>
-            <ul>
-              <li>
-                <Check size={16} /> Preparação para o ENADE
-              </li>
-              <li>
-                <Check size={16} /> Acompanhamento por curso
-              </li>
-            </ul>
-            <div className={styles.notebookFoot}>
-              <span>Em desenvolvimento</span>
-              <small>Sem data de lançamento</small>
-            </div>
-          </aside>
-          <div className={styles.heroFoot}>
-            <span>APRENDER NÃO TERMINA NA FORMATURA.</span>
-            <a href="#possibilidades" aria-label="Continuar para as possibilidades">
-              <ArrowDown size={20} />
-            </a>
-          </div>
-        </section>
+        <HeroFaculdade />
         <section
           id="possibilidades"
           className={styles.possibilities}
@@ -159,9 +106,23 @@ export default function Faculdade() {
             </p>
           </div>
           <div className={styles.ideas}>
-            {IDEIAS.map((item) => (
+            {IDEIAS.map((item, index) => (
               <article key={item.n} data-fac-reveal>
-                <span className={styles.ideaNumber}>{item.n}</span>
+                <div className={styles.ideaArt} aria-hidden="true">
+                  <span className={styles.ideaNumber}>{item.n}</span>
+                  <svg viewBox="0 0 130 120" fill="none">
+                    <path
+                      data-fac-path
+                      pathLength="1"
+                      strokeDasharray="1"
+                      d={DESENHOS[index]}
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
                 <span className={styles.ideaDetail}>{item.detail}</span>
@@ -204,6 +165,20 @@ export default function Faculdade() {
               Não há data de lançamento nem inscrições abertas para o piloto. As ideias desta página
               podem mudar durante o desenvolvimento.
             </p>
+            <ol
+              className={styles.projectSteps}
+              aria-label="Etapas consideradas para o desenvolvimento"
+            >
+              <li>
+                <span>01</span>Definir o escopo
+              </li>
+              <li>
+                <span>02</span>Experimentar a proposta
+              </li>
+              <li>
+                <span>03</span>Planejar a abertura
+              </li>
+            </ol>
             <span className={styles.projectNote}>
               Por enquanto, conheça a proposta e explore os outros ambientes da Nota A.
             </span>

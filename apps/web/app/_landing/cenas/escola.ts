@@ -45,7 +45,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
   const key = new DirectionalLight(ctx.cor('surface'), 3.3);
   key.position.set(3, 8, 5);
   base.cena.add(key);
-  const rim = new DirectionalLight(ctx.cor('brand-cyan'), 2);
+  const rim = new DirectionalLight(ctx.cor('surface'), 1.2);
   rim.position.set(-5, 3, -2);
   base.cena.add(rim);
   const material = (token: string, roughness = 0.35, metalness = 0.08) =>
@@ -59,11 +59,11 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
   );
   outline.position.copy(floor.position);
   campus.add(outline);
-  const terrace = new Mesh(new BoxGeometry(6.75, 0.055, 4.45), material('violet-tint', 0.5));
+  const terrace = new Mesh(new BoxGeometry(6.75, 0.055, 4.45), material('surface', 0.65));
   terrace.position.y = -0.15;
   campus.add(terrace);
   const windowGeo = new BoxGeometry(0.2, 0.22, 0.025);
-  const windowMat = material('brand-blue', 0.25, 0.3);
+  const windowMat = material('home-navy', 0.4, 0.1);
   const block = (x: number, z: number, w: number, d: number, h: number, token: string) => {
     const group = new Group();
     group.position.set(x, 0, z);
@@ -73,7 +73,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
     const roof = new Mesh(new BoxGeometry(w + 0.08, 0.08, d + 0.08), material('surface'));
     roof.position.y = h - 0.04;
     group.add(roof);
-    const band = new Mesh(new BoxGeometry(w + 0.02, 0.09, d + 0.02), material('brand-violet'));
+    const band = new Mesh(new BoxGeometry(w + 0.02, 0.09, d + 0.02), material('home-navy'));
     band.position.y = h - 0.2;
     group.add(band);
     const cols = Math.max(2, Math.floor(w / 0.42));
@@ -87,11 +87,11 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
     campus.add(group);
     return group;
   };
-  block(-2.15, -0.85, 1.45, 1.8, 1.2, 'home-lavender');
-  block(0.1, -1.3, 2.7, 0.9, 0.85, 'cyan-tint');
-  block(2.35, -0.7, 1.1, 2.1, 1.55, 'home-lavender');
-  block(-2.05, 1.15, 1.65, 0.85, 0.65, 'cyan-tint');
-  block(1.25, 1.25, 2.5, 0.8, 0.55, 'home-lavender');
+  block(-2.15, -0.85, 1.45, 1.8, 1.2, 'surface');
+  block(0.1, -1.3, 2.7, 0.9, 0.85, 'surface');
+  block(2.35, -0.7, 1.1, 2.1, 1.55, 'surface');
+  block(-2.05, 1.15, 1.65, 0.85, 0.65, 'surface');
+  block(1.25, 1.25, 2.5, 0.8, 0.55, 'surface');
   const connector = new Mesh(new BoxGeometry(2.1, 0.12, 0.5), material('brand-blue'));
   connector.position.set(-0.1, 0.58, -0.65);
   campus.add(connector);
@@ -100,11 +100,11 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
     pillar.position.set(x, 0.2, -0.65);
     campus.add(pillar);
   }
-  const center = new Mesh(new BoxGeometry(1.2, 0.16, 1.15), material('brand-blue'));
+  const center = new Mesh(new BoxGeometry(1.2, 0.16, 1.15), material('surface'));
   center.position.set(0.05, -0.03, 0.4);
   campus.add(center);
   const logo = texturaDeCanvas(512, 512, (c) => {
-    c.fillStyle = ctx.cor('brand-blue');
+    c.fillStyle = ctx.cor('surface');
     c.fillRect(0, 0, 512, 512);
     desenharSimbolo(c, ctx.cor, 256, 230, 330);
     c.fillStyle = ctx.cor('home-navy');
@@ -143,7 +143,7 @@ export const montar: ModuloCena['montar'] = (target, root, ctx) => {
     campus.add(tube);
     const packet = new Mesh(
       new SphereGeometry(0.048, 10, 8),
-      new MeshBasicMaterial({ color: ctx.cor('surface') }),
+      new MeshBasicMaterial({ color: ctx.cor('primary') }),
     );
     campus.add(packet);
     packets.push({ mesh: packet, curve, offset: i / 3 });

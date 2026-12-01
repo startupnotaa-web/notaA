@@ -1794,15 +1794,14 @@
 
 /* Vertical scroll composition: reveal, depth and overlapping paper layers. */
 .header {
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 27px 5%;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--home-navy) 20%, transparent);
-  border-radius: 0;
-  background: transparent;
-  backdrop-filter: none;
+  top: 20px;
+  left: 4%;
+  right: 4%;
+  padding: 16px 22px;
+  border: 1px solid color-mix(in srgb, var(--home-navy) 8%, transparent);
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(15px);
 }
 .hero {
   padding-top: 155px;

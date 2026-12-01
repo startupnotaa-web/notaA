@@ -1,18 +1,16 @@
 import Link from 'next/link';
 import {
   ArrowUpRight,
-  ArrowDown,
   Layers3,
   ShieldCheck,
   FileSpreadsheet,
   UsersRound,
   Plus,
   Check,
-  MoveUpRight,
 } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { metadadosDaPagina } from '../../../lib/publico/site';
-import { PalcoEscola } from '../../_landing/componentes/Palcos';
+import { HeroEscola } from './HeroEscola';
 import { EscolaConectada, RotinaEscola, LaboratorioMedia } from './EscolaConectada';
 import styles from './escola.module.css';
 
@@ -26,7 +24,7 @@ export const metadata = metadadosDaPagina({
 const FAQ = [
   [
     'Esta página mostra dados de uma escola real?',
-    'Não. A maquete, os registros e a simulação são ilustrativos. Nenhuma interação desta página altera dados de uma instituição.',
+    'Não. A ilustração, os registros e a simulação são exemplos. Nenhuma interação desta página altera dados de uma instituição.',
   ],
   [
     'Posso configurar a regra da minha instituição?',
@@ -63,72 +61,7 @@ export default function Escola() {
         </Link>
       </header>
       <main id="conteudo" tabIndex={-1}>
-        <div className={styles.dark}>
-          <section className={styles.hero} aria-labelledby="escola-titulo">
-            <div className={styles.heroIntro}>
-              <p className={styles.eyebrow}>
-                <span /> NOTA A PARA INSTITUIÇÕES
-              </p>
-              <span className={styles.heroIndex}>ORGANIZAR PARA FAZER ACONTECER.</span>
-            </div>
-            <h1 id="escola-titulo" data-school-title>
-              Uma escola inteira.
-              <br />
-              <span>Na mesma direção.</span>
-            </h1>
-            <div className={styles.heroBottom}>
-              <p>
-                Quando a gestão se conecta,
-                <br />a educação ganha espaço.
-              </p>
-              <div>
-                <p>
-                  Turmas, regras de avaliação e informações acadêmicas organizadas. Uma base comum
-                  para quem faz a escola acontecer.
-                </p>
-                <a href="#rotina" className={styles.lightButton}>
-                  Explore a sua escola <ArrowDown size={18} />
-                </a>
-              </div>
-            </div>
-            <div className={styles.campus}>
-              <span className={styles.campusLabel}>UMA VISÃO DO CONJUNTO</span>
-              <PalcoEscola
-                className={styles.scene}
-                fallback={
-                  <div className={styles.campusFallback} aria-hidden="true">
-                    <div />
-                    <div />
-                    <div />
-                    <div />
-                    <div />
-                  </div>
-                }
-              />
-              <div className={`${styles.campusTag} ${styles.tagA}`}>
-                <UsersRound size={17} />
-                <span>
-                  Pessoas conectadas<small>VÍNCULOS E TURMAS</small>
-                </span>
-              </div>
-              <div className={`${styles.campusTag} ${styles.tagB}`}>
-                <Layers3 size={17} />
-                <span>
-                  Uma base organizada<small>REGRAS E INFORMAÇÕES</small>
-                </span>
-              </div>
-              <p className={styles.campusNote}>
-                Maquete conceitual interativa · mova o cursor para explorar
-              </p>
-            </div>
-            <div className={styles.heroFoot}>
-              <span>DO PRIMEIRO CADASTRO AO BOLETIM.</span>
-              <span>
-                Menos dispersão. Mais clareza. <MoveUpRight size={15} />
-              </span>
-            </div>
-          </section>
-        </div>
+        <HeroEscola />
         <div className={styles.white}>
           <section id="rotina" className={styles.routine} aria-labelledby="rotina-titulo">
             <div className={styles.sectionHead}>

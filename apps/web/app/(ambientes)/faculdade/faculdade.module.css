@@ -310,58 +310,61 @@
 }
 .ideas {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 .ideas article {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  align-content: start;
+  column-gap: 25px;
+  padding: 30px;
   min-width: 0;
-  padding: 27px 22px;
   border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--paper);
+  border-radius: 24px;
+  background: var(--surface);
 }
-.ideas article:nth-child(2) {
-  background: color-mix(in srgb, var(--enem-pink) 24%, var(--surface));
-  border-color: transparent;
-}
+.ideas article:nth-child(2),
 .ideas article:nth-child(3) {
-  background: var(--home-navy);
-  color: var(--on-primary);
+  background: color-mix(in srgb, var(--enem-pink) 14%, var(--surface));
   border-color: transparent;
 }
-.ideas article:nth-child(4) {
-  background: var(--enem-pink);
-  border-color: transparent;
+.ideaArt {
+  grid-row: 1/4;
+  align-self: start;
+  background: color-mix(in srgb, var(--enem-pink) 40%, var(--surface));
+  border-radius: 60px 60px 18px 18px;
+  padding: 15px 10px 5px;
 }
 .ideaNumber {
+  display: block;
+  text-align: center;
   font:
-    11px ui-monospace,
+    10px ui-monospace,
     monospace;
-  opacity: 0.65;
+}
+.ideaArt svg {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
 }
 .ideas h3 {
-  font: 700 25px/1.13 var(--fac-title);
+  font: 700 clamp(24px, 2.4vw, 33px)/1.12 var(--fac-title);
   letter-spacing: -0.025em;
-  margin-top: 30px;
 }
 .ideas article > p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.8;
-  margin-top: 18px;
-  opacity: 0.85;
+  color: var(--ink-muted);
+  margin-top: 16px;
 }
 .ideaDetail {
   font-size: 10px;
   line-height: 1.7;
-  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-  padding-top: 17px;
-  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 22px;
   display: block;
-}
-.ideas article > p {
-  margin-bottom: 25px;
 }
 .proposal {
   padding: 85px 0;
@@ -376,7 +379,7 @@
   display: flex;
   gap: 6px;
   padding: 8px;
-  background: var(--home-navy);
+  background: color-mix(in srgb, var(--enem-pink) 16%, var(--surface));
 }
 .tabs button {
   flex: 1;
@@ -385,7 +388,7 @@
   border-radius: 20px;
   padding: 16px 20px;
   font-size: 13px;
-  color: var(--on-primary);
+  color: var(--home-navy);
   background: transparent;
 }
 .tabs button[aria-selected='true'] {
@@ -394,7 +397,7 @@
   font-weight: 700;
 }
 .tabs button:focus-visible {
-  outline-color: var(--surface);
+  outline-color: var(--focus);
   outline-offset: -3px;
 }
 .tabContent {
@@ -940,5 +943,147 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* A mesma linguagem vetorial e os espaços de leitura do ambiente Escola. */
+.page {
+  --fac-rose-ink: #963c68;
+}
+.page h2 em {
+  color: var(--fac-rose-ink);
+}
+.project {
+  padding: 42px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--enem-pink) 10%, var(--surface));
+  gap: 10%;
+}
+.projectSteps {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: grid;
+  gap: 0;
+}
+.projectSteps li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.projectSteps li span {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: var(--fac-rose-ink);
+}
+.proposalPanel {
+  background: var(--surface);
+}
+.closing {
+  border-radius: 50px 50px 0 0;
+}
+@media (max-width: 900px) {
+  .ideas article {
+    grid-template-columns: 90px 1fr;
+    padding: 23px;
+    gap: 18px;
+  }
+  .project {
+    padding: 30px;
+  }
+}
+@media (max-width: 600px) {
+  .ideas {
+    grid-template-columns: 1fr;
+  }
+  .ideas article {
+    grid-template-columns: 78px 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+  .ideas h3 {
+    font-size: 25px;
+  }
+  .ideas article > p {
+    font-size: 13px;
+  }
+  .ideaArt {
+    padding: 13px 5px 5px;
+  }
+  .project {
+    padding: 25px;
+  }
+}
+
+/* Percurso editorial próprio da Faculdade: possibilidades em linhas abertas. */
+.ideas {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.ideas article,
+.ideas article:nth-child(2),
+.ideas article:nth-child(3) {
+  grid-template-columns: 95px 1fr 1.1fr;
+  gap: 0 35px;
+  padding: 30px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.ideas article:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ideaArt {
+  grid-row: 1/3;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: var(--fac-rose-ink);
+}
+.ideaArt svg {
+  margin-top: 6px;
+}
+.ideaNumber {
+  text-align: left;
+}
+.ideas h3 {
+  grid-column: 2;
+  align-self: center;
+}
+.ideas article > p {
+  grid-column: 3;
+  margin-top: 0;
+}
+.ideaDetail {
+  grid-column: 2/4;
+  border: 0;
+  padding-top: 15px;
+  margin-top: 0;
+  color: var(--fac-rose-ink);
+}
+@media (max-width: 700px) {
+  .ideas article,
+  .ideas article:nth-child(2),
+  .ideas article:nth-child(3) {
+    grid-template-columns: 65px 1fr;
+    gap: 0 20px;
+    padding: 25px 0;
+  }
+  .ideas h3 {
+    grid-column: 2;
+    font-size: 26px;
+  }
+  .ideas article > p {
+    grid-column: 2;
+    margin-top: 14px;
+  }
+  .ideaDetail {
+    grid-column: 2;
   }
 }

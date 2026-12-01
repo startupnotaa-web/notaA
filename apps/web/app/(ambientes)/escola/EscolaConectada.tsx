@@ -19,7 +19,7 @@ type Engine = {
 };
 type AnimatedWindow = Window & { gsap?: Engine; ScrollTrigger?: { refresh: () => void } };
 let pending: Promise<Engine> | undefined;
-function animations() {
+export function carregarAnimacoesEscola() {
   if (pending) return pending;
   const w = window as AnimatedWindow;
   const script = (name: string) =>
@@ -66,34 +66,30 @@ export function EscolaConectada({ children }: { children: ReactNode }) {
     const start = () => {
       context?.revert();
       if (reduced.matches) return;
-      animations()
+      carregarAnimacoesEscola()
         .then((gsap) => {
           if (disposed || reduced.matches) return;
           context?.revert();
           context = gsap.context(() => {
-            root
-              .querySelectorAll('[data-school-title]')
-              .forEach((el) =>
-                gsap.from(el, {
-                  y: 45,
-                  opacity: 0,
-                  duration: 1.25,
-                  ease: 'power3.out',
-                  clearProps: 'all',
-                }),
-              );
-            root
-              .querySelectorAll('[data-school-reveal]')
-              .forEach((el) =>
-                gsap.from(el, {
-                  y: 30,
-                  opacity: 0,
-                  duration: 0.9,
-                  ease: 'power3.out',
-                  clearProps: 'all',
-                  scrollTrigger: { trigger: el, start: 'top 94%', once: true },
-                }),
-              );
+            root.querySelectorAll('[data-school-title]').forEach((el) =>
+              gsap.from(el, {
+                y: 45,
+                opacity: 0,
+                duration: 1.25,
+                ease: 'power3.out',
+                clearProps: 'all',
+              }),
+            );
+            root.querySelectorAll('[data-school-reveal]').forEach((el) =>
+              gsap.from(el, {
+                y: 30,
+                opacity: 0,
+                duration: 0.9,
+                ease: 'power3.out',
+                clearProps: 'all',
+                scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+              }),
+            );
           }, root);
         })
         .catch(() => {});
@@ -117,7 +113,7 @@ export function EscolaConectada({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <div ref={ref} className={styles.page}>
+    <div ref={ref} className={styles.page} data-theme="light">
       {children}
     </div>
   );

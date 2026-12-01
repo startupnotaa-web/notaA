@@ -137,18 +137,49 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
               ease: 'power3.out',
               clearProps: 'all',
             });
+            const graphic = root.querySelector('[data-fac-graphic]');
+            if (graphic)
+              gsap.from(graphic, {
+                y: 25,
+                opacity: 0,
+                duration: 1.1,
+                delay: 0.2,
+                ease: 'power3.out',
+                clearProps: 'all',
+              });
             root
-              .querySelectorAll('[data-fac-reveal]')
-              .forEach((el) =>
-                gsap.from(el, {
-                  y: 20,
-                  opacity: 0,
-                  duration: 0.65,
-                  ease: 'power2.out',
-                  clearProps: 'all',
-                  scrollTrigger: { trigger: el, start: 'top 95%', once: true },
+              .querySelectorAll('[data-fac-ink]')
+              .forEach((path) =>
+                gsap.from(path, {
+                  strokeDashoffset: 1,
+                  duration: 1.2,
+                  delay: 0.5,
+                  ease: 'power2.inOut',
                 }),
               );
+            root
+              .querySelectorAll('[data-fac-path]')
+              .forEach((path) =>
+                gsap.fromTo(
+                  path,
+                  { strokeDashoffset: 1 },
+                  {
+                    strokeDashoffset: 0,
+                    ease: 'none',
+                    scrollTrigger: { trigger: path, start: 'top 90%', end: 'top 45%', scrub: 0.8 },
+                  },
+                ),
+              );
+            root.querySelectorAll('[data-fac-reveal]').forEach((el) =>
+              gsap.from(el, {
+                y: 20,
+                opacity: 0,
+                duration: 0.65,
+                ease: 'power2.out',
+                clearProps: 'all',
+                scrollTrigger: { trigger: el, start: 'top 95%', once: true },
+              }),
+            );
           }, root);
           browser().ScrollTrigger?.refresh();
           if (fine.matches)

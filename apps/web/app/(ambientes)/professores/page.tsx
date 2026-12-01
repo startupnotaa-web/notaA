@@ -1,10 +1,9 @@
+import { HeroProfessor } from './HeroProfessor';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowRight, Plus, Check } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { metadadosDaPagina } from '../../../lib/publico/site';
-import { PalcoProfessores } from '../../_landing/componentes/Palcos';
-import { FallbackProfessores } from '../../_landing/fallbacks/FallbackProfessores';
 import { EstudioProfessor, PainelDemonstrativo } from './EstudioProfessor';
 import styles from './professor.module.css';
 export const metadata = metadadosDaPagina({
@@ -57,59 +56,7 @@ export default function Professores() {
         </div>
       </header>
       <main id="conteudo" tabIndex={-1}>
-        <section className={styles.hero} aria-labelledby="professor-titulo">
-          <span className={styles.heroLabel}>NOTA A PARA QUEM ENSINA.</span>
-          <h1 id="professor-titulo">
-            <span className={styles.titleMask}>
-              <span data-prof-title>Seu olhar</span>
-            </span>
-            <span className={styles.titleMask}>
-              <span data-prof-title>
-                <em>faz a</em>
-              </span>
-            </span>
-            <span className={styles.titleMask}>
-              <span data-prof-title>
-                diferença.
-                <span className={styles.titleStar} aria-hidden="true">
-                  ✳
-                </span>
-              </span>
-            </span>
-          </h1>
-          <div className={styles.heroOrbit} aria-hidden="true">
-            <span>✳</span>
-          </div>
-          <PalcoProfessores className={styles.scene} fallback={<FallbackProfessores />} />
-          <div className={styles.heroCopy}>
-            <p>
-              Um lugar para organizar suas turmas, entender o percurso de cada aluno e pensar no
-              próximo passo.
-            </p>
-            <div>
-              <Link href="/cadastro" className={styles.button} data-prof-hover>
-                Começar a ensinar <ArrowUpRight size={19} />
-              </Link>
-              <a href="#painel" className={styles.inlineLink}>
-                Explorar primeiro <ArrowDown size={16} />
-              </a>
-            </div>
-          </div>
-          <span className={styles.handwritten}>
-            Cada aluno,
-            <br />
-            um novo caminho.
-          </span>
-          <div className={styles.heroTicker} aria-hidden="true">
-            <span data-prof-marquee>ENSINAR É ABRIR CAMINHOS. ✳ ENSINAR É ABRIR CAMINHOS. ✳</span>
-          </div>
-          <div className={styles.heroFoot}>
-            <a href="#caminhos">
-              <ArrowDown size={17} /> ACOMPANHE ESSA IDEIA
-            </a>
-            <span>NOTA A / CADERNO DO PROFESSOR</span>
-          </div>
-        </section>
+        <HeroProfessor />
         <section className={styles.reading} aria-labelledby="professor-ideia">
           <p>O QUE NOS MOVE</p>
           <h2 id="professor-ideia" data-prof-reading>

@@ -153,32 +153,28 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
               ease: 'power3.out',
               clearProps: 'all',
             });
-            root
-              .querySelectorAll('[data-prof-reveal]')
-              .forEach((el) =>
-                gsap.from(el, {
-                  y: 30,
-                  opacity: 0,
-                  duration: 0.85,
-                  ease: 'power3.out',
-                  clearProps: 'all',
-                  scrollTrigger: { trigger: el, start: 'top 94%', once: true },
-                }),
-              );
-            root
-              .querySelectorAll('[data-prof-reading]')
-              .forEach((el) =>
-                gsap.fromTo(
-                  el.querySelectorAll('span'),
-                  { opacity: 0.22 },
-                  {
-                    opacity: 1,
-                    stagger: 0.12,
-                    ease: 'none',
-                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.5 },
-                  },
-                ),
-              );
+            root.querySelectorAll('[data-prof-reveal]').forEach((el) =>
+              gsap.from(el, {
+                y: 30,
+                opacity: 0,
+                duration: 0.85,
+                ease: 'power3.out',
+                clearProps: 'all',
+                scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+              }),
+            );
+            root.querySelectorAll('[data-prof-reading]').forEach((el) =>
+              gsap.fromTo(
+                el.querySelectorAll('span'),
+                { opacity: 0.22 },
+                {
+                  opacity: 1,
+                  stagger: 0.12,
+                  ease: 'none',
+                  scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.5 },
+                },
+              ),
+            );
             root.querySelectorAll<SVGPathElement>('[data-prof-draw]').forEach((path) => {
               const length = path.getTotalLength();
               gsap.fromTo(
@@ -191,6 +187,35 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
                 },
               );
             });
+            const heroPanel = root.querySelector('[data-prof-hero-panel]');
+            if (heroPanel) {
+              gsap.from(heroPanel, {
+                y: 35,
+                opacity: 0,
+                duration: 1.1,
+                delay: 0.3,
+                ease: 'power3.out',
+                clearProps: 'all',
+              });
+              root
+                .querySelectorAll('[data-prof-hero-ink]')
+                .forEach((path) =>
+                  gsap.fromTo(
+                    path,
+                    { strokeDashoffset: 1 },
+                    {
+                      strokeDashoffset: 0,
+                      ease: 'none',
+                      scrollTrigger: {
+                        trigger: heroPanel,
+                        start: 'top 78%',
+                        end: 'center 42%',
+                        scrub: 0.8,
+                      },
+                    },
+                  ),
+                );
+            }
             const ticker = root.querySelector('[data-prof-marquee]');
             if (ticker)
               gsap.to(ticker, {
@@ -205,39 +230,35 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
               });
             if (wide.matches) {
               const layers = Array.from(root.querySelectorAll('[data-prof-layer]'));
-              layers
-                .slice(0, -1)
-                .forEach((el, index) =>
-                  gsap.to(el, {
-                    scale: 0.94,
-                    rotate: -0.6,
+              layers.slice(0, -1).forEach((el, index) =>
+                gsap.to(el, {
+                  scale: 0.94,
+                  rotate: -0.6,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: layers[index + 1],
+                    start: 'top 95%',
+                    end: 'top 18%',
+                    scrub: 0.5,
+                  },
+                }),
+              );
+              root.querySelectorAll('[data-prof-parallax]').forEach((el) =>
+                gsap.fromTo(
+                  el,
+                  { y: 25 },
+                  {
+                    y: -25,
                     ease: 'none',
                     scrollTrigger: {
-                      trigger: layers[index + 1],
-                      start: 'top 95%',
-                      end: 'top 18%',
-                      scrub: 0.5,
+                      trigger: el,
+                      start: 'top bottom',
+                      end: 'bottom top',
+                      scrub: 1,
                     },
-                  }),
-                );
-              root
-                .querySelectorAll('[data-prof-parallax]')
-                .forEach((el) =>
-                  gsap.fromTo(
-                    el,
-                    { y: 25 },
-                    {
-                      y: -25,
-                      ease: 'none',
-                      scrollTrigger: {
-                        trigger: el,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 1,
-                      },
-                    },
-                  ),
-                );
+                  },
+                ),
+              );
               const dashboard = root.querySelector('[data-prof-dashboard]');
               if (dashboard)
                 gsap.fromTo(
