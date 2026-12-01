@@ -190,31 +190,44 @@ export function EstudioProfessor({ children }: { children: ReactNode }) {
             const heroPanel = root.querySelector('[data-prof-hero-panel]');
             if (heroPanel) {
               gsap.from(heroPanel, {
-                y: 35,
+                y: 28,
                 opacity: 0,
-                duration: 1.1,
-                delay: 0.3,
+                duration: 1.05,
+                delay: 0.65,
                 ease: 'power3.out',
                 clearProps: 'all',
               });
-              root
-                .querySelectorAll('[data-prof-hero-ink]')
-                .forEach((path) =>
-                  gsap.fromTo(
-                    path,
-                    { strokeDashoffset: 1 },
-                    {
-                      strokeDashoffset: 0,
-                      ease: 'none',
-                      scrollTrigger: {
-                        trigger: heroPanel,
-                        start: 'top 78%',
-                        end: 'center 42%',
-                        scrub: 0.8,
-                      },
+              gsap.from(heroPanel.querySelectorAll('[data-prof-sheet-line]'), {
+                x: -7,
+                opacity: 0,
+                duration: 0.6,
+                delay: 1.3,
+                stagger: 0.12,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              });
+              gsap.from(heroPanel.querySelectorAll('[data-prof-hero-arrow]'), {
+                strokeDashoffset: 1,
+                duration: 0.8,
+                delay: 1.65,
+                ease: 'power2.inOut',
+              });
+              root.querySelectorAll('[data-prof-hero-ink]').forEach((path) =>
+                gsap.fromTo(
+                  path,
+                  { strokeDashoffset: 1 },
+                  {
+                    strokeDashoffset: 0,
+                    ease: 'none',
+                    scrollTrigger: {
+                      trigger: heroPanel,
+                      start: 'top 78%',
+                      end: 'center 42%',
+                      scrub: 0.8,
                     },
-                  ),
-                );
+                  },
+                ),
+              );
             }
             const ticker = root.querySelector('[data-prof-marquee]');
             if (ticker)
@@ -430,6 +443,14 @@ const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
 
 export function PainelDemonstrativo() {
   const detailRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [connection, setConnection] = useState<{
+    d: string;
+    width: number;
+    height: number;
+    x: number;
+    y: number;
+  } | null>(null);
   const [turmaIndex, setTurmaIndex] = useState(0);
   const [filtrar, setFiltrar] = useState(false);
   const [nome, setNome] = useState('Bruno');
@@ -437,6 +458,42 @@ export function PainelDemonstrativo() {
   const alunos = turma.alunos.filter((aluno) => !filtrar || aluno.revisar);
   const aluno = turma.alunos.find((item) => item.nome === nome) ?? alunos[0] ?? turma.alunos[0]!;
   const revisoes = turma.alunos.filter((item) => item.revisar).length;
+  useEffect(() => {
+    const body = bodyRef.current;
+    const detail = detailRef.current;
+    if (!body || !detail) return;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const row = body.querySelector('[data-student-row][aria-pressed="true"]');
+        if (!row) {
+          setConnection(null);
+          return;
+        }
+        const bounds = body.getBoundingClientRect();
+        const from = row.getBoundingClientRect();
+        const to = detail.getBoundingClientRect();
+        const x1 = from.right - bounds.left + 1;
+        const y1 = from.top + from.height / 2 - bounds.top;
+        const stacked = to.top >= from.bottom;
+        const x2 = stacked ? to.right - bounds.left - 13 : to.left - bounds.left + 10;
+        const y2 = stacked ? to.top - bounds.top + 14 : to.top - bounds.top + 27;
+        const d = stacked
+          ? `M${x1} ${y1}C${x2} ${y1} ${x2} ${y2 - 25} ${x2} ${y2}`
+          : `M${x1} ${y1}C${x1 + 18} ${y1} ${x2 - 18} ${y2} ${x2} ${y2}`;
+        setConnection({ d, width: bounds.width, height: bounds.height, x: x2, y: y2 });
+      });
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(body);
+    resize.observe(detail);
+    measure();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+    };
+  }, [aluno.nome, turma.nome, filtrar]);
   useEffect(() => {
     const root = detailRef.current;
     if (!root) return;
@@ -486,7 +543,17 @@ export function PainelDemonstrativo() {
         </span>
         <span className={styles.demoBadge}>DEMONSTRAÇÃO INTERATIVA</span>
       </div>
-      <div className={styles.dashboardBody}>
+      <div className={styles.dashboardBody} ref={bodyRef}>
+        {connection && (
+          <svg
+            className={styles.selectionConnection}
+            viewBox={`0 0 ${connection.width} ${connection.height}`}
+            aria-hidden="true"
+          >
+            <path key={`${turma.nome}-${aluno.nome}-${filtrar}`} d={connection.d} pathLength="1" />
+            <circle cx={connection.x} cy={connection.y} r="3" />
+          </svg>
+        )}
         <aside className={styles.dashboardRail} aria-label="Conteúdo da demonstração">
           <span>
             <UsersRound size={19} />
@@ -571,6 +638,7 @@ export function PainelDemonstrativo() {
             {alunos.map((item) => (
               <button
                 key={item.nome}
+                data-student-row
                 aria-pressed={aluno.nome === item.nome}
                 aria-controls="professor-detalhe"
                 onClick={() => selecionar(item.nome)}

@@ -1462,3 +1462,80 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero Aluno: o caderno abre a composição, com o azul da prova. */
+.hero {
+  background: var(--enem-blue);
+}
+.heroWaves path:first-child {
+  fill: color-mix(in srgb, var(--brand-cyan) 32%, var(--enem-blue));
+}
+.heroWaves path:last-child {
+  stroke: color-mix(in srgb, var(--surface) 35%, var(--enem-blue));
+  stroke-width: 180;
+}
+.heroGrid {
+  grid-template-columns: 1fr 1.05fr;
+  gap: 5%;
+}
+.heroCopy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.heroVisual {
+  grid-column: 1;
+  grid-row: 1;
+}
+.heroVisual::before {
+  content: '';
+  position: absolute;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 3%;
+  top: 11%;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(67px, 7.1vw, 122px);
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+}
+.hero h1 em {
+  color: var(--home-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--surface);
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.08em;
+}
+.heroDescription {
+  font-size: clamp(17px, 1.3vw, 21px);
+}
+@media (max-width: 1100px) and (min-width: 701px) {
+  .heroGrid {
+    gap: 3%;
+  }
+  .hero h1 {
+    font-size: 7vw;
+  }
+  .hero .eyebrow {
+    font-size: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .heroGrid {
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(55px, 12.8vw, 87px);
+  }
+  .heroVisual::before {
+    width: 85%;
+    left: 6%;
+    top: 8%;
+  }
+  .heroDescription {
+    font-size: 16px;
+  }
+}
