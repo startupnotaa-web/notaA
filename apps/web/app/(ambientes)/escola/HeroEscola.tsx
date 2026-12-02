@@ -110,11 +110,10 @@ export function HeroEscola() {
             </span>
           </h1>
           <p className={styles.lead} data-school-intro>
-            A organização conecta todas elas.
+            Turmas, notas e frequência conectadas.
           </p>
           <p className={styles.description} data-school-intro>
-            Turmas, avaliações e boletins no mesmo ambiente. Para quem cuida de uma escola inteira,
-            cada informação encontra seu lugar.
+            Organize avaliações, acompanhe registros e confira boletins em um só ambiente.
           </p>
           <div className={styles.actions} data-school-intro>
             <a href="#rotina" className={styles.primary}>

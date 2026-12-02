@@ -34,7 +34,7 @@
   outline-offset: 5px;
 }
 .page section[id] {
-  scroll-margin-top: 30px;
+  scroll-margin-top: 100px;
 }
 .skip {
   position: fixed;
@@ -248,14 +248,23 @@
 .tabs button[aria-selected='true'] > svg {
   color: var(--surface);
 }
-.tabPanel {
+.tabPanels {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+}
+.tabPanel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 9%;
   padding: 45px;
 }
+.tabPanel[inert] {
+  visibility: hidden;
+}
 .tabCopy {
   position: relative;
+}
+.tabPanel:not([inert]) :is(.tabCopy, .sample) {
   animation: school-panel 0.4s ease both;
 }
 .panelNumber {
@@ -291,7 +300,6 @@
   background: var(--surface);
   padding: 23px;
   box-shadow: 0 6px 0 color-mix(in srgb, var(--home-navy) 7%, transparent);
-  animation: school-panel 0.4s ease both;
 }
 .sampleHeader {
   display: flex;
@@ -864,6 +872,7 @@
   }
   .tabPanel {
     grid-template-columns: 1fr;
+    align-content: start;
     padding: 24px;
     gap: 25px;
   }

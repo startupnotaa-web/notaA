@@ -81,32 +81,6 @@ export function PastaAcademica() {
         <div className={styles.folderBack}>
           <span>BASE DA INSTITUIÇÃO</span>
         </div>
-        <div className={styles.documents} id="escola-documentos-pasta">
-          {DOCUMENTOS.map((doc, i) => (
-            <button
-              key={doc.nome}
-              type="button"
-              className={styles.document}
-              data-index={i}
-              data-selected={folha === i}
-              disabled={!aberta}
-              aria-pressed={folha === i}
-              aria-label={`Explorar documento ${doc.nome}`}
-              onClick={() => setFolha(i)}
-            >
-              <span className={styles.documentLabel}>
-                0{i + 1} / {doc.nome}
-              </span>
-              <strong>{doc.titulo}</strong>
-              {doc.linhas.map((linha) => (
-                <span key={linha} className={styles.documentLine}>
-                  {linha}
-                </span>
-              ))}
-              <span className={styles.example}>DADOS ILUSTRATIVOS</span>
-            </button>
-          ))}
-        </div>
         <button
           type="button"
           className={styles.folderCover}
@@ -125,6 +99,33 @@ export function PastaAcademica() {
             {aberta ? 'Fechar pasta −' : 'Explorar a pasta +'}
           </span>
         </button>
+        <div className={styles.documents} id="escola-documentos-pasta" inert={!aberta}>
+          {DOCUMENTOS.map((doc, i) => (
+            <button
+              key={doc.nome}
+              type="button"
+              className={styles.document}
+              data-index={i}
+              data-selected={folha === i}
+              aria-pressed={folha === i}
+              aria-label={`Explorar documento ${doc.nome}`}
+              aria-describedby={`escola-documento-exemplo-${i}`}
+              onClick={() => setFolha(i)}
+            >
+              <span className={styles.documentLabel}>
+                0{i + 1} / {doc.nome}
+              </span>
+              <strong>{doc.titulo}</strong>
+              <span id={`escola-documento-exemplo-${i}`}>
+                {doc.linhas.map((linha) => (
+                  <span key={linha} className={styles.documentLine}>
+                    {linha}
+                  </span>
+                ))}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
       <div className={styles.archiveNote} aria-live="polite">
         <strong>{aberta ? DOCUMENTOS[folha]!.nome : 'Tudo começa com uma base comum.'}</strong>
@@ -242,7 +243,7 @@ export function PreparacaoEscola() {
             ))}
           </ol>
         </div>
-        <p className={styles.boardHint}>Toque em um lembrete para explorar cada etapa.</p>
+        <p className={styles.boardHint}>Selecione um lembrete para explorar cada etapa.</p>
       </div>
     </section>
   );

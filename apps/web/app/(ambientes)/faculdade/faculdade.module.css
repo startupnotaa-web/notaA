@@ -11,6 +11,20 @@
   font-family: var(--font-text);
   overflow: clip;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .page:is(:focus-within, :has(:target))
+    :is(
+      [data-fac-title],
+      [data-fac-graphic],
+      [data-fac-intro],
+      [data-fac-annotation],
+      [data-fac-ink]
+    ) {
+    opacity: 1 !important;
+    translate: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
 .page *,
 .page *::before,
 .page *::after {
@@ -123,7 +137,7 @@
   margin: auto;
 }
 .manifesto {
-  padding: 100px 0 95px;
+  padding: clamp(60px, 5.5vw, 100px) 0 95px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px 10%;
@@ -556,7 +570,7 @@
     font-size: clamp(34px, 8vw, 48px);
   }
   .manifesto {
-    padding: 65px 0;
+    padding: 54px 0 65px;
     grid-template-columns: 1fr;
   }
   .manifesto h2 {

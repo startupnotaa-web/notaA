@@ -6,6 +6,7 @@ import { NotaASimbolo } from '@notaa/ui';
 import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { EstudioProfessor, PainelDemonstrativo } from './EstudioProfessor';
+import { AberturaAmbiente } from '../AberturaAmbiente';
 import styles from './professor.module.css';
 export const metadata = metadadosDaPagina({
   titulo: 'Nota A Professor — seu olhar faz a diferença',
@@ -35,6 +36,7 @@ const FAQ = [
 export default function Professores() {
   return (
     <EstudioProfessor>
+      <AberturaAmbiente ambiente="professor" />
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>

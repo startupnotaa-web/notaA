@@ -124,13 +124,6 @@ const STEPS = [
     short: 'Organizar',
     Icon: Layers3,
     text: 'Turmas, disciplinas e vínculos organizados para começar o período com uma base comum.',
-    label: 'ESTRUTURA ACADÊMICA',
-    rows: [
-      ['Período letivo', 'Organizado'],
-      ['Turmas e disciplinas', 'Vinculadas'],
-      ['Professores', 'Por turma'],
-    ],
-    note: 'A instituição organiza os vínculos de cada professor.',
   },
   {
     title: 'Os dados encontram seu lugar',
@@ -171,10 +164,9 @@ const STEPS = [
     ],
     note: 'Esta apresentação é ilustrativa e não publica boletins.',
   },
-];
+] as const;
 export function RotinaEscola({ pasta }: { pasta: ReactNode }) {
   const [active, setActive] = useState(0);
-  const step = STEPS[active]!;
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   return (
     <div className={styles.explorer}>
@@ -182,6 +174,7 @@ export function RotinaEscola({ pasta }: { pasta: ReactNode }) {
         {STEPS.map((item, i) => (
           <button
             key={item.short}
+            type="button"
             ref={(el) => {
               tabs.current[i] = el;
             }}
@@ -189,14 +182,14 @@ export function RotinaEscola({ pasta }: { pasta: ReactNode }) {
             role="tab"
             aria-selected={active === i}
             tabIndex={active === i ? 0 : -1}
-            aria-controls="escola-rotina-painel"
+            aria-controls={`escola-rotina-painel-${i}`}
             onClick={() => setActive(i)}
             onKeyDown={(event) => {
               let next = i;
-              if (event.key === 'ArrowRight') next = (i + 1) % 4;
-              else if (event.key === 'ArrowLeft') next = (i + 3) % 4;
+              if (event.key === 'ArrowRight') next = (i + 1) % STEPS.length;
+              else if (event.key === 'ArrowLeft') next = (i + STEPS.length - 1) % STEPS.length;
               else if (event.key === 'Home') next = 0;
-              else if (event.key === 'End') next = 3;
+              else if (event.key === 'End') next = STEPS.length - 1;
               else return;
               event.preventDefault();
               setActive(next);
@@ -210,42 +203,48 @@ export function RotinaEscola({ pasta }: { pasta: ReactNode }) {
           </button>
         ))}
       </div>
-      <div
-        id="escola-rotina-painel"
-        role="tabpanel"
-        aria-labelledby={`escola-tab-${active}`}
-        tabIndex={0}
-        className={styles.tabPanel}
-      >
-        <div key={`copy-${active}`} className={styles.tabCopy}>
-          <span className={styles.panelNumber}>0{active + 1}</span>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-          <span className={styles.panelFoot}>UM FLUXO. INFORMAÇÕES CONECTADAS.</span>
-        </div>
-        {active === 0 ? (
-          pasta
-        ) : (
-          <div key={`visual-${active}`} className={styles.sample}>
-            <div className={styles.sampleHeader}>
-              <step.Icon size={19} />
-              <span>{step.label}</span>
-              <span className={styles.demoTag}>ILUSTRATIVO</span>
+      <div className={styles.tabPanels}>
+        {STEPS.map((step, index) => (
+          <div
+            key={step.short}
+            id={`escola-rotina-painel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`escola-tab-${index}`}
+            tabIndex={active === index ? 0 : undefined}
+            inert={active !== index}
+            className={styles.tabPanel}
+          >
+            <div className={styles.tabCopy}>
+              <span className={styles.panelNumber}>0{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <span className={styles.panelFoot}>UM FLUXO. INFORMAÇÕES CONECTADAS.</span>
             </div>
-            <div className={styles.sampleRows}>
-              {step.rows.map(([label, value]) => (
-                <div key={label}>
-                  <span>{label}</span>
-                  <strong>
-                    {value}
-                    <Check size={14} />
-                  </strong>
+            {'rows' in step ? (
+              <div className={styles.sample}>
+                <div className={styles.sampleHeader}>
+                  <step.Icon size={19} />
+                  <span>{step.label}</span>
+                  <span className={styles.demoTag}>ILUSTRATIVO</span>
                 </div>
-              ))}
-            </div>
-            <p>{step.note}</p>
+                <div className={styles.sampleRows}>
+                  {step.rows.map(([label, value]) => (
+                    <div key={label}>
+                      <span>{label}</span>
+                      <strong>
+                        {value}
+                        <Check size={14} />
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+                <p>{step.note}</p>
+              </div>
+            ) : (
+              pasta
+            )}
           </div>
-        )}
+        ))}
       </div>
     </div>
   );
@@ -266,11 +265,15 @@ export function LaboratorioMedia() {
         <span>LABORATÓRIO DE MÉDIAS</span>
         <small>EXEMPLO</small>
       </div>
-      <div className={styles.mode} aria-label="Forma de calcular a média">
-        <button aria-pressed={modo === 'iguais'} onClick={() => setModo('iguais')}>
+      <div className={styles.mode} role="group" aria-label="Forma de calcular a média">
+        <button type="button" aria-pressed={modo === 'iguais'} onClick={() => setModo('iguais')}>
           Pesos iguais
         </button>
-        <button aria-pressed={modo === 'ponderada'} onClick={() => setModo('ponderada')}>
+        <button
+          type="button"
+          aria-pressed={modo === 'ponderada'}
+          onClick={() => setModo('ponderada')}
+        >
           Pesos 5 · 3 · 2
         </button>
       </div>
@@ -299,10 +302,10 @@ export function LaboratorioMedia() {
           </div>
         ))}
       </div>
-      <div className={styles.result} aria-live="polite" aria-atomic="true">
+      <div className={styles.result}>
         <div>
           <span>MÉDIA DO EXEMPLO</span>
-          <output>{decimal(media)}</output>
+          <output aria-label="Média do exemplo">{decimal(media)}</output>
         </div>
         <div>
           <span>O CÁLCULO, À VISTA</span>
@@ -315,8 +318,8 @@ export function LaboratorioMedia() {
         </div>
       </div>
       <p className={styles.calcNote}>
-        Simulação local de média ponderada, arredondada para uma casa decimal. Não considera
-        frequência, recuperação nem situação final. Nenhum dado é salvo.
+        A média é arredondada para uma casa decimal. O exemplo considera apenas as notas e os pesos
+        escolhidos. Nenhum dado é salvo.
       </p>
     </div>
   );

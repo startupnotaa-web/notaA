@@ -16,6 +16,7 @@ import { metadadosDaPagina } from '../../../lib/publico/site';
 import { PalcoAluno } from '../../_landing/componentes/Palcos';
 import { FallbackAluno } from '../../_landing/fallbacks/FallbackAluno';
 import { ExperienciaAluno, LaboratorioAluno } from './ExperienciaAluno';
+import { AberturaAmbiente } from '../AberturaAmbiente';
 import styles from './aluno.module.css';
 
 export const metadata = metadadosDaPagina({
@@ -56,6 +57,7 @@ const JORNADA = [
 export default function Aluno() {
   return (
     <ExperienciaAluno>
+      <AberturaAmbiente ambiente="aluno" />
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>

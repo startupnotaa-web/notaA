@@ -14,6 +14,7 @@ import { metadadosDaPagina } from '../../../lib/publico/site';
 import { HeroEscola } from './HeroEscola';
 import { PastaAcademica, PreparacaoEscola } from './PapeisEscola';
 import { EscolaConectada, RotinaEscola, LaboratorioMedia } from './EscolaConectada';
+import { AberturaAmbiente } from '../AberturaAmbiente';
 import styles from './escola.module.css';
 
 export const metadata = metadadosDaPagina({
@@ -44,6 +45,7 @@ const FAQ = [
 export default function Escola() {
   return (
     <EscolaConectada>
+      <AberturaAmbiente ambiente="escola" />
       <a className={styles.skip} href="#conteudo">
         Ir para o conteúdo
       </a>
@@ -89,8 +91,8 @@ export default function Escola() {
                 </p>
               </div>
               <p className={styles.smallNote}>
-                Ao lado, uma média ponderada simplificada. O ambiente acadêmico possui sua própria
-                configuração e motor de cálculo.
+                No simulador, compare pesos iguais com pesos diferentes. No ambiente acadêmico, a
+                escola configura os próprios critérios.
               </p>
             </div>
             <LaboratorioMedia />

@@ -130,13 +130,6 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
           if (disposed || ticket !== epoch || reduced.matches) return;
           gsapEngine = gsap;
           context = gsap.context(() => {
-            gsap.from(root.querySelectorAll('[data-fac-title]'), {
-              yPercent: 105,
-              duration: 0.9,
-              stagger: 0.1,
-              ease: 'power3.out',
-              clearProps: 'all',
-            });
             root.querySelectorAll('[data-fac-reading]').forEach((el) =>
               gsap.fromTo(
                 el.querySelectorAll('span'),
@@ -149,32 +142,6 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
                 },
               ),
             );
-            const graphic = root.querySelector('[data-fac-graphic]');
-            if (graphic)
-              gsap.from(graphic, {
-                y: 25,
-                opacity: 0,
-                duration: 1.1,
-                delay: 0.2,
-                ease: 'power3.out',
-                clearProps: 'all',
-              });
-            gsap.from(root.querySelectorAll('[data-fac-intro]'), {
-              y: 16,
-              opacity: 0,
-              duration: 0.8,
-              delay: 0.4,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-            });
-            gsap.from(root.querySelectorAll('[data-fac-piece]'), {
-              opacity: 0,
-              duration: 1,
-              delay: 0.35,
-              stagger: 0.12,
-              ease: 'power3.out',
-              clearProps: 'all',
-            });
             const heroFlow = root.querySelector('[data-fac-hero-flow]');
             if (heroFlow)
               gsap.to(heroFlow, {
@@ -187,14 +154,23 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
                   scrub: 1,
                 },
               });
-            root.querySelectorAll('[data-fac-ink]').forEach((path) =>
-              gsap.from(path, {
-                strokeDashoffset: 1,
-                duration: 1.2,
-                delay: 0.5,
-                ease: 'power2.inOut',
-              }),
-            );
+            const bridge = root.querySelector('[data-fac-bridge]');
+            const hero = heroFlow?.parentElement;
+            if (bridge && hero)
+              gsap.fromTo(
+                bridge,
+                { strokeDashoffset: 1 },
+                {
+                  strokeDashoffset: 0,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: hero,
+                    start: 'top top',
+                    end: 'bottom 60%',
+                    scrub: 0.55,
+                  },
+                },
+              );
             root.querySelectorAll('[data-fac-path]').forEach((path) =>
               gsap.fromTo(
                 path,

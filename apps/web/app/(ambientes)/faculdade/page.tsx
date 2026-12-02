@@ -3,6 +3,7 @@ import { ArrowUpRight, Plus, ArrowRight } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
+import { AberturaAmbiente } from '../AberturaAmbiente';
 import { HeroFaculdade } from './HeroFaculdade';
 import { FaculdadeEditorial, PropostaFaculdade } from './FaculdadeEditorial';
 import styles from './faculdade.module.css';
@@ -60,6 +61,7 @@ const PERGUNTAS = [
 export default function Faculdade() {
   return (
     <FaculdadeEditorial>
+      <AberturaAmbiente ambiente="faculdade" />
       <a href="#conteudo" className={styles.skip}>
         Ir para o conteúdo
       </a>

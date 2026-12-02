@@ -1,9 +1,9 @@
 .scene {
   position: relative;
-  width: 100%;
+  width: 108%;
   aspect-ratio: 600 / 550;
   container-type: inline-size;
-  margin: 18px 0 44px;
+  margin: 18px 0 44px -4%;
 }
 .sceneInner {
   position: absolute;
@@ -31,6 +31,101 @@
 }
 .bench {
   stroke-width: 2.4;
+}
+.doorLeaf {
+  transform-origin: 263px 424px;
+}
+.doorLight {
+  opacity: 0;
+  transform-origin: 281px 425px;
+}
+.pupil {
+  --walk-start: translate(426px, 467px);
+  --walk-middle: translate(356px, 456px);
+  --walk-end: translate(281px, 422px);
+  --walk-delay: 1s;
+  --shirt-color: var(--enem-blue);
+  opacity: 0;
+}
+.pupil[data-color='lavanda'] {
+  --walk-start: translate(459px, 480px);
+  --walk-middle: translate(365px, 464px);
+  --walk-delay: 1.6s;
+  --shirt-color: var(--home-lavender-end);
+}
+.pupilBody {
+  fill: none;
+  stroke: var(--home-navy);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pupilShirt {
+  fill: var(--shirt-color);
+}
+.pupilLeg {
+  stroke-width: 2.2;
+  transform-origin: 0 -16px;
+}
+.pupilArm {
+  transform-origin: 3px -27px;
+}
+.patio[data-intro='true'] .doorLeaf {
+  animation: open-door 0.95s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.patio[data-intro='true'] .doorLight {
+  animation: light-path 1.1s 0.6s ease-out both;
+}
+.patio[data-intro='true'] .pupil {
+  animation: cross-patio 3.8s var(--walk-delay) linear both;
+}
+.patio[data-intro='true'] :is(.pupilLeg, .pupilArm) {
+  --stride: 14deg;
+  animation: walking-step 0.76s var(--walk-delay) ease-in-out 5;
+}
+.patio[data-intro='true'] .pupilLeg:nth-child(2) {
+  --stride: -14deg;
+}
+@keyframes open-door {
+  to {
+    transform: scaleX(0.43) skewY(-9deg);
+  }
+}
+@keyframes light-path {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+@keyframes cross-patio {
+  0% {
+    opacity: 0;
+    transform: var(--walk-start);
+  }
+  10%,
+  86% {
+    opacity: 1;
+  }
+  53% {
+    transform: var(--walk-middle);
+  }
+  100% {
+    opacity: 0;
+    transform: var(--walk-end);
+  }
+}
+@keyframes walking-step {
+  0%,
+  100% {
+    transform: rotate(calc(-1 * var(--stride)));
+  }
+  50% {
+    transform: rotate(var(--stride));
+  }
 }
 .sign {
   fill: var(--home-navy);
@@ -174,6 +269,52 @@
   font-size: 9px;
   color: var(--ink-muted);
 }
+.studentArm {
+  transform-origin: 146px 275px;
+}
+.studentArm[data-on='true'] {
+  animation: raise-hand 2s ease both;
+}
+.teacherHand[data-on='true'] {
+  animation: writing-hand 1.7s ease both;
+}
+.filingPaper[data-on='true'] {
+  animation: file-paper 1.8s ease both;
+}
+@keyframes raise-hand {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30%,
+  65% {
+    transform: rotate(-65deg);
+  }
+}
+@keyframes writing-hand {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25%,
+  65% {
+    transform: translate(-2px, 1px);
+  }
+  45%,
+  85% {
+    transform: translate(1px, -0.5px);
+  }
+}
+@keyframes file-paper {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40%,
+  65% {
+    transform: translate(7px, 5px) rotate(-1deg);
+  }
+}
 @keyframes write {
   from {
     stroke-dashoffset: 1;
@@ -183,6 +324,10 @@
   }
 }
 @media (max-width: 700px) {
+  .scene {
+    width: 104%;
+    margin-left: -2%;
+  }
   .caption {
     top: 90%;
   }
@@ -197,5 +342,11 @@
   .campus * {
     animation: none !important;
     transition: none !important;
+  }
+  .doorLeaf {
+    transform: scaleX(0.43) skewY(-9deg);
+  }
+  .doorLight {
+    opacity: 0.8;
   }
 }
