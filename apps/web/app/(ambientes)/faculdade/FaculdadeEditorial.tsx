@@ -168,13 +168,12 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
               clearProps: 'transform,opacity',
             });
             gsap.from(root.querySelectorAll('[data-fac-piece]'), {
-              y: 20,
               opacity: 0,
               duration: 1,
               delay: 0.35,
               stagger: 0.12,
               ease: 'power3.out',
-              clearProps: 'transform,opacity',
+              clearProps: 'all',
             });
             const heroFlow = root.querySelector('[data-fac-hero-flow]');
             if (heroFlow)

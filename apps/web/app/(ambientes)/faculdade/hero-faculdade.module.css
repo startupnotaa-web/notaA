@@ -156,7 +156,7 @@
 }
 .book {
   transform: rotate(-6deg);
-  transform-origin: 310px 370px;
+  transform-origin: 0 0;
 }
 .question {
   fill: var(--home-navy);
@@ -182,44 +182,6 @@
   transform: rotate(26deg);
   transform-origin: 150px 240px;
 }
-.ideas {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: -18px;
-}
-.ideas button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 11px 14px;
-  border-radius: 30px;
-  border: 1px solid color-mix(in srgb, var(--home-navy) 25%, transparent);
-  background: transparent;
-  color: var(--home-navy);
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    transform 0.25s,
-    background 0.25s,
-    color 0.25s;
-}
-.ideas button > span {
-  font:
-    8px ui-monospace,
-    monospace;
-  opacity: 0.7;
-}
-.ideas button[aria-pressed='true'] {
-  background: var(--home-navy);
-  border-color: var(--home-navy);
-  color: var(--home-white);
-}
-.ideas button:hover {
-  transform: translateY(-2px);
-}
 .ideaCaption {
   text-align: center;
   min-height: 38px;
@@ -227,36 +189,6 @@
   line-height: 1.6;
   margin: 14px auto 0 !important;
   max-width: 350px;
-}
-.bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  max-width: 1600px;
-  margin: 32px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid color-mix(in srgb, var(--home-navy) 22%, transparent);
-}
-.bottom a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font:
-    8px/1.7 ui-monospace,
-    monospace;
-  letter-spacing: 0.04em;
-}
-.bottom a > span {
-  width: 6px;
-  height: 6px;
-  border: 1px solid var(--home-navy);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.bottom p {
-  font-size: 10px;
-  line-height: 1.7;
 }
 .hero :is(a, button):focus-visible {
   outline: 3px solid var(--home-navy);
@@ -298,17 +230,6 @@
     font-size: 12px;
     padding: 16px;
   }
-  .ideas {
-    gap: 6px;
-  }
-  .ideas button {
-    padding: 10px;
-    font-size: 10px;
-    gap: 7px;
-  }
-  .ideas button > span {
-    display: none;
-  }
 }
 @media (max-width: 700px) {
   .hero {
@@ -340,37 +261,111 @@
     font-size: 20px;
     margin-bottom: -7px;
   }
-  .ideas button {
-    min-height: 44px;
-    padding: 11px 13px;
-    font-size: 10px;
-  }
-  .ideas {
-    gap: 6px;
-  }
-  .ideas svg {
-    width: 12px;
-  }
-  .bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 25px;
-  }
-  .bottom a {
-    font-size: 7px;
-  }
   .ideaCaption {
     font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .button,
-  .ideas button {
+  .button {
     transition: none;
     transform: none !important;
   }
   .answer {
     animation: none;
+  }
+}
+.bookStage {
+  position: relative;
+}
+.bookStage[data-book-ready='true'] .staticCopy {
+  visibility: hidden;
+}
+.flipBook {
+  position: absolute;
+  left: 12.741935%;
+  top: 41.578947%;
+  width: 74.516129%;
+  height: 43.157895%;
+  transform: rotate(-6deg);
+  transform-origin: -17.099567% -96.341463%;
+}
+.engineRoot {
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.flipBook[data-ready='true'] .engineRoot {
+  visibility: visible;
+}
+.flipPage {
+  background: transparent;
+  overflow: visible;
+}
+.pageArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pageClicks {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pageClicks button {
+  position: relative;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--faculty-ink);
+  touch-action: pan-y;
+}
+.pageClicks button:disabled {
+  cursor: default;
+}
+.pageClicks svg {
+  position: absolute;
+  bottom: 13%;
+  left: 12%;
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.pageClicks button:last-child svg {
+  left: auto;
+  right: 12%;
+  transform: translateX(-4px);
+}
+.pageClicks button:not(:disabled):is(:hover, :focus-visible) svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+.pageClicks button:focus-visible {
+  outline: 2px solid var(--faculty-ink);
+  outline-offset: -5px;
+}
+.bookHint {
+  display: block;
+  margin: -13px 0 14px;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+@media (hover: none) {
+  .pageClicks button:not(:disabled) svg {
+    opacity: 0.65;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pageClicks svg {
+    transition: none;
   }
 }

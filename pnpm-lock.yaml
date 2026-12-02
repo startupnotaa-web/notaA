@@ -136,6 +136,9 @@ importers:
       '@notaa/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@openpageflip/core':
+        specifier: 0.7.0
+        version: 0.7.0
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -1476,6 +1479,9 @@ packages:
     resolution: {integrity: sha512-um0xL3fO7Mf4fDxcqx9KryrB7zgRM5JSlvGN5AGkP6JLM5XEKyjeAiPbNxdXVXQ16isuAhYpvP88NgL2BGd6aA==}
     engines: {node: '>=8.0.0', npm: '>=5.0.0'}
     hasBin: true
+
+  '@openpageflip/core@0.7.0':
+    resolution: {integrity: sha512-b7HxPFIEABKc6G1rSgWjLQ46hAbVfLNye21WWpcawZGItUy+xyPA7v76uxuHegSTuyltEkOSH6gnncaqWceIRA==}
 
   '@opentelemetry/api-logs@0.214.0':
     resolution: {integrity: sha512-40lSJeqYO8Uz2Yj7u94/SJWE/wONa7rmMKjI1ZcIjgf3MHNHv1OZUCrCETGuaRF62d5pQD1wKIW+L4lmSMTzZA==}
@@ -5417,6 +5423,8 @@ snapshots:
       node-fetch: 2.7.0
     transitivePeerDependencies:
       - encoding
+
+  '@openpageflip/core@0.7.0': {}
 
   '@opentelemetry/api-logs@0.214.0':
     dependencies:
