@@ -172,7 +172,7 @@ const STEPS = [
     note: 'Esta apresentação é ilustrativa e não publica boletins.',
   },
 ];
-export function RotinaEscola() {
+export function RotinaEscola({ pasta }: { pasta: ReactNode }) {
   const [active, setActive] = useState(0);
   const step = STEPS[active]!;
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -223,25 +223,29 @@ export function RotinaEscola() {
           <p>{step.text}</p>
           <span className={styles.panelFoot}>UM FLUXO. INFORMAÇÕES CONECTADAS.</span>
         </div>
-        <div key={`visual-${active}`} className={styles.sample}>
-          <div className={styles.sampleHeader}>
-            <step.Icon size={19} />
-            <span>{step.label}</span>
-            <span className={styles.demoTag}>ILUSTRATIVO</span>
+        {active === 0 ? (
+          pasta
+        ) : (
+          <div key={`visual-${active}`} className={styles.sample}>
+            <div className={styles.sampleHeader}>
+              <step.Icon size={19} />
+              <span>{step.label}</span>
+              <span className={styles.demoTag}>ILUSTRATIVO</span>
+            </div>
+            <div className={styles.sampleRows}>
+              {step.rows.map(([label, value]) => (
+                <div key={label}>
+                  <span>{label}</span>
+                  <strong>
+                    {value}
+                    <Check size={14} />
+                  </strong>
+                </div>
+              ))}
+            </div>
+            <p>{step.note}</p>
           </div>
-          <div className={styles.sampleRows}>
-            {step.rows.map(([label, value]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <strong>
-                  {value}
-                  <Check size={14} />
-                </strong>
-              </div>
-            ))}
-          </div>
-          <p>{step.note}</p>
-        </div>
+        )}
       </div>
     </div>
   );

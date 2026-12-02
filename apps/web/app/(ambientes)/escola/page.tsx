@@ -12,6 +12,7 @@ import { NotaASimbolo } from '@notaa/ui';
 import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
 import { HeroEscola } from './HeroEscola';
+import { PastaAcademica, PreparacaoEscola } from './PapeisEscola';
 import { EscolaConectada, RotinaEscola, LaboratorioMedia } from './EscolaConectada';
 import styles from './escola.module.css';
 
@@ -65,7 +66,7 @@ export default function Escola() {
                 longo do ano letivo.
               </p>
             </div>
-            <RotinaEscola />
+            <RotinaEscola pasta={<PastaAcademica />} />
           </section>
           <section id="regra" className={styles.ruleSection} aria-labelledby="regra-titulo">
             <div className={styles.ruleCopy}>
@@ -144,33 +145,7 @@ export default function Escola() {
               ))}
             </div>
           </section>
-          <section className={styles.pathway} aria-labelledby="caminho-titulo">
-            <div>
-              <p className={styles.eyebrow}>UMA BASE BEM PREPARADA</p>
-              <h2 id="caminho-titulo" data-school-reveal>
-                Organização começa
-                <br />
-                antes do primeiro clique.
-              </h2>
-            </div>
-            <ol>
-              {[
-                ['Defina a base', 'Confira períodos, disciplinas e critérios de avaliação.'],
-                ['Organize os vínculos', 'Reúna alunos, professores e turmas da instituição.'],
-                ['Confira os registros', 'Revise os dados importados e valide a configuração.'],
-                ['Acompanhe a rotina', 'Use as informações acadêmicas ao longo do ano.'],
-              ].map(([title, text], i) => (
-                <li key={title} data-school-reveal>
-                  <span>0{i + 1}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                  <ArrowUpRight size={20} />
-                </li>
-              ))}
-            </ol>
-          </section>
+          <PreparacaoEscola />
           <section className={styles.faq} aria-labelledby="faq-titulo">
             <div>
               <p className={styles.eyebrow}>PARA DEIXAR CLARO</p>

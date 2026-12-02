@@ -144,55 +144,9 @@
     cursive;
   transform: rotate(-4deg);
 }
-.illustration {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  user-select: none;
-}
-.route {
-  fill: none;
-  stroke: var(--home-lavender-end);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.smallLabel {
-  font: 7px var(--font-text);
-  letter-spacing: 0.7px;
-}
-.folderTitle {
-  fill: var(--home-navy);
-  font: 700 32px var(--school-display);
-  letter-spacing: -0.8px;
-}
-.listText {
-  fill: var(--home-navy);
-  font: 11px var(--font-text);
-}
-.artNote {
-  fill: var(--home-navy);
-  font:
-    18px 'Segoe Script',
-    'Bradley Hand',
-    cursive;
-}
-.check {
-  stroke-dasharray: 1;
-  animation: school-check 0.6s ease backwards;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .hero :is(a, button):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 5px;
-}
-@keyframes school-check {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 @media (min-width: 1600px) {
   .hero h1 {
@@ -259,9 +213,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .check {
-    animation: none;
-  }
   .primary {
     transition: none;
     transform: none !important;
