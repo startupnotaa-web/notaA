@@ -4,11 +4,6 @@ import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import styles from './hero-professor.module.css';
 
-const OBSERVACOES = [
-  'O que esse raciocínio nos conta?',
-  'Uma pista para a próxima conversa.',
-  'E se tentarmos de outro jeito?',
-] as const;
 const COMENTARIOS = [
   ['Entender o', 'raciocínio.'],
   ['Uma nova', 'conversa.'],
@@ -433,7 +428,6 @@ export function HeroProfessor() {
                 key={index}
                 type="button"
                 aria-label={`Observar resposta ${index + 1}`}
-                aria-describedby="professor-observacao-ilustrativa"
                 aria-pressed={ativo === index}
                 onFocus={() => observe(index)}
                 onClick={() => {
@@ -445,13 +439,6 @@ export function HeroProfessor() {
               </button>
             ))}
           </div>
-          <span
-            id="professor-observacao-ilustrativa"
-            className={styles.observationDescription}
-            aria-live={foco === null ? 'off' : 'polite'}
-          >
-            {OBSERVACOES[ativo]} <small>Exemplo ilustrativo.</small>
-          </span>
         </div>
       </div>
       <div className={styles.bottom}>

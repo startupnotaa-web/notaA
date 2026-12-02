@@ -95,9 +95,6 @@ export default function Aluno() {
                   Explorar primeiro <ArrowDown size={16} />
                 </a>
               </div>
-              <p className={styles.heroFootnote} data-reveal>
-                Um espaço para tentar, aprender e tentar de novo.
-              </p>
             </div>
             <div className={styles.heroVisual} data-aluno-stage>
               <span className={styles.orbit} aria-hidden="true" />

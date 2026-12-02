@@ -7,6 +7,7 @@ const ALLOWED_ORIGINS = [
   'https://notaa.com.br',
   'https://www.notaa.com.br',
   'http://localhost:3000',
+  'http://localhost:2222',
 ];
 
 // Previews da Vercel via regex ANCORADA (`^…$`) — uma versão frouxa

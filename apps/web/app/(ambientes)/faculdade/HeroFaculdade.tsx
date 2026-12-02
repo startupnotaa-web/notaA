@@ -150,9 +150,6 @@ export function HeroFaculdade() {
           <span className={styles.bookHint}>
             Clique à direita para avançar e à esquerda para voltar.
           </span>
-          <p className={styles.ideaCaption} id="faculdade-hero-ideia" aria-live="polite">
-            {ideia.detalhe}
-          </p>
         </div>
       </div>
     </section>

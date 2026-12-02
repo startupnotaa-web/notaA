@@ -312,19 +312,6 @@
   background: var(--home-navy);
   color: var(--on-primary);
 }
-.observationDescription {
-  display: block;
-  min-height: 40px;
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.7;
-  margin-top: 12px;
-}
-.observationDescription small {
-  display: block;
-  font-size: 8px;
-  opacity: 0.7;
-}
 @keyframes observeInk {
   from {
     stroke-dashoffset: 1;
