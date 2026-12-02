@@ -158,7 +158,7 @@ export function ConexoesHome() {
       <div className={styles.intro}>
         <h2 id="conexoes-titulo">Aprender é fazer <span>conexões.</span></h2>
         <p className={styles.lead}>Uma pergunta encontra uma tentativa. Uma descoberta encontra alguém. E algo novo começa.</p>
-        <div className={styles.message} key={ativa}>
+        <div id="conexoes-mensagem" className={styles.message} key={ativa} aria-live="polite">
           <span className={styles.index}>0{ativa + 1} / {ideia.nome.toLocaleUpperCase('pt-BR')}</span>
           <h3>{ideia.titulo}</h3>
           <p>{ideia.texto}</p>
@@ -174,10 +174,10 @@ export function ConexoesHome() {
             {IDEIAS.map((item, indice) => <path key={item.nome} data-conexoes-linha data-active={ativa === indice} />)}
             {IDEIAS.map((item, indice) => <path key={`fluxo-${item.nome}`} data-conexoes-fluxo pathLength="1" className={styles.flow} data-active={ativa === indice} />)}
           </svg>
-          <div className={styles.center} data-conexoes-centro aria-hidden="true"><NotaASimbolo className={styles.logo} /><span>Nota A</span></div>
+          <div className={styles.center} data-conexoes-centro data-idea={ativa} aria-hidden="true"><NotaASimbolo className={styles.logo} /><span>Nota A</span></div>
           {IDEIAS.map(({ nome, curto, Icone }, indice) => (
             <button key={nome} data-conexoes-no type="button" className={styles.node}
-              aria-pressed={ativa === indice} aria-label={`Explorar ${nome}`}
+              aria-pressed={ativa === indice} aria-label={`Explorar ${nome}`} aria-controls="conexoes-mensagem"
               onClick={() => setAtiva(indice)} onFocus={() => setAtiva(indice)}>
               <span data-conexoes-face className={styles.face}>
                 <Icone size={29} strokeWidth={1.5} aria-hidden="true" />

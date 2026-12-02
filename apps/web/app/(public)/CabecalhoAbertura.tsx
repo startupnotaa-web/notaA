@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { ChevronDown, ArrowUpRight, GraduationCap, Presentation, School, Landmark } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { ChevronDown, ArrowUpRight } from 'lucide-react';
+import { GraduationCap as CapPhosphor, ChalkboardTeacher, Buildings, Bank } from '@phosphor-icons/react';
 import { NotaASimbolo } from '@notaa/ui';
 import styles from './home.module.css';
 
 const AMBIENTES = [
-  { href: '/aluno', nome: 'Aluno', descricao: 'Trilhas, simulados e redação', Icone: GraduationCap },
-  { href: '/professores', nome: 'Professor', descricao: 'Turmas, aulas e acompanhamento', Icone: Presentation },
-  { href: '/escola', nome: 'Escola', descricao: 'Boletins, médias e frequência', Icone: School },
-  { href: '/faculdade', nome: 'Faculdade', descricao: 'Preparação para o ENADE', Icone: Landmark },
+  { href: '/aluno', ambiente: 'aluno', nome: 'Aluno', descricao: 'Trilhas, simulados e redação', Icone: CapPhosphor },
+  { href: '/professores', ambiente: 'professor', nome: 'Professor', descricao: 'Turmas, aulas e acompanhamento', Icone: ChalkboardTeacher },
+  { href: '/escola', ambiente: 'escola', nome: 'Escola', descricao: 'Boletins, médias e frequência', Icone: Buildings },
+  { href: '/faculdade', ambiente: 'faculdade', nome: 'Faculdade', descricao: 'Preparação para o ENADE', Icone: Bank },
 ];
 
 const SECOES = [
@@ -20,6 +22,8 @@ const SECOES = [
 ];
 
 export function CabecalhoAbertura() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [menuAberto, setMenuAberto] = useState(false);
   const [ambientesAberto, setAmbientesAberto] = useState(false);
   const [navbarRecolhida, setNavbarRecolhida] = useState(false);
@@ -29,6 +33,16 @@ export function CabecalhoAbertura() {
   const fimDaAncora = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const gatilhoAmbientes = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (pathname === '/') return;
+    const timer = window.setTimeout(() => {
+      AMBIENTES.forEach(({ href }) => {
+        if (href !== pathname) router.prefetch(href);
+      });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [pathname, router]);
 
   useEffect(() => {
     const retomarRolagemManual = () => {
@@ -149,10 +163,21 @@ export function CabecalhoAbertura() {
   const listaAmbientes = (id: string) => ambientesAberto && (
     <div id={id} className={styles.notaAmbientesPanel}>
       <p className={styles.notaDropdownLabel}>ESCOLHA SEU AMBIENTE</p>
-      {AMBIENTES.map(({ href, nome, descricao, Icone }) => (
-        <Link href={href} key={href} className={styles.notaAmbienteItem} onClick={fecharMenus}>
-          <span className={styles.notaAmbienteIcon}><Icone size={20} strokeWidth={1.6} aria-hidden="true" /></span>
-          <span className={styles.notaAmbienteCopy}><strong>{nome}{nome === 'Faculdade' && <em>Em breve</em>}</strong><small>{descricao}</small></span>
+      {AMBIENTES.map(({ href, ambiente, nome, descricao, Icone }) => (
+        <Link
+          href={href}
+          key={href}
+          data-ambiente={ambiente}
+          className={styles.notaAmbienteItem}
+          prefetch={pathname !== '/'}
+          target={pathname === '/' ? undefined : '_blank'}
+          rel={pathname === '/' ? undefined : 'noopener noreferrer'}
+          onPointerEnter={() => { if (pathname !== '/') router.prefetch(href); }}
+          onFocus={() => { if (pathname !== '/') router.prefetch(href); }}
+          onClick={fecharMenus}
+        >
+          <span className={styles.notaAmbienteIcon}><Icone size={21} weight="duotone" aria-hidden="true" /></span>
+          <span className={styles.notaAmbienteCopy}><strong>{nome}</strong><small>{descricao}</small></span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       ))}
@@ -175,7 +200,7 @@ export function CabecalhoAbertura() {
         </Link>
 
         <nav className={styles.notaNavigation} aria-label="Navegação principal">
-          {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaNavigationLink} href={href} onClick={navegarParaSecao}>{nome}</a>)}
+          {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaNavigationLink} href={pathname === '/' ? href : `/${href}`} onClick={navegarParaSecao}>{nome}</a>)}
           <div className={styles.notaAmbientesWrap}>
             {botaoAmbientes('nota-ambientes-desktop')}
             {listaAmbientes('nota-ambientes-desktop')}
@@ -184,7 +209,17 @@ export function CabecalhoAbertura() {
 
         <div className={styles.notaHeaderActions}>
           <Link className={styles.notaLogin} href="/login">Entrar</Link>
-          <Link className={styles.notaSignup} href="/cadastro">Criar conta <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link
+            className={styles.notaSignup}
+            href="/cadastro"
+            prefetch={pathname !== '/'}
+            target={pathname === '/' ? undefined : '_blank'}
+            rel={pathname === '/' ? undefined : 'noopener noreferrer'}
+            onPointerEnter={() => { if (pathname !== '/') router.prefetch('/cadastro'); }}
+            onFocus={() => { if (pathname !== '/') router.prefetch('/cadastro'); }}
+          >
+            Criar conta <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
 
         <button
@@ -209,7 +244,18 @@ export function CabecalhoAbertura() {
             </div>
             <div className={styles.notaMobileActions}>
               <Link className={styles.notaMobileLogin} href="/login" onClick={fecharMenus}>Entrar</Link>
-              <Link className={styles.notaSignup} href="/cadastro" onClick={fecharMenus}>Criar conta <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <Link
+                className={styles.notaSignup}
+                href="/cadastro"
+                prefetch={pathname !== '/'}
+                target={pathname === '/' ? undefined : '_blank'}
+                rel={pathname === '/' ? undefined : 'noopener noreferrer'}
+                onPointerEnter={() => { if (pathname !== '/') router.prefetch('/cadastro'); }}
+                onFocus={() => { if (pathname !== '/') router.prefetch('/cadastro'); }}
+                onClick={fecharMenus}
+              >
+                Criar conta <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </nav>
         )}

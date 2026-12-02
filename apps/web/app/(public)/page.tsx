@@ -407,6 +407,7 @@ export default function Home() {
             </div>
             <div className={styles.legal}>
               <p>© 2026 Nota A. Todos os direitos reservados.</p>
+              <p>Feito pela SH1FT.</p>
               {juridicoCompleto() && (
                 <p>
                   {DADOS_JURIDICOS.razaoSocial}, CNPJ {DADOS_JURIDICOS.cnpj}.
