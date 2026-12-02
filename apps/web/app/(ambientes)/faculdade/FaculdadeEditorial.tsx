@@ -159,15 +159,35 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
                 ease: 'power3.out',
                 clearProps: 'all',
               });
-            root
-              .querySelectorAll('[data-fac-type-row]')
-              .forEach((row, index) =>
-                gsap.to(row, {
-                  x: index % 2 ? 32 : -22,
-                  ease: 'none',
-                  scrollTrigger: { trigger: row, start: 'top 92%', end: 'bottom top', scrub: 0.9 },
-                }),
-              );
+            gsap.from(root.querySelectorAll('[data-fac-intro]'), {
+              y: 16,
+              opacity: 0,
+              duration: 0.8,
+              delay: 0.4,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            });
+            gsap.from(root.querySelectorAll('[data-fac-piece]'), {
+              y: 20,
+              opacity: 0,
+              duration: 1,
+              delay: 0.35,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            });
+            const heroFlow = root.querySelector('[data-fac-hero-flow]');
+            if (heroFlow)
+              gsap.to(heroFlow, {
+                y: -35,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: heroFlow.parentElement,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 1,
+                },
+              });
             root.querySelectorAll('[data-fac-ink]').forEach((path) =>
               gsap.from(path, {
                 strokeDashoffset: 1,

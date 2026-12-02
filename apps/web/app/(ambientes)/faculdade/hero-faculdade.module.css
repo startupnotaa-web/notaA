@@ -1,81 +1,110 @@
 .hero {
-  padding: 152px 5.5% 28px;
-  background: var(--surface);
+  position: relative;
+  isolation: isolate;
+  padding: 145px 5.5% 26px;
+  background: var(--enem-pink);
   color: var(--home-navy);
-  border-bottom: 1px solid var(--line);
-  border-radius: 0 0 clamp(30px, 5vw, 75px) clamp(30px, 5vw, 75px);
+  border-radius: 0 0 clamp(36px, 6vw, 90px) clamp(36px, 6vw, 90px);
   overflow: clip;
 }
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.background path {
+  fill: none;
+  stroke: var(--home-white);
+  stroke-width: 165;
+  opacity: 0.2;
+}
+.background path:last-child {
+  stroke: var(--faculty-ink);
+  stroke-width: 80;
+  opacity: 0.08;
+}
 .composition {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 6%;
-  max-width: 1480px;
+  max-width: 1600px;
   margin: auto;
-  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  gap: 2%;
+  align-items: center;
+  min-height: 610px;
 }
 .copy {
-  padding: 15px 0 30px;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 12px;
 }
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
 }
 .eyebrow > span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--faculty-ink);
+  background: var(--home-navy);
 }
 .hero h1 {
-  font: 700 clamp(58px, 6.8vw, 103px)/1.01 var(--fac-title);
-  letter-spacing: -0.035em;
-  margin: 27px 0 !important;
+  font: 700 clamp(76px, 7.7vw, 133px)/0.94 var(--fac-title);
+  letter-spacing: -0.045em;
+  margin: 27px 0 29px;
 }
 .mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.13em;
-  margin-bottom: -0.13em;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
 }
 .mask > span {
   display: inline-block;
 }
+.mask:nth-child(2) {
+  padding-left: 0.6em;
+}
 .hero h1 em {
-  color: var(--faculty-ink);
   font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--home-white);
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.04em;
 }
 .description {
-  max-width: 410px;
-  font-size: 15px;
-  line-height: 1.85;
-  color: var(--ink-muted);
+  max-width: 390px;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: 25px !important;
 }
 .actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px 23px;
-  margin-top: 27px;
+  gap: 19px 23px;
+  margin-top: 25px;
 }
 .button,
 .secondary {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
+  gap: 21px;
   font-size: 13px;
   font-weight: 700;
 }
 .button {
-  padding: 18px 22px;
+  min-height: 56px;
+  padding: 17px 22px;
+  border-radius: 12px;
   background: var(--home-navy);
-  color: var(--on-primary) !important;
-  border-radius: 13px;
+  color: var(--home-white) !important;
   transition:
     transform 0.25s,
     background 0.25s;
@@ -84,197 +113,264 @@
   transform: translateY(-3px);
   background: var(--primary);
 }
+.button:active {
+  transform: scale(0.98);
+}
 .secondary {
-  gap: 12px;
-  font-size: 12px;
   padding: 13px 0;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--home-navy);
+  gap: 12px;
+}
+.copyNote {
+  max-width: 360px;
+  margin-top: 23px !important;
+  font-size: 11px;
+  line-height: 1.7;
 }
 .visual {
+  position: relative;
   min-width: 0;
 }
-.poster {
-  position: relative;
-  background: var(--enem-pink);
-  border-radius: 95px 18px 95px 18px;
-  padding: 36px 0 28px;
-  overflow: hidden;
-}
-.posterTop,
-.posterBottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  font:
-    7px/1.7 ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-  padding: 0 35px;
-}
-.posterTop {
-  padding-left: 60px;
-}
-.typeRows {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 55px 0 5px;
-}
-.row {
-  display: block;
-  white-space: nowrap;
-  font: 700 clamp(43px, 4.9vw, 75px)/1.07 var(--fac-title);
-  letter-spacing: -0.025em;
-  margin-left: 27px;
-}
-.outline {
-  color: transparent;
-  -webkit-text-stroke: 1.25px var(--home-navy);
-  margin-left: -25px;
-}
-.inverse {
-  background: var(--home-navy);
-  color: var(--on-primary);
-  padding: 9px 18px 13px;
-  margin-left: 10px;
-  transform: rotate(-3deg);
-}
-.stroke {
-  display: block;
-  width: 90%;
-  height: auto;
-  margin: 20px auto 5px;
-}
-.posterBottom {
-  padding-right: 55px;
-}
-.posterBottom span:last-child {
-  text-align: right;
-}
-.caption {
+.handwritten {
   display: block;
   text-align: right;
+  margin: 0 9% -20px 0;
   font:
-    21px/1.3 'Segoe Script',
+    24px/1.4 'Segoe Script',
     'Bradley Hand',
     cursive;
-  transform: rotate(-3deg);
-  margin: 23px 5px 0;
+  transform: rotate(5deg);
 }
-.bottom {
-  max-width: 1480px;
-  margin: 35px auto 0;
+.illustration {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  user-select: none;
+}
+.route {
+  fill: none;
+  stroke: var(--faculty-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.book {
+  transform: rotate(-6deg);
+  transform-origin: 310px 370px;
+}
+.question {
+  fill: var(--home-navy);
+  font: 700 58px var(--fac-title);
+  letter-spacing: -1.2px;
+}
+.pageLabel {
+  fill: var(--home-navy);
+  font: 6.5px var(--font-text);
+  letter-spacing: 0.4px;
+}
+.answerText {
+  fill: var(--home-navy);
+  font:
+    22px 'Segoe Script',
+    'Bradley Hand',
+    cursive;
+}
+.answer {
+  animation: idea-in 0.45s ease both;
+}
+.pencil {
+  transform: rotate(26deg);
+  transform-origin: 150px 240px;
+}
+.ideas {
   display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -18px;
+}
+.ideas button {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 22px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 11px 14px;
+  border-radius: 30px;
+  border: 1px solid color-mix(in srgb, var(--home-navy) 25%, transparent);
+  background: transparent;
+  color: var(--home-navy);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.ideas button > span {
   font:
     8px ui-monospace,
     monospace;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  opacity: 0.7;
+}
+.ideas button[aria-pressed='true'] {
+  background: var(--home-navy);
+  border-color: var(--home-navy);
+  color: var(--home-white);
+}
+.ideas button:hover {
+  transform: translateY(-2px);
+}
+.ideaCaption {
+  text-align: center;
+  min-height: 38px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 14px auto 0 !important;
+  max-width: 350px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--home-navy) 22%, transparent);
 }
 .bottom a {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--home-navy);
+  font:
+    8px/1.7 ui-monospace,
+    monospace;
+  letter-spacing: 0.04em;
 }
 .bottom a > span {
   width: 6px;
   height: 6px;
-  border: 1px solid var(--faculty-ink);
+  border: 1px solid var(--home-navy);
   border-radius: 50%;
+  flex-shrink: 0;
 }
-.bottom > p {
-  font: 10px/1.7 var(--font-text);
+.bottom p {
+  font-size: 10px;
+  line-height: 1.7;
 }
-.hero a:focus-visible {
-  outline: 3px solid var(--focus);
+.hero :is(a, button):focus-visible {
+  outline: 3px solid var(--home-navy);
   outline-offset: 5px;
 }
-@media (max-width: 1000px) {
+@keyframes idea-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1600px) {
+  .hero h1 {
+    font-size: 133px;
+  }
+}
+@media (max-width: 1050px) {
   .composition {
-    gap: 3%;
+    gap: 1%;
+    min-height: 560px;
   }
   .hero h1 {
-    font-size: 7.2vw;
+    font-size: 7.8vw;
+  }
+  .handwritten {
+    font-size: 19px;
   }
   .description {
-    font-size: 14px;
-  }
-  .poster {
-    border-radius: 70px 14px 70px 14px;
-  }
-  .posterTop,
-  .posterBottom {
-    padding-inline: 28px;
-    font-size: 6px;
-  }
-  .row {
-    font-size: 4.9vw;
-  }
-  .caption {
-    font-size: 17px;
+    font-size: 15px;
   }
   .actions {
-    gap: 15px;
+    gap: 16px;
   }
   .button {
     font-size: 12px;
-    padding: 17px;
+    padding: 16px;
+  }
+  .ideas {
+    gap: 6px;
+  }
+  .ideas button {
+    padding: 10px;
+    font-size: 10px;
+    gap: 7px;
+  }
+  .ideas button > span {
+    display: none;
   }
 }
 @media (max-width: 700px) {
   .hero {
-    padding: 125px 6% 25px;
+    padding: 130px 6% 24px;
   }
   .composition {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 30px;
   }
   .hero h1 {
-    font-size: clamp(51px, 11.1vw, 80px);
+    font-size: clamp(64px, 14.8vw, 104px);
+  }
+  .mask:nth-child(2) {
+    padding-left: 0.35em;
   }
   .description {
     font-size: 15px;
     max-width: 420px;
   }
+  .copyNote {
+    font-size: 10px;
+  }
   .visual {
     width: 100%;
-    max-width: 470px;
-    margin: auto;
+    max-width: 500px;
+    margin: 10px auto 0;
   }
-  .row {
-    font-size: clamp(42px, 10.7vw, 62px);
+  .handwritten {
+    font-size: 20px;
+    margin-bottom: -7px;
   }
-  .typeRows {
-    padding-top: 40px;
+  .ideas button {
+    min-height: 44px;
+    padding: 11px 13px;
+    font-size: 10px;
   }
-  .poster {
-    padding-top: 29px;
+  .ideas {
+    gap: 6px;
   }
-  .posterTop,
-  .posterBottom {
-    font-size: 6px;
-  }
-  .caption {
-    font-size: 19px;
-    margin-top: 20px;
+  .ideas svg {
+    width: 12px;
   }
   .bottom {
-    flex-direction: column;
     align-items: flex-start;
-    gap: 13px;
-    margin-top: 35px;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 25px;
+  }
+  .bottom a {
+    font-size: 7px;
+  }
+  .ideaCaption {
+    font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .button,
+  .ideas button {
     transition: none;
+    transform: none !important;
+  }
+  .answer {
+    animation: none;
   }
 }
