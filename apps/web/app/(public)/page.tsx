@@ -388,11 +388,11 @@ export default function Home() {
               <p>Tecnologia para aprender, ensinar e acompanhar a educação.</p>
             </div>
             <nav aria-label="Rodapé" className={styles.footerNav}>
-              <a href="#ambientes" className={FOCO}>
-                Soluções
-              </a>
               <a href="#sobre" className={FOCO}>
                 Sobre
+              </a>
+              <a href="#ambientes" className={FOCO}>
+                Soluções
               </a>
               <a href="#base" className={FOCO}>
                 Proposta

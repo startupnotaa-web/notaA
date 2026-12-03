@@ -13,11 +13,13 @@ const ALLOWED_ORIGINS = [
 // Previews da Vercel via regex ANCORADA (`^…$`) — uma versão frouxa
 // (`/\.vercel\.app$/`) casaria domínios como `evil-vercel.app.attacker.com`.
 const VERCEL_PREVIEW_RE = /^https:\/\/[a-z0-9-]+\.vercel\.app$/;
+const ORIGEM_GOOGLE_DEV = 'http://127.0.0.1:2222';
 
 export const CORS_OPTIONS = {
   origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
     // Sem origem (SSR/curl), domínio oficial explícito, ou preview da Vercel.
-    if (!origin || ALLOWED_ORIGINS.includes(origin) || VERCEL_PREVIEW_RE.test(origin)) {
+    const retornoGoogleDev = process.env.NODE_ENV !== 'production' && origin === ORIGEM_GOOGLE_DEV;
+    if (!origin || ALLOWED_ORIGINS.includes(origin) || VERCEL_PREVIEW_RE.test(origin) || retornoGoogleDev) {
       callback(null, true);
     } else {
       callback(null, false); // não bloqueia com erro (evita crash) — só omite os headers CORS

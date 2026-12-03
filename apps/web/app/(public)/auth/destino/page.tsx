@@ -13,6 +13,7 @@ import { EscolherContexto } from '../../../components/acesso/EscolherContexto';
 import { useAuth } from '../../../../lib/auth/auth-context';
 import { caminhoInternoSeguro } from '../../../../lib/auth/destino';
 import { confirmarContexto, prepararEntrada, type Entrada } from '../../../../lib/auth/entrada';
+import { consumirDestinoGoogle } from '../../../../lib/auth/retorno-google';
 import { supabaseBrowser } from '../../../../lib/auth/supabase-browser';
 
 type Estado =
@@ -30,7 +31,8 @@ function DestinoDoRetorno() {
   useEffect(() => {
     if (loading || jaProcessou.current) return;
     jaProcessou.current = true;
-    const next = caminhoInternoSeguro(params.get('next'));
+    const destinoSalvo = consumirDestinoGoogle();
+    const next = caminhoInternoSeguro(params.get('next')) ?? destinoSalvo;
     async function concluirRetorno() {
       // Se a inicialização do SDK falhou, o Supabase deixa o retorno no fragmento.
       // setSession valida os tokens com o Supabase antes de salvar a sessão.

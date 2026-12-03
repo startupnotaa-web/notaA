@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button, ButtonLink, Notice, Panel, TextField } from '@notaa/ui';
 import { AuthPagina, IconeGoogle, SeparadorOu } from '../../components/acesso/auth';
 import { apiFetch, ApiError } from '../../../lib/http/api-client';
+import { iniciarLoginGoogle } from '../../../lib/auth/retorno-google';
 import { supabaseBrowser } from '../../../lib/auth/supabase-browser';
 
 type TipoPerfilPublico = 'estudante' | 'professor_independente' | 'instituicao';
@@ -165,12 +166,7 @@ export default function CadastroPage() {
           onClick={async () => {
             setErro(null);
             setCarregando(true);
-            const { error } = await supabaseBrowser.auth.signInWithOAuth({
-              provider: 'google',
-              options: {
-                redirectTo: `${window.location.origin}/auth/destino`,
-              },
-            });
+            const { error } = await iniciarLoginGoogle();
             if (error) {
               setErro('Não foi possível abrir o login com o Google. Tente de novo.');
               setCarregando(false);
