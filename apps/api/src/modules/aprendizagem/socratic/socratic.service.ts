@@ -1,9 +1,11 @@
 import { Inject, Injectable, InternalServerErrorException, Logger, NotFoundException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import {
   SocraticResponseSchema,
   type LLMProviderPort,
   type MensagemHistorico,
   type SocraticResponse,
+  type SocraticSessionMessageResponse,
 } from '@notaa/contracts';
 import { LLM_PROVIDER } from '../../plataforma/tokens';
 import { StudentProfileService } from '../../plataforma/ai/student-profile.service';
@@ -14,12 +16,22 @@ import { SOCRATIC_REPOSITORY } from '../tokens';
 import { DB_CLIENT } from '../../../db/db.tokens';
 import { Database, assinatura, plano, eq, desc } from '@notaa/db';
 import { PROMPT_SOCRATICO, montarPromptSocratico } from '@notaa/prompts';
+import { GamificacaoService } from '../../engajamento/gamificacao/gamificacao.service';
 
 /**
  * Turnos de conversa enviados ao modelo. Mais que isso dilui o perfil no meio
  * do histórico e encarece a chamada; a conversa inteira continua persistida.
  */
 const HISTORICO_TURNOS = 12;
+const INTERACOES_POR_RECOMPENSA = 4;
+
+function referenciaRecompensaTutor(conversaId: string, marco: number): string {
+  const bytes = createHash('sha1').update(`notaa:tutor:${conversaId}:${marco}`).digest().subarray(0, 16);
+  bytes[6] = (bytes[6]! & 0x0f) | 0x50;
+  bytes[8] = (bytes[8]! & 0x3f) | 0x80;
+  const hex = bytes.toString('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 @Injectable()
 export class SocraticService {
@@ -31,6 +43,7 @@ export class SocraticService {
     @Inject(LLM_PROVIDER) private readonly llm: LLMProviderPort,
     private readonly risk: RiskDetectorService,
     private readonly studentProfile: StudentProfileService,
+    private readonly gamificacao: GamificacaoService,
   ) {}
 
   /**
@@ -73,8 +86,11 @@ export class SocraticService {
       resposta = result.texto;
     } catch (err) {
       this.logger.error(
-        `Falha ao chamar IA na tutoria socrática direta (estudante=${estudanteId})`,
-        err instanceof Error ? err.stack : String(err),
+        JSON.stringify({
+          evento: 'socratica.ia.falha',
+          fluxo: 'chat_direto',
+          tipoErro: err instanceof Error ? err.name : 'desconhecido',
+        }),
       );
       throw new InternalServerErrorException({
         error: {
@@ -136,7 +152,7 @@ export class SocraticService {
     conversaId: string,
     estudanteId: string,
     mensagem: string,
-  ): Promise<SocraticResponse> {
+  ): Promise<SocraticSessionMessageResponse> {
     const conversa = await this.getConversaDoEstudante(conversaId, estudanteId);
 
     // 1. Histórico ANTES de persistir a mensagem atual: ela vai como `prompt`,
@@ -168,7 +184,7 @@ export class SocraticService {
         conteudo: resposta.mensagem,
         estadoMaquina: 'care_protocol',
       });
-      return resposta;
+      return { resposta, xpGanho: 0 };
     }
 
     // 4. Prompt do canal + bloco do aluno; histórico como turnos de chat (I5).
@@ -191,8 +207,11 @@ export class SocraticService {
       respostaLLM = result.data;
     } catch (err) {
       this.logger.error(
-        `Falha ao chamar IA na tutoria socrática (conversa=${conversaId}, estudante=${estudanteId})`,
-        err instanceof Error ? err.stack : String(err),
+        JSON.stringify({
+          evento: 'socratica.ia.falha',
+          fluxo: 'sessao',
+          tipoErro: err instanceof Error ? err.name : 'desconhecido',
+        }),
       );
       throw new InternalServerErrorException({
         error: {
@@ -231,7 +250,33 @@ export class SocraticService {
       estadoMaquina: resposta.tipo === 'guidance' ? resposta.estado : resposta.tipo,
     });
 
-    return resposta;
+    let xpGanho = 0;
+    if (resposta.tipo !== 'care_protocol') {
+      try {
+        const quantidadeRespostas = (await this.repo.listarMensagens(conversaId)).filter(
+          (mensagem) => mensagem.papel === 'tutor',
+        ).length;
+        if (quantidadeRespostas > 0 && quantidadeRespostas % INTERACOES_POR_RECOMPENSA === 0) {
+          const marco = quantidadeRespostas / INTERACOES_POR_RECOMPENSA;
+          await this.gamificacao.grantXp(
+            estudanteId,
+            'tutor',
+            20,
+            referenciaRecompensaTutor(conversaId, marco),
+          );
+          xpGanho = 20;
+        }
+      } catch (error) {
+        // A resposta do tutor já foi salva; falha de recompensa não deve provocar uma nova chamada de IA.
+        this.logger.warn(
+          `[GAMIFICACAO_TUTOR] não foi possível lançar a recompensa; erro=${
+            error instanceof Error ? error.name : 'desconhecido'
+          }`,
+        );
+      }
+    }
+
+    return { resposta, xpGanho };
   }
 
   /**

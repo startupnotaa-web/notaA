@@ -27,4 +27,3 @@ export * from './academico/notas';
 export * from './academico/boletim';
 export * from './identidade/contexto';
 export * from './plataforma/lead';
-export * from './identidade/contexto';

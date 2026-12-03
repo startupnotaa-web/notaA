@@ -29,7 +29,7 @@ export class GamificacaoRepositoryDb implements GamificacaoRepositoryPort {
       origem: input.origem,
       valor: input.valor,
       referenciaId: input.referenciaId,
-    });
+    }).onConflictDoNothing();
   }
 
   async getXpTotal(estudanteId: string): Promise<number> {

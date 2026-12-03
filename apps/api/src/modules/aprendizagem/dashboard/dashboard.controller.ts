@@ -14,10 +14,7 @@ export class DashboardController {
     try {
       return await this.dashboard.getDashboard(req.user.sub);
     } catch (error) {
-      this.logger.error(
-        `Falha ao montar dashboard para estudante ${req.user.sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao montar dashboard', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'DASHBOARD_LOAD_FAILED', message: 'Não foi possível carregar o painel.' },
       });

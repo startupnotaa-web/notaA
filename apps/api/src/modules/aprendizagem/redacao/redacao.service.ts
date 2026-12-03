@@ -116,8 +116,11 @@ export class RedacaoService {
       // (config/schema/modelo inexistente — reenviar não resolve, é bug nosso).
       const causa = isErroTransitorio(error) ? 'transitória (provedor)' : 'não-transitória (config/schema)';
       this.logger.error(
-        `Falha ao corrigir redação ${redacaoId} (estudante=${estudanteId}) — causa ${causa}`,
-        error instanceof Error ? error.stack : String(error),
+        JSON.stringify({
+          evento: 'redacao.correcao.falha',
+          causa,
+          tipoErro: error instanceof Error ? error.name : 'desconhecido',
+        }),
       );
       await this.repo.atualizarStatus(redacaoId, 'falha');
       return { id: redacaoId, status: 'falha' };
@@ -171,7 +174,12 @@ export class RedacaoService {
           .limit(1);
         if (tema) return { titulo: tema.titulo, textoMotivador: tema.textoMotivador ?? null };
       } catch (err) {
-        this.logger.warn(`tema_redacao ${body.temaId} indisponível: ${err instanceof Error ? err.message : String(err)}`);
+        this.logger.warn(
+          JSON.stringify({
+            evento: 'redacao.tema_indisponivel',
+            tipoErro: err instanceof Error ? err.name : 'desconhecido',
+          }),
+        );
       }
     }
     if (body.temaLivre?.trim()) return { temaLivre: body.temaLivre.trim() };

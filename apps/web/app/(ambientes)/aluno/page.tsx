@@ -1,213 +1,381 @@
 import Link from 'next/link';
-import { Cabecalho } from '../../_landing/componentes/Cabecalho';
-import { PalcoAluno } from '../../_landing/componentes/Palcos';
-import { Rodape } from '../../_landing/componentes/Rodape';
-import { BOTAO_ALUNO } from '../../_landing/componentes/estilos';
-import { FallbackAluno } from '../../_landing/fallbacks/FallbackAluno';
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  Route,
+  PencilLine,
+  ScanLine,
+  Check,
+  Plus,
+} from 'lucide-react';
+import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
+import { CadernoAluno } from './CadernoAluno';
+import { ExperienciaAluno, LaboratorioAluno } from './ExperienciaAluno';
+import { AberturaAmbiente } from '../AberturaAmbiente';
+import styles from './aluno.module.css';
 
 export const metadata = metadadosDaPagina({
-  titulo: 'Nota A para alunos: estude para o ENEM, um passo por dia',
+  titulo: 'Nota A para alunos: seu ritmo, seu próximo capítulo',
   descricao:
-    'Sessões curtas de estudo, simulados e uma nota estimada do ENEM. Crie sua conta no Nota A e siga a trilha no seu ritmo.',
+    'Prepare-se para o ENEM com questões, simulados, trilhas de estudo e apoio à redação. Conheça o ambiente do aluno no Nota A.',
   caminho: '/aluno',
   imagem: 'aluno',
 });
 
-const TITULO = 'font-pesada font-extrabold tracking-[-0.02em] text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.1]';
-const FLUTUANTE =
-  'absolute rounded-[16px] bg-amb-ink px-4 py-3 font-text text-[15px] font-bold leading-5 text-amb-on-accent shadow-[0_8px_0_color-mix(in_srgb,var(--amb-bg-deep)_70%,transparent)]';
-
-const PASSOS = [
+const JORNADA = [
   {
-    cor: 'bg-amb-cyan',
-    titulo: 'Descubra onde você está',
-    texto: 'Um diagnóstico curto mostra o que você já domina e onde precisa focar.',
+    numero: '01',
+    nome: 'Comece com uma pergunta.',
+    descricao:
+      'Escolha uma área no quiz e confira o retorno a cada resposta.',
+    exemplo: 'Um exemplo de prática seria calcular o preço de um produto com 30% de desconto.',
+    Icone: ScanLine,
   },
   {
-    cor: 'bg-amb-accent',
-    titulo: 'Siga a trilha',
-    texto: 'Sessões curtas de questões, em uma trilha de estudo montada para você.',
+    numero: '02',
+    nome: 'Organize o que revisar.',
+    descricao:
+      'Ao gerar a primeira trilha, o Nota A pode usar suas dificuldades e respostas anteriores para sugerir o que estudar.',
+    exemplo: 'Se porcentagem apareceu entre seus erros, o tema pode entrar na trilha.',
+    Icone: Route,
   },
   {
-    cor: 'bg-amb-pink',
-    titulo: 'Acompanhe sua nota',
-    texto: 'A nota estimada se ajusta a cada simulado, e você vê quais áreas puxam a nota para cima ou para baixo.',
+    numero: '03',
+    nome: 'Revise suas respostas.',
+    descricao:
+      'Ao terminar um simulado, abra o relatório e compare suas respostas com o gabarito.',
+    exemplo: 'Veja o que marcou numa questão de Matemática e confira a alternativa correta.',
+    Icone: PencilLine,
   },
-];
-
-const AREAS = [
-  { nome: 'Linguagens', pct: 72, cor: 'bg-amb-cyan', largura: 'w-[72%]' },
-  { nome: 'Ciências humanas', pct: 64, cor: 'bg-amb-pink', largura: 'w-[64%]' },
-  { nome: 'Ciências da natureza', pct: 48, cor: 'bg-amb-sun', largura: 'w-[48%]' },
-  { nome: 'Matemática', pct: 55, cor: 'bg-amb-accent', largura: 'w-[55%]' },
-];
-
-const JOGO = [
-  { cor: 'bg-amb-cyan', titulo: 'Sequência de estudo', texto: 'Veja quantos dias seguidos você estudou e mantenha o ritmo sem pressão.' },
-  { cor: 'bg-amb-accent', titulo: 'Pontos de experiência', texto: 'Cada sessão soma pontos de experiência (XP), e a barra mostra o quanto você avançou.' },
-  { cor: 'bg-amb-pink', titulo: 'Conquistas', texto: 'Conquistas para colecionar ao longo do estudo.' },
-  { cor: 'bg-amb-sun', titulo: 'Erros que viram aprendizado', texto: 'O Nota A separa o erro de quem ainda não aprendeu o conteúdo do erro de distração, para você saber o que revisar.' },
 ];
 
 export default function Aluno() {
   return (
-    <>
-      <section className="relative bg-[radial-gradient(900px_600px_at_80%_20%,color-mix(in_srgb,var(--brand-violet)_55%,transparent),transparent_70%),radial-gradient(700px_500px_at_0%_0%,color-mix(in_srgb,var(--amb-cyan)_25%,transparent),transparent_70%)]">
-        <Cabecalho
-          selo={
-            <span className="rounded-pill bg-amb-accent px-2.5 font-pesada text-[13px] font-extrabold leading-5 text-amb-on-accent">
-              Aluno
-            </span>
-          }
-          links={[
-            { href: '#como', rotulo: 'Como funciona' },
-            { href: '#nota', rotulo: 'Nota estimada' },
-            { href: '#jogo', rotulo: 'Jogo e conquistas' },
-          ]}
-          secundario={{ href: '/', rotulo: 'Voltar ao Nota A' }}
-          acao={
-            <Link href="/cadastro" className={`${BOTAO_ALUNO.primario} ${BOTAO_ALUNO.compacto}`}>
-              Criar minha conta
-            </Link>
-          }
-          classeDoLink="hover:text-amb-accent"
-          classeDoNome="font-pesada font-bold"
-        />
-        <main id="conteudo">
-          <div className="mx-auto flex w-full max-w-landing flex-wrap items-center gap-4 px-5 pb-[72px] pt-4 md:px-10">
-            <div className="flex min-w-0 flex-[1_1_500px] flex-col gap-[26px]">
-              <span className="inline-flex animate-landing-pop self-start rounded-pill bg-[color:var(--amb-line)] px-4 py-1.5 font-text text-label font-bold [animation-delay:60ms]">
-                Preparo para o ENEM
-              </span>
-              <h1 className="max-w-[640px] animate-landing-pop font-pesada text-[clamp(2.625rem,5.6vw,5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] [animation-delay:140ms]">
-                Um passo por dia até o ENEM.
-              </h1>
-              <p className="max-w-[500px] animate-landing-pop text-[20px] leading-8 text-amb-ink-muted [animation-delay:240ms]">
-                Sessões curtas de estudo, simulados e uma nota estimada do ENEM que se atualiza a cada simulado.
+    <ExperienciaAluno>
+      <AberturaAmbiente ambiente="aluno" />
+      <a href="#conteudo" className={styles.skip}>
+        Ir para o conteúdo
+      </a>
+      <CabecalhoAbertura />
+      <main id="conteudo" tabIndex={-1}>
+        <section id="inicio-aluno" className={styles.hero} aria-labelledby="aluno-titulo">
+          <svg
+            className={styles.heroWaves}
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M820 -100C570 130 1160 210 930 490S760 1050 1560 780V-100Z" />
+            <path d="M1540 70C1070 20 1170 510 1450 420S1700 600 1500 1000" />
+          </svg>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow} data-reveal>
+                <span /> PARA QUEM ESTÁ SÓ COMEÇANDO. E CONTINUANDO.
               </p>
-              <div className="flex animate-landing-pop flex-wrap gap-4 [animation-delay:340ms]">
-                <Link href="/cadastro" className={BOTAO_ALUNO.primario}>
-                  Criar minha conta
+              <h1 id="aluno-titulo" data-hero-title>
+                O próximo
+                <br />
+                capítulo
+                <br />
+                <em>é seu.</em>
+              </h1>
+              <p className={styles.heroDescription} data-reveal>
+                O ENEM é um caminho. Questões, redação e trilhas de estudo para você dar o próximo
+                passo, no seu ritmo.
+              </p>
+              <div className={styles.heroActions} data-reveal>
+                <Link href="/cadastro" className={styles.primary}>
+                  Começar minha jornada <ArrowUpRight size={21} />
                 </Link>
-                <a href="#como" className={BOTAO_ALUNO.contorno}>
-                  Ver como funciona
+                <a href="#aluno-tab-0" className={styles.textLink}>
+                  Testar uma questão <ArrowDown size={16} />
                 </a>
               </div>
             </div>
-
-            <PalcoAluno fallback={<FallbackAluno />} className="h-[420px] min-w-0 flex-[1_1_520px] md:h-[620px]">
-              <span className={`${FLUTUANTE} left-[2%] top-[20%]`}>6 dias estudando</span>
-              <span className={`${FLUTUANTE} right-[4%] top-[46%] !bg-amb-accent`}>+40 pontos de estudo</span>
-              <span className={`${FLUTUANTE} bottom-[8%] left-[8%] flex flex-col gap-0.5`}>
-                <span className="text-[13.5px] font-normal">Nota estimada</span>
-                <strong className="font-pesada text-[28px] font-extrabold leading-8">
-                  612 <span className="font-text text-body-sm font-normal">de 1.000</span>
-                </strong>
+            <div className={styles.heroVisual} data-aluno-stage>
+              <span className={styles.orbit} aria-hidden="true" />
+              <span className={styles.handwritten}>
+                Tem um mundo
+                <br />
+                de possibilidades aqui.
               </span>
-              <p className="absolute bottom-0 right-0 m-0 max-w-[220px] text-right text-caption text-amb-ink-muted">
-                Ilustração com dados de exemplo.
-              </p>
-            </PalcoAluno>
-          </div>
-        </main>
-      </section>
-
-      <section id="como" aria-labelledby="com" className="mx-auto w-full max-w-landing px-5 pb-10 pt-[72px] md:px-10">
-        <h2 id="com" className={`${TITULO} mb-9 max-w-[700px]`}>
-          Três passos até a prova.
-        </h2>
-        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-6 p-0">
-          {PASSOS.map((p, i) => (
-            <li
-              key={p.titulo}
-              className="flex flex-col gap-3 rounded-[26px] border-2 border-[color:var(--amb-line)] bg-amb-bg-2 p-7 shadow-[0_8px_0_var(--amb-bg-deep)]"
-            >
-              <span className={`inline-flex h-12 w-12 items-center justify-center rounded-[14px] font-pesada text-[22px] font-extrabold leading-none text-amb-on-accent ${p.cor}`}>
-                {i + 1}
+              <CadernoAluno />
+              <span className={styles.heroStar} aria-hidden="true">
+                ✳
               </span>
-              <h3 className="m-0 font-pesada text-[24px] font-bold leading-[30px]">{p.titulo}</h3>
-              <p className="m-0 text-[17px] leading-[27px] text-amb-ink-muted">{p.texto}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="nota" aria-labelledby="not" className="mx-auto flex w-full max-w-landing flex-wrap items-center gap-12 px-5 py-14 md:px-10">
-        <div className="flex flex-[1_1_380px] flex-col gap-[18px]">
-          <h2 id="not" className={TITULO}>
-            Sua nota estimada, sem mistério.
-          </h2>
-          <p className="m-0 max-w-[460px] text-[19px] leading-[30px] text-amb-ink-muted">
-            Você vê a nota estimada, a evolução entre os simulados e qual área do ENEM puxa a nota para cima ou para baixo.
-          </p>
-          <p className="m-0 max-w-[460px] text-body-sm text-amb-ink-muted">
-            É uma estimativa e não substitui o resultado oficial do ENEM.
-          </p>
-        </div>
-        <div className="flex flex-[1_1_480px] flex-col gap-6 rounded-[30px] border-2 border-[color:var(--amb-line)] bg-amb-bg-2 p-8 shadow-[0_10px_0_var(--amb-bg-deep)]">
-          <p className="m-0 text-[16px] leading-6 text-amb-ink-muted">Exemplo de painel, com dados de exemplo</p>
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-pesada text-[72px] font-extrabold leading-none tracking-[-0.03em]">612</span>
-            <span className="text-[18px] text-amb-ink-muted">de 1.000</span>
+            </div>
           </div>
-          <div role="img" aria-label="Nota estimada de exemplo: 612 de 1.000" className="h-[18px] overflow-hidden rounded-pill bg-[color:var(--amb-line)]">
-            <div className="h-full w-[61.2%] rounded-pill bg-amb-accent" />
+          <div className={styles.heroBottom}>
+            <span>MENOS “POR ONDE EU COMEÇO?”</span>
+            <ArrowDown size={18} />
+            <span>MAIS “AGORA EU ENTENDI.”</span>
           </div>
-          <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
-            {AREAS.map((a) => (
-              <li key={a.nome} className="flex items-center gap-4">
-                <span className="shrink-0 basis-[150px] font-bold sm:basis-[170px]">{a.nome}</span>
-                <div role="img" aria-label={`${a.nome}: ${a.pct}% (exemplo)`} className="h-3.5 flex-1 overflow-hidden rounded-pill bg-[color:var(--amb-line)]">
-                  <div className={`h-full rounded-pill ${a.cor} ${a.largura}`} />
-                </div>
-                <strong className="shrink-0 basis-12 text-right">{a.pct}%</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="jogo" aria-labelledby="jog" className="mx-auto w-full max-w-landing px-5 pb-10 pt-14 md:px-10">
-        <h2 id="jog" className={`${TITULO} mb-9 max-w-[760px]`}>
-          Estudar vira hábito quando tem jogo.
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6 p-0">
-          {JOGO.map((j) => (
-            <li key={j.titulo} className={`flex flex-col gap-2.5 rounded-3xl p-[26px] text-amb-on-accent shadow-[0_8px_0_color-mix(in_srgb,var(--amb-bg-deep)_75%,transparent)] ${j.cor}`}>
-              <h3 className="m-0 font-pesada text-[24px] font-bold leading-[30px]">{j.titulo}</h3>
-              <p className="m-0 text-[17px] leading-[27px]">{j.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto w-full max-w-landing px-5 pb-14 pt-10 md:px-10">
-        <div className="flex flex-wrap items-center gap-x-12 gap-y-6 rounded-[28px] border-2 border-[color:var(--amb-line)] bg-[color:var(--amb-line)] px-6 py-9 md:px-10">
-          <h2 className="m-0 flex-[1_1_340px] font-pesada text-[28px] font-bold leading-9">Errou? A IA guia você até entender.</h2>
-          <p className="m-0 flex-[1_1_420px] text-[18px] leading-[29px] text-amb-ink-muted">
-            O tutor faz perguntas para você chegar ao raciocínio, em linguagem simples. A nota do simulado é sempre calculada por regra, nunca pela IA.
-          </p>
-        </div>
-      </section>
-
-      <section id="comecar" aria-labelledby="cta" className="mx-auto w-full max-w-landing px-5 pb-20 pt-6 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-7 rounded-[36px] bg-amb-accent p-8 text-amb-on-accent shadow-[0_12px_0_var(--amb-accent-edge)] md:p-14">
-          <div className="flex flex-[1_1_380px] flex-col gap-3">
-            <h2 id="cta" className="m-0 font-pesada text-[clamp(2.125rem,4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.02em]">
-              Comece hoje o seu primeiro passo.
+        </section>
+        <section id="como" className={styles.journey} aria-labelledby="jornada-titulo">
+          <div className={styles.journeyIntro}>
+            <p className={styles.eyebrow} data-reveal>
+              01 / UM PASSO DE CADA VEZ
+            </p>
+            <h2 id="jornada-titulo" data-reveal>
+              Não é sobre
+              <br />
+              saber tudo.
+              <br />
+              <span>É sobre seguir.</span>
             </h2>
-            <p className="m-0 max-w-[460px] text-[18px] leading-[29px]">
-              Se você tem menos de 18 anos, dados sensíveis só são coletados com a autorização do seu responsável.
+            <p data-reveal>
+              Da primeira dúvida à próxima descoberta, o Nota A ajuda você a organizar o estudo.
             </p>
           </div>
-          <Link href="/cadastro" className={BOTAO_ALUNO.escuro}>
-            Criar minha conta
+          <div className={styles.journeyTimeline}>
+            <svg
+              className={styles.journeyTrace}
+              viewBox="0 0 34 400"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                data-draw-once
+                pathLength={1}
+                d="M31 6C10 10 9 46 14 79S23 136 13 166C5 189 4 217 22 216C34 215 29 194 17 199C7 203 10 230 15 250S18 306 11 329C2 355 10 385 30 392M24 385L30 392L22 396"
+              />
+            </svg>
+            <ol className={styles.journeySteps}>
+              {JORNADA.map(({ numero, nome, descricao, exemplo, Icone }) => (
+                <li key={numero} data-reveal>
+                  <div className={styles.stepTop} aria-hidden="true">
+                    <span>{numero}</span>
+                    <Icone size={28} strokeWidth={1.5} />
+                  </div>
+                  <h3>{nome}</h3>
+                  <p>{descricao}</p>
+                  <p className={styles.stepExample}>{exemplo}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <section id="ferramentas" className={styles.tools} aria-labelledby="ferramentas-titulo">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow} data-reveal>
+                02 / DO “E SE?” AO “ENTENDI!”
+              </p>
+              <h2 id="ferramentas-titulo" data-reveal>
+                Aprender é<br />
+                <span>colocar em prática.</span>
+              </h2>
+            </div>
+            <p data-reveal>
+              Uma questão, um rascunho, uma ideia de cada vez. Experimente uma pequena amostra do
+              jeito Nota A de estudar.
+            </p>
+          </div>
+          <LaboratorioAluno />
+        </section>
+        <section id="nota" className={styles.progressSection} aria-labelledby="progresso-titulo">
+          <div className={styles.progressCopy}>
+            <p className={styles.eyebrow} data-reveal>
+              03 / OLHE PARA O SEU CAMINHO
+            </p>
+            <h2 id="progresso-titulo" data-reveal>
+              O importante
+              <br />é perceber
+              <br />
+              <span>o seu avanço.</span>
+            </h2>
+            <p data-reveal>
+              Veja os resultados das atividades e identifique assuntos para retomar. Use o
+              acompanhamento para decidir o que estudar depois.
+            </p>
+            <Link href="/cadastro" className={styles.lightLink}>
+              Conhecer meu ambiente <ArrowUpRight size={19} />
+            </Link>
+          </div>
+          <div className={styles.progressCard} data-reveal>
+            <div className={styles.cardTop}>
+              <span>SEU ESTUDO, EM PERSPECTIVA</span>
+              <span className={styles.exampleBadge}>Dados de exemplo</span>
+            </div>
+            <h3>Cada tentativa conta.</h3>
+            <p>Um exemplo de como visualizar suas atividades.</p>
+            <div
+              className={styles.chart}
+              role="img"
+              aria-label="Ilustração de evolução do estudo com dados fictícios, sem previsão de resultado"
+            >
+              <svg viewBox="0 0 500 180">
+                <path className={styles.chartGrid} d="M0 30H500M0 90H500M0 150H500" />
+                <path
+                  data-draw
+                  className={styles.chartLine}
+                  d="M8 149C51 156 56 108 100 120S162 68 205 91S267 107 300 66S350 85 390 41S458 62 492 16"
+                />
+                <circle cx="492" cy="16" r="6" />
+              </svg>
+              <div>
+                <span>PRIMEIRAS TENTATIVAS</span>
+                <span>NOVAS DESCOBERTAS</span>
+              </div>
+            </div>
+            <ul className={styles.areaList}>
+              {[
+                { nome: 'Linguagens', valor: 72 },
+                { nome: 'Ciências humanas', valor: 64 },
+                { nome: 'Ciências da natureza', valor: 48 },
+                { nome: 'Matemática', valor: 55 },
+              ].map(({ nome, valor }) => (
+                <li key={nome}>
+                  <span>{nome}</span>
+                  <meter
+                    min="0"
+                    max="100"
+                    value={valor}
+                    aria-label={`${nome}: ${valor}% em dados de exemplo`}
+                  />
+                  <strong>{valor}%</strong>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.chartNote}>
+              A estimativa do Nota A é experimental, ainda não calibrada e não substitui a nota
+              oficial do ENEM.
+            </p>
+          </div>
+        </section>
+        <section id="jogo" className={styles.rhythm} aria-labelledby="ritmo-titulo">
+          <div>
+            <p className={styles.eyebrow} data-reveal>
+              SEU RITMO TAMBÉM IMPORTA
+            </p>
+            <h2 id="ritmo-titulo" data-reveal>
+              Um pouco hoje.
+              <br />
+              <span>Um novo olhar amanhã.</span>
+            </h2>
+          </div>
+          <div className={styles.rhythmItems}>
+            {[
+              {
+                titulo: 'Reconheça o esforço.',
+                texto: 'Pontos de experiência ajudam a visualizar suas atividades de estudo.',
+              },
+              {
+                titulo: 'Encontre sua constância.',
+                texto:
+                  'Acompanhe sua sequência de estudo e construa uma rotina possível para você.',
+              },
+              {
+                titulo: 'Dê espaço à dúvida.',
+                texto:
+                  'O tutor usa perguntas para ajudar a explorar o raciocínio. As respostas de IA podem conter erros.',
+              },
+            ].map((item) => (
+              <article key={item.titulo} data-reveal>
+                <Check size={20} />
+                <h3>{item.titulo}</h3>
+                <p>{item.texto}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="duvidas" className={styles.faq} aria-labelledby="aluno-duvidas">
+          <div>
+            <p className={styles.eyebrow}>ANTES DO PRIMEIRO PASSO</p>
+            <h2 id="aluno-duvidas">
+              Ficou alguma
+              <br />
+              <span>pergunta?</span>
+            </h2>
+          </div>
+          <div>
+            {[
+              {
+                p: 'Posso testar sem criar conta?',
+                r: 'Sim. Você pode explorar a demonstração desta página sem cadastro. Para usar o ambiente do aluno e guardar suas atividades, crie uma conta ou entre.',
+              },
+              {
+                p: 'O que posso estudar para o ENEM?',
+                r: 'Você pode praticar com o quiz por área, fazer simulados e treinar redação. As trilhas sugerem uma sequência de estudo para orientar suas revisões.',
+              },
+              {
+                p: 'Como acompanho meu progresso?',
+                r: 'No ambiente do aluno, consulte o desempenho por área e os relatórios dos simulados. Eles ajudam a identificar o que vale revisar.',
+              },
+            ].map(({ p, r }) => (
+              <details key={p}>
+                <summary>
+                  {p}
+                  <Plus size={20} />
+                </summary>
+                <p>{r}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section id="comecar" className={styles.finalCta} aria-labelledby="aluno-comecar">
+          <span className={styles.ctaSpark} aria-hidden="true">
+            ✳
+          </span>
+          <p className={styles.eyebrow} data-reveal>
+            O PRÓXIMO PASSO NÃO PRECISA SER GRANDE.
+          </p>
+          <h2 id="aluno-comecar" data-reveal>
+            Só precisa
+            <br />
+            <span>ser seu.</span>
+          </h2>
+          <Link href="/cadastro" className={styles.primary}>
+            Criar minha conta <ArrowUpRight size={22} />
           </Link>
+          <p>
+            Já começou sua jornada? <Link href="/login">Entre por aqui.</Link>
+          </p>
+          <span className={styles.ctaNote}>
+            A gente se encontra
+            <br />
+            no próximo capítulo.
+          </span>
+        </section>
+      </main>
+      <footer className={styles.footer}>
+        <div className={styles.footerMain}>
+          <div className={styles.footerBrand}>
+            <Link href="/" className={styles.logo} aria-label="Nota A, página inicial">
+              <NotaASimbolo />
+              <span>Nota A</span>
+            </Link>
+            <p>Questões, trilhas e redação para estudar para o ENEM no seu ritmo.</p>
+          </div>
+          <nav className={styles.footerGroup} aria-labelledby="aluno-footer-pagina">
+            <h2 id="aluno-footer-pagina">Nesta página</h2>
+            <a href="#como">Jornada de estudo</a>
+            <a href="#ferramentas">Demonstração</a>
+            <a href="#nota">Acompanhamento</a>
+            <a href="#duvidas">Perguntas frequentes</a>
+          </nav>
+          <nav className={styles.footerGroup} aria-labelledby="aluno-footer-ambientes">
+            <h2 id="aluno-footer-ambientes">Outros ambientes</h2>
+            <Link href="/professores">Professor</Link>
+            <Link href="/escola">Escola</Link>
+            <Link href="/faculdade">Faculdade</Link>
+          </nav>
         </div>
-      </section>
-
-      <Rodape className="text-amb-ink-muted" classeDoLink="hover:text-amb-accent" />
-    </>
+        <div className={styles.footerBottom}>
+          <p>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</p>
+          <nav aria-label="Informações legais">
+            <Link href="/privacidade">Privacidade</Link>
+            <Link href="/termos">Termos de uso</Link>
+          </nav>
+          <a className={styles.footerTopLink} href="#inicio-aluno">
+            Voltar ao topo <ArrowUp size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </footer>
+    </ExperienciaAluno>
   );
 }

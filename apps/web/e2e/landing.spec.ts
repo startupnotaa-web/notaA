@@ -13,13 +13,13 @@ import { juridicoCompleto } from '../lib/publico/juridico';
 const JURIDICO_COMPLETO = juridicoCompleto();
 
 const ROTAS = [
-  { rota: '/', titulo: /Nota A: um ambiente para cada papel/, h1: /Um só caminho/, canonical: '/', og: 'home' },
+  { rota: '/', titulo: /Nota A: um ambiente para cada papel/, h1: /Educação não deveria caber em uma caixa/, canonical: '/', og: 'home' },
   { rota: '/aluno', titulo: /Nota A para alunos/, h1: /Um passo por dia/, canonical: '/aluno', og: 'aluno' },
   { rota: '/professores', titulo: /Nota A para professores/, h1: /Você dá a aula/, canonical: '/professores', og: 'professores' },
   { rota: '/escola', titulo: /Nota A para escolas/, h1: /A regra de média da sua instituição/, canonical: '/escola', og: 'escola' },
   { rota: '/faculdade', titulo: /Nota A para faculdades/, h1: /ENADE com método e evidência/, canonical: '/faculdade', og: 'faculdade' },
 ] as const;
-const COM_CENA = ROTAS;
+const COM_CENA = ROTAS.filter(({ rota }) => rota !== '/' && rota !== '/aluno');
 
 // O 3D usa WebGL por software (SwiftShader) no Chromium sem GPU, e só liga com mais de 4 núcleos.
 const COM_GPU_FINGIDA = async (page: Page) => {
@@ -93,6 +93,20 @@ test('/professor continua sendo o painel autenticado, e a landing fica em /profe
   expect(r?.status()).toBe(200);
 });
 
+test('/aluno mantém a capa do caderno depois da abertura', async ({ page }) => {
+  await COM_GPU_FINGIDA(page);
+  await page.goto('/aluno', { waitUntil: 'domcontentloaded' });
+  const palco = page.locator('[data-aluno-stage]');
+  const capa = palco.getByText('UM CADERNO DE POSSIBILIDADES', { exact: true });
+  await expect(capa).toBeVisible();
+  await expect(page.locator('[data-abertura-ambiente="aluno"]')).toHaveAttribute(
+    'data-abertura-pronta',
+    'true',
+  );
+  await expect(capa).toBeVisible();
+  await expect(palco.locator('[data-cena], canvas')).toHaveCount(0);
+});
+
 test.describe('3D: carga e fallbacks', () => {
   for (const { rota } of COM_CENA) {
     test(`${rota}: o three só chega depois do load e a cena monta`, async ({ page }) => {
@@ -125,20 +139,6 @@ test.describe('3D: carga e fallbacks', () => {
       await ctx.close();
     });
   }
-
-  test('sem WebGL cai no fallback', async ({ page }) => {
-    await COM_GPU_FINGIDA(page);
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, tipo: string, ...resto: unknown[]) {
-        if (tipo.startsWith('webgl') || tipo === 'experimental-webgl') return null;
-        return (original as (...a: unknown[]) => unknown).call(this, tipo, ...resto) as never;
-      } as typeof original;
-    });
-    await page.goto('/aluno');
-    await expect(page.locator('[data-cena]')).toHaveAttribute('data-motivo', 'sem-webgl');
-    await expect(page.locator('canvas')).toHaveCount(0);
-  });
 
   test('aparelho fraco (4 núcleos ou menos) cai no fallback', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 4 }));
@@ -312,9 +312,9 @@ test.describe('teclado', () => {
     await expect(page.locator('#conteudo')).toBeVisible();
   });
 
-  test('home: os rótulos da órbita são links reais para as quatro rotas', async ({ page }) => {
+  test('home: as faixas de soluções são links reais para as quatro rotas', async ({ page }) => {
     await page.goto('/');
-    const hrefs = await page.locator('[data-ancora]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
+    const hrefs = await page.locator('#ambientes a').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
     expect(hrefs).toEqual(['/aluno', '/professores', '/escola', '/faculdade']);
   });
 });

@@ -16,11 +16,29 @@ export function initSentry(): void {
     dsn,
     environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? 'development',
     tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE ?? 0),
-    // O corpo de POST /leads é nome e e-mail de quem preencheu a landing: nunca sai da API.
+    sendDefaultPii: false,
     beforeSend(evento) {
-      if (evento.request?.url?.includes('/leads')) {
+      if (evento.request) {
         delete evento.request.data;
         delete evento.request.cookies;
+        delete evento.request.query_string;
+        if (evento.request.headers) {
+          for (const chave of Object.keys(evento.request.headers)) {
+            if (['authorization', 'cookie', 'set-cookie', 'x-api-key'].includes(chave.toLowerCase())) {
+              delete evento.request.headers[chave];
+            }
+          }
+        }
+        if (evento.request.url) {
+          try {
+            const url = new URL(evento.request.url);
+            url.search = '';
+            url.hash = '';
+            evento.request.url = url.toString();
+          } catch {
+            evento.request.url = '[URL REDIGIDA]';
+          }
+        }
       }
       return evento;
     },

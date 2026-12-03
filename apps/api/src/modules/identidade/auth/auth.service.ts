@@ -97,9 +97,7 @@ export class AuthService {
     }
 
     await this.authAdmin.setPapel(authUid, papel, input.instituicaoId);
-    this.logger.log(
-      `Professor institucional ${authUid} criado e vinculado à instituição ${input.instituicaoId}.`,
-    );
+    this.logger.log(JSON.stringify({ evento: 'auth.professor_institucional.criado' }));
     return { id: authUid, tipoPerfil: papel, created: true };
   }
 
@@ -125,12 +123,14 @@ export class AuthService {
 
     try {
       const criada = await this.instituicoes.criarParaAdmin({ nome: nomeInstituicao, adminId: authUid });
-      this.logger.log(`Instituição "${criada.nome}" (${criada.id}) criada para o admin ${authUid}.`);
+      this.logger.log(JSON.stringify({ evento: 'auth.instituicao_admin.criada' }));
       return criada.id;
     } catch (err) {
       this.logger.error(
-        `Usuário ${authUid} registrado como admin de instituição, mas a instituição "${nomeInstituicao}" não pôde ser criada.`,
-        err instanceof Error ? err.stack : String(err),
+        JSON.stringify({
+          evento: 'auth.instituicao_admin.falha',
+          tipoErro: err instanceof Error ? err.name : 'desconhecido',
+        }),
       );
       return null;
     }
@@ -156,7 +156,7 @@ export class AuthService {
 
     const papel: Papel = 'estudante'; // Default para OAuth — doc 05 §2
     const nome = email.split('@')[0] ?? 'Usuário'; // Placeholder até o onboarding
-    this.logger.log(`Sync OAuth: criando usuario ${authUid} (${email}) como '${papel}'`);
+    this.logger.log(JSON.stringify({ evento: 'auth.oauth.usuario_criacao', papel }));
     const criado = await this.criarUsuarioIdempotente(authUid, { tipoPerfil: papel, nome, email });
     if (!criado.created) {
       // Corrida: onAuthStateChange do frontend pode disparar SIGNED_IN mais de
@@ -200,9 +200,7 @@ export class AuthService {
       if (jaExiste) {
         return { created: false, usuario: jaExiste };
       }
-      this.logger.warn(
-        `Conflito de e-mail no cadastro: ${input.email} já pertence a outro auth_uid (tentativa: ${authUid}).`,
-      );
+      this.logger.warn(JSON.stringify({ evento: 'auth.cadastro.conflito_email' }));
       throw new ConflictException({ error: { code: 'CONFLICT', message: MSG_EMAIL_CONFLITANTE } });
     }
   }

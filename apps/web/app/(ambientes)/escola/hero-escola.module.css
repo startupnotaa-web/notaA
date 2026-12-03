@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 150px 5.5% 55px;
+  background: var(--home-white);
+  color: var(--home-navy);
+  border-radius: 0 0 clamp(36px, 6vw, 90px) clamp(36px, 6vw, 90px);
+  overflow: clip;
+}
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.background path {
+  fill: none;
+  stroke: var(--home-violet-tint);
+  stroke-width: 150px;
+  stroke-linecap: round;
+}
+.background path:last-child {
+  stroke: var(--home-blue-tint);
+  stroke-width: 80px;
+}
+.composition {
+  max-width: 1600px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 5%;
+  align-items: center;
+  min-height: 590px;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.eyebrow > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.hero h1 {
+  font: 700 clamp(74px, 7.2vw, 126px)/0.95 var(--school-display);
+  letter-spacing: -0.045em;
+  margin: 27px 0 28px;
+}
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+.mask > span {
+  display: inline-block;
+}
+.mask:first-child {
+  font-size: 0.8em;
+  margin-bottom: 0.08em;
+}
+.mask:nth-child(2) {
+  padding-left: 0.3em;
+}
+.hero h1 em {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--home-lavender);
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.035em;
+  text-decoration-skip-ink: none;
+}
+.lead {
+  max-width: 400px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.description {
+  max-width: 385px;
+  margin-top: 13px !important;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  margin-top: 26px;
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.primary {
+  min-height: 56px;
+  padding: 17px 22px;
+  border-radius: 12px;
+  background: var(--home-navy);
+  color: var(--home-white) !important;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.primary:hover {
+  transform: translateY(-3px);
+  background: var(--primary);
+}
+.primary:active {
+  transform: scale(0.98);
+}
+.secondary {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 13px 0;
+  gap: 12px;
+}
+.art {
+  position: relative;
+  min-width: 0;
+}
+.handwritten {
+  display: block;
+  text-align: center;
+  margin: 0 3% -10px 0;
+  font:
+    22px/1.35 'Segoe Script',
+    'Bradley Hand',
+    cursive;
+  transform: rotate(-4deg);
+}
+.hero :is(a, button):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+@media (min-width: 1600px) {
+  .hero h1 {
+    font-size: 126px;
+  }
+}
+@media (max-width: 1050px) {
+  .composition {
+    gap: 4%;
+    grid-template-columns: 1fr 1.08fr;
+  }
+  .hero h1 {
+    font-size: 7.5vw;
+  }
+  .handwritten {
+    font-size: 18px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .description {
+    font-size: 14px;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .primary {
+    font-size: 12px;
+    padding: 16px;
+  }
+  .secondary {
+    font-size: 11px;
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    padding: 130px 6% 40px;
+  }
+  .composition {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .copy {
+    grid-row: 1;
+  }
+  .hero h1 {
+    font-size: clamp(65px, 14.9vw, 104px);
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .description {
+    font-size: 15px;
+    max-width: 420px;
+  }
+  .art {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+  }
+  .handwritten {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary {
+    transition: none;
+    transform: none !important;
+  }
+}

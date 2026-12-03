@@ -42,6 +42,13 @@ export const SocraticResponseSchema = z.discriminatedUnion('tipo', [
 ]);
 export type SocraticResponse = z.infer<typeof SocraticResponseSchema>;
 
+/** Resposta persistida do tutor com a recompensa que o servidor realmente lançou. */
+export const SocraticSessionMessageResponseSchema = z.object({
+  resposta: SocraticResponseSchema,
+  xpGanho: z.number().int().nonnegative(),
+});
+export type SocraticSessionMessageResponse = z.infer<typeof SocraticSessionMessageResponseSchema>;
+
 export const OpenSocraticSessionRequestSchema = z.object({
   temaAtivo: z.string().optional(),
   itemId: z.string().uuid().optional(),

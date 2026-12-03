@@ -48,8 +48,6 @@ test-sni.*
 supabase/.branches/
 supabase/.temp/
 
-.vercel
-
 # Playwright
 apps/web/test-results/
 apps/web/playwright-report/

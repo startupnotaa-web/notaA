@@ -29,6 +29,7 @@ function makeService(respostaGemini: string) {
     } as never, // llm (LLM_PROVIDER)
     risk,
     { montarBloco: async () => '## Sobre este aluno\n- Nome/idade/série: Davi.' } as never, // studentProfile
+    null as never, // GamificacaoService — esta suíte só chama a rota stateless
   );
   return { service, chamadas };
 }

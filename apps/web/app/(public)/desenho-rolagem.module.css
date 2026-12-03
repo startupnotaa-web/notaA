@@ -1,0 +1,20 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: clip;
+  contain: paint;
+}
+
+.canvas { display: block; width: 100%; height: 100%; overflow: visible; }
+.ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pencil { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer { display: none; }
+}
+
+@media print {
+  .layer { display: none; }
+}

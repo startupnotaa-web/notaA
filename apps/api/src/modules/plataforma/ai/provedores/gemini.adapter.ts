@@ -11,11 +11,6 @@ const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS ?? 15_000);
 const MAX_RETRIES = 2;
 const BACKOFF_BASE_MS = 500;
 
-// Fallback quando o chamador não passa `modelo` no input (LLMChamadaMeta) —
-// hoje só battle.service.ts e study-trails.service.ts caem aqui; socrática,
-// redação e quiz sempre passam seu próprio LLM_MODEL_* (ver serviços).
-export const DEFAULT_MODEL = 'gemini-2.5-flash';
-
 // Modelo de último recurso quando LLM_MODEL_*/GEMINI_MODEL vêm com lixo (ver
 // resolverModelo). É o mesmo default de `modeloPadrao`.
 export const MODELO_FALLBACK = 'gemini-3.1-flash-lite';
@@ -67,11 +62,11 @@ export function resolverModelo(
 }
 
 function diagnosticoErro(err: unknown): string {
-  const error = err as { status?: unknown; code?: unknown; message?: unknown; response?: unknown };
+  const error = err as { status?: unknown; code?: unknown };
   const status = typeof error?.status === 'number' ? error.status : 'n/a';
   const code = typeof error?.code === 'string' ? error.code : 'n/a';
-  const message = err instanceof Error ? err.message : String(error?.message ?? err);
-  return `status=${status} code=${code} message=${message}`;
+  const tipoErro = err instanceof Error ? err.name : 'desconhecido';
+  return `status=${status} code=${code} tipoErro=${tipoErro}`;
 }
 
 /**
@@ -149,8 +144,14 @@ export class GeminiAdapter implements LLMProviderPort, OnModuleInit {
         if (!isErroTransitorio(err) || tentativa >= MAX_RETRIES) throw err;
         const esperaMs = BACKOFF_BASE_MS * 2 ** tentativa;
         this.logger.warn(
-          `↻ erro transitório em ${rotulo} (tentativa ${tentativa + 1}/${MAX_RETRIES + 1}): ` +
-            `${err instanceof Error ? err.message : String(err)} — nova tentativa em ${esperaMs}ms`,
+          JSON.stringify({
+            evento: 'llm.retry',
+            fluxo: rotulo,
+            tentativa: tentativa + 1,
+            limiteTentativas: MAX_RETRIES + 1,
+            esperaMs,
+            tipoErro: err instanceof Error ? err.name : 'desconhecido',
+          }),
         );
         await sleep(esperaMs);
       }
@@ -233,7 +234,7 @@ export class GeminiAdapter implements LLMProviderPort, OnModuleInit {
     } catch {
       this.logger.error(
         `[IA_DIAGNOSTICO] etapa=json_parse origem=${input.origem ?? 'desconhecida'} modelo=${modelo} ` +
-          `tamanho_resposta=${texto.length} inicio=${JSON.stringify(texto.slice(0, 300))}`,
+          `tamanho_resposta=${texto.length}`,
       );
       throw new Error('[GeminiAdapter] Resposta do provedor não é JSON válido.');
     }
@@ -244,10 +245,10 @@ export class GeminiAdapter implements LLMProviderPort, OnModuleInit {
     if (!parsed.success) {
       this.logger.error(
         `[IA_DIAGNOSTICO] etapa=zod_schema origem=${input.origem ?? 'desconhecida'} modelo=${modelo} ` +
-          `erros=${parsed.error.message} resposta=${JSON.stringify(json).slice(0, 1000)}`,
+          `erros=${JSON.stringify(parsed.error.issues.map(({ path, code }) => ({ path, code })))}`,
       );
       throw new Error(
-        `[GeminiAdapter] Resposta não passou na validação do schema: ${parsed.error.message}`,
+        '[GeminiAdapter] Resposta não passou na validação do schema.',
       );
     }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { AuthError } from '@supabase/supabase-js';
@@ -12,6 +12,7 @@ import { TelaCarregando } from '../../components/feedback/TelaCarregando';
 import { useAuth } from '../../../lib/auth/auth-context';
 import { caminhoInternoSeguro } from '../../../lib/auth/destino';
 import { confirmarContexto, prepararEntrada, type Entrada } from '../../../lib/auth/entrada';
+import { iniciarLoginGoogle, veioDoLoginLocal } from '../../../lib/auth/retorno-google';
 import { supabaseBrowser } from '../../../lib/auth/supabase-browser';
 
 /** Texto de erro de login: diz o que fazer e não repassa a mensagem crua do Supabase. */
@@ -38,9 +39,11 @@ function Entrar() {
   // Aqui só se descarta o que nem é caminho, para o botão do Google não carregar lixo.
   const next = caminhoInternoSeguro(params.get('next'));
   const motivo = params.get('motivo');
+  const continuarGoogle = params.get('google') === '1';
 
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [formularioPronto, setFormularioPronto] = useState(false);
   const [erro, setErro] = useState<string | null>(
     motivo === 'conta-inativa' ? 'Sua conta está suspensa ou ainda não foi ativada. Fale com a sua instituição ou com o suporte do Nota A.' : null,
   );
@@ -49,6 +52,11 @@ function Entrar() {
   // Quem está no meio do envio do formulário cuida da própria navegação; o "já estava logado" espera.
   const emEntrada = useRef(false);
   const jaChecou = useRef(false);
+  const iniciouGoogle = useRef(false);
+
+  useEffect(() => {
+    setFormularioPronto(true);
+  }, []);
 
   function aplicar(entrada: Entrada) {
     if (entrada.tipo === 'ir') {
@@ -98,20 +106,26 @@ function Entrar() {
     }
   }
 
-  async function entrarComGoogle() {
+  const entrarComGoogle = useCallback(async () => {
     setErro(null);
     setCarregando(true);
-    const alvo = new URL('/auth/destino', window.location.origin);
-    if (next) alvo.searchParams.set('next', next);
-    const { error } = await supabaseBrowser.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: alvo.toString() },
-    });
-    if (error) {
-      setErro('Não foi possível abrir o login com o Google. Tente de novo.');
-      setCarregando(false);
+    try {
+      const { error } = await iniciarLoginGoogle(next);
+      if (!error) return;
+    } catch {
+      // Uma falha de navegação também precisa liberar o formulário para tentar novamente.
     }
-  }
+    setErro('Não foi possível abrir o login com o Google. Tente de novo.');
+    setCarregando(false);
+  }, [next]);
+
+  useEffect(() => {
+    if (authLoading || session || !continuarGoogle || iniciouGoogle.current || !veioDoLoginLocal()) {
+      return;
+    }
+    iniciouGoogle.current = true;
+    void entrarComGoogle();
+  }, [authLoading, session, continuarGoogle, entrarComGoogle]);
 
   if (estado.fase === 'verificando' || (authLoading && !!session)) return <TelaCarregando rotulo="Entrando" />;
 
@@ -145,8 +159,13 @@ function Entrar() {
 
           {erro && <Notice tone="danger">{erro}</Notice>}
 
-          <Button type="submit" variant="primary" className="w-full" loading={carregando}>
-            {carregando ? 'Entrando' : 'Entrar'}
+          <Button
+            type="submit"
+            variant="primary"
+            className="w-full"
+            loading={!formularioPronto || carregando}
+          >
+            {!formularioPronto ? 'Preparando acesso' : carregando ? 'Entrando' : 'Entrar'}
           </Button>
         </form>
 
@@ -154,7 +173,13 @@ function Entrar() {
           <SeparadorOu />
         </div>
 
-        <Button type="button" variant="secondary" className="w-full" disabled={carregando} onClick={() => void entrarComGoogle()}>
+        <Button
+          type="button"
+          variant="secondary"
+          className="w-full"
+          disabled={!formularioPronto || carregando}
+          onClick={() => void entrarComGoogle()}
+        >
           <IconeGoogle />
           Google
         </Button>

@@ -109,10 +109,7 @@ export class MeController {
         estiloAprendizagem: estiloArr,
       };
     } catch (error) {
-      this.logger.error(
-        `Falha ao buscar perfil para usuário ${sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao buscar perfil', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'ME_LOAD_FAILED', message: 'Não foi possível carregar o perfil do usuário.' },
       });
@@ -153,10 +150,7 @@ export class MeController {
     } catch (error) {
       // Se getMe já lançou InternalServerErrorException, propaga sem re-wrap.
       if (error instanceof InternalServerErrorException) throw error;
-      this.logger.error(
-        `Falha ao atualizar perfil para usuário ${sub}`,
-        error instanceof Error ? error.stack : String(error),
-      );
+      this.logger.error('Falha ao atualizar perfil', error instanceof Error ? error.name : 'UnknownError');
       throw new InternalServerErrorException({
         error: { code: 'ME_UPDATE_FAILED', message: 'Não foi possível atualizar o perfil.' },
       });

@@ -8,23 +8,41 @@ import { initSentry, SentryExceptionFilter } from './common/sentry';
 
 async function bootstrap() {
   initSentry();
-  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
+  const app = await NestFactory.create<NestFastifyApplication>(
+    AppModule,
+    new FastifyAdapter({
+      logger: {
+        level: process.env.LOG_LEVEL ?? 'info',
+        redact: {
+          paths: ['req.headers.authorization', 'req.headers.cookie', 'req.headers["x-api-key"]'],
+          censor: '[REDACTED]',
+        },
+      },
+      disableRequestLogging: true,
+    }),
+  );
   app.useGlobalFilters(new SentryExceptionFilter(app.get(HttpAdapterHost).httpAdapter));
-  
-  // Middleware global de log de CORS e Requisições
+
+  // Loga somente o template da rota e os metadados operacionais, nunca URL ou Origin brutos.
   const fastify = app.getHttpAdapter().getInstance();
-  fastify.addHook('onRequest', (request, reply, done) => {
-    const origin = request.headers.origin;
-    if (origin) {
-      console.log(`[CORS Log] Method: ${request.method} | URL: ${request.url} | Origin: ${origin}`);
-    }
+  fastify.addHook('onResponse', (request, reply, done) => {
+    request.log.info(
+      {
+        requestId: request.id,
+        method: request.method,
+        route: request.routeOptions.url ?? 'unmatched',
+        statusCode: reply.statusCode,
+        durationMs: Math.round(reply.elapsedTime),
+      },
+      'http.request.completed',
+    );
     done();
   });
 
   app.enableCors(CORS_OPTIONS);
   const port = Number(process.env.PORT ?? 3001);
   await app.listen(port, '0.0.0.0');
-  console.log(`API (Orquestração) ouvindo em http://localhost:${port}`);
+  fastify.log.info({ port }, 'api.started');
 }
 
 bootstrap();

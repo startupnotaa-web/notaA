@@ -80,6 +80,7 @@ export const xpOrigemEnum = pgEnum('xp_origem', [
   'quiz',
   'simulado',
   'redacao',
+  'tutor',
   'streak',
   'conquista',
   'duelo',

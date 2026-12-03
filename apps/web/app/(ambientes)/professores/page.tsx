@@ -1,141 +1,298 @@
+import { HeroProfessor } from './HeroProfessor';
 import Link from 'next/link';
-import { Cabecalho } from '../../_landing/componentes/Cabecalho';
-import { PalcoProfessores } from '../../_landing/componentes/Palcos';
-import { Rodape } from '../../_landing/componentes/Rodape';
-import { BOTAO_PROFESSOR } from '../../_landing/componentes/estilos';
-import { FallbackProfessores } from '../../_landing/fallbacks/FallbackProfessores';
+import type { CSSProperties } from 'react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Plus, Check } from 'lucide-react';
+import { NotaASimbolo } from '@notaa/ui';
+import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
-
+import { EstudioProfessor, PainelDemonstrativo } from './EstudioProfessor';
+import { AberturaAmbiente } from '../AberturaAmbiente';
+import styles from './professor.module.css';
 export const metadata = metadadosDaPagina({
-  titulo: 'Nota A para professores: turmas e alunos em um painel só',
+  titulo: 'Nota A Professor — seu olhar faz a diferença',
   descricao:
-    'Para quem dá aula por conta própria: organize turmas e acompanhe cada aluno em um painel só, sem planilha solta.',
+    'Um espaço para organizar turmas e acompanhar cada aluno. Explore o ambiente do professor da Nota A e uma demonstração com dados fictícios.',
   caminho: '/professores',
   imagem: 'professores',
 });
-
-const H2 = 'font-display text-[clamp(1.875rem,3.4vw,2.75rem)] font-semibold leading-[1.14] tracking-[-0.02em] text-amb-accent-hover';
-
-const RECURSOS: { titulo: string; texto: string }[] = [
-  {
-    titulo: 'Turmas e alunos',
-    texto: 'Cadastre turmas e importe a lista de alunos da planilha que você já tem.',
-  },
-  {
-    titulo: 'Presença em poucos toques',
-    texto: 'Marque quem veio e quem faltou. O percentual de frequência se atualiza sozinho.',
-  },
-  {
-    titulo: 'Notas com a sua regra',
-    texto: 'Você define pesos e média de aprovação. O cálculo segue a regra, sempre igual.',
-  },
+const FAQ = [
+  [
+    'Posso usar sem estar vinculado a uma escola?',
+    'Sim. O professor independente pode organizar suas próprias turmas e acompanhar os alunos vinculados a elas.',
+  ],
+  [
+    'O painel decide o que devo ensinar?',
+    'Não. Os indicadores apoiam seu acompanhamento. A interpretação e as decisões pedagógicas continuam com você.',
+  ],
+  [
+    'Os alunos da demonstração são reais?',
+    'Não. Nomes, turmas e indicadores são fictícios. As interações desta página não são salvas no painel.',
+  ],
+  [
+    'Como acesso as turmas da minha escola?',
+    'A instituição precisa vincular seu perfil às turmas em que você leciona. Após entrar, você acessa o que estiver disponível para o seu perfil.',
+  ],
 ];
-
 export default function Professores() {
   return (
-    <>
-      <section className="relative border-b border-amb-line bg-[linear-gradient(180deg,var(--amb-surface),var(--amb-bg))]">
-        <Cabecalho
-          selo={
-            <span className="rounded-sm bg-amb-accent px-2.5 font-text text-[13px] font-bold leading-5 text-amb-on-accent">
-              Professor
-            </span>
-          }
-          links={[
-            { href: '#recursos', rotulo: 'Recursos' },
-            { href: '#antes', rotulo: 'Antes e depois' },
-          ]}
-          secundario={{ href: '/', rotulo: 'Voltar ao Nota A' }}
-          acao={
-            <Link href="/cadastro" className={`${BOTAO_PROFESSOR.primario} ${BOTAO_PROFESSOR.compacto}`}>
-              Criar meu painel
-            </Link>
-          }
-          classeDoLink="text-amb-ink hover:text-amb-accent hover:underline hover:underline-offset-[5px]"
-        />
-        <main id="conteudo">
-          <div className="mx-auto flex w-full max-w-landing flex-wrap items-center gap-4 px-5 pb-[72px] pt-6 md:px-10">
-            <div className="flex min-w-0 flex-[1_1_500px] flex-col gap-[26px]">
-              <h1 className="max-w-[640px] animate-landing-rise font-display text-[clamp(2.5rem,5vw,4.375rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-amb-accent-hover [animation-delay:80ms]">
-                Você dá a aula. O painel cuida do resto.
-              </h1>
-              <p className="max-w-[520px] animate-landing-rise text-[20px] leading-8 text-amb-ink-muted [animation-delay:200ms]">
-                Turmas, alunos e o acompanhamento de cada um em um painel só, sem planilha solta.
-              </p>
-              <div className="flex animate-landing-rise flex-wrap gap-3.5 [animation-delay:320ms]">
-                <Link href="/cadastro" className={BOTAO_PROFESSOR.primario}>
-                  Criar meu painel
-                </Link>
-                <a href="#recursos" className={BOTAO_PROFESSOR.contorno}>
-                  Ver o que ele faz
-                </a>
-              </div>
+    <EstudioProfessor>
+      <AberturaAmbiente ambiente="professor" />
+      <a href="#conteudo" className={styles.skip}>
+        Ir para o conteúdo
+      </a>
+      <CabecalhoAbertura />
+      <main id="conteudo" tabIndex={-1}>
+        <HeroProfessor />
+        <section className={styles.reading} aria-labelledby="professor-ideia">
+          <h2 id="professor-ideia" data-prof-reading>
+            <span>Uma</span> <span>turma</span> <span>não</span> <span>é</span> <span>um</span>{' '}
+            <span>número.</span> <span>É</span> <span>um</span> <span>mundo</span> <span>de</span>{' '}
+            <span>possibilidades.</span>
+          </h2>
+          <p>Conhecer o conjunto. Perceber os detalhes. Escolher o próximo passo.</p>
+        </section>
+        <section
+          id="caminhos"
+          className={styles.journey}
+          aria-label="Três formas de acompanhar a aprendizagem"
+        >
+          <div className={styles.journeyHeading}>
+            <h2>
+              Do todo
+              <br />
+              <em>ao detalhe.</em>
+            </h2>
+            <p>Informação para apoiar quem está sempre procurando um novo jeito de ensinar.</p>
+          </div>
+          <div className={styles.journeyViewport}>
+            <div className={styles.journeyTrack}>
+              <article className={styles.journeyPanel} data-prof-layer>
+                <div className={styles.journeyCopy} data-prof-reveal>
+                  <h2>
+                    Antes de tudo,
+                    <br />
+                    uma <em>turma.</em>
+                  </h2>
+                  <p>
+                    Reúna os alunos e consulte o panorama das atividades. Um ponto de partida para
+                    perceber o que a turma está vivendo.
+                  </p>
+                </div>
+                <div className={styles.classArt} data-prof-parallax aria-hidden="true">
+                  <div>
+                    {['Ana', 'Bruno', 'Clara', 'Davi', 'Eva', 'Felipe'].map((name, i) => (
+                      <span key={name} style={{ '--i': i } as CSSProperties}>
+                        <b>{name.slice(0, 1)}</b>
+                        {name}
+                      </span>
+                    ))}
+                  </div>
+                  <svg viewBox="0 0 440 80">
+                    <path data-prof-draw d="M8 25C100 90 345 75 427 12M403 13L431 8L427 37" />
+                  </svg>
+                  <p>Cada nome importa.</p>
+                </div>
+              </article>
+              <article
+                className={`${styles.journeyPanel} ${styles.individualPanel}`}
+                data-prof-layer
+              >
+                <div className={styles.journeyCopy} data-prof-reveal>
+                  <h2>
+                    De perto,
+                    <br />
+                    <em>uma pessoa.</em>
+                  </h2>
+                  <p>
+                    Consulte o acompanhamento individual: desempenho por área, temas de dificuldade
+                    e redações. Os detalhes ajudam a formular novas perguntas.
+                  </p>
+                </div>
+                <div className={styles.individualArt} data-prof-parallax aria-hidden="true">
+                  <strong>Bruno.</strong>
+                  <div>
+                    {['Linguagens', 'Humanas', 'Natureza', 'Matemática'].map((name, i) => (
+                      <div key={name}>
+                        <span>{name}</span>
+                        <i style={{ '--bar': `${[76, 65, 58, 43][i]}%` } as CSSProperties} />
+                      </div>
+                    ))}
+                  </div>
+                  <p>O que merece uma nova explicação?</p>
+                  <small>Dados fictícios.</small>
+                </div>
+              </article>
+              <article className={`${styles.journeyPanel} ${styles.nextPanel}`} data-prof-layer>
+                <div className={styles.journeyCopy} data-prof-reveal>
+                  <h2>
+                    Outra tentativa.
+                    <br />
+                    <em>Um novo jeito.</em>
+                  </h2>
+                  <p>
+                    Os resultados ajudam a identificar o que pode ser retomado. A leitura da turma e
+                    a escolha de como ensinar continuam sendo suas.
+                  </p>
+                  <a className={styles.storyLink} href="#painel">
+                    Agora explore o painel <ArrowDown size={20} />
+                  </a>
+                </div>
+                <div className={styles.ideaArt} data-prof-parallax aria-hidden="true">
+                  <span>↗</span>
+                  <p>
+                    Rever.
+                    <br />
+                    Explicar.
+                    <br />
+                    <em>Tentar de novo.</em>
+                  </p>
+                  <svg viewBox="0 0 500 70">
+                    <path data-prof-draw d="M8 46C145 6 351 64 486 18M16 60C162 25 344 71 477 31" />
+                  </svg>
+                </div>
+              </article>
             </div>
-            <PalcoProfessores fallback={<FallbackProfessores />} className="h-[380px] min-w-0 flex-[1_1_520px] md:h-[620px]">
-              <p className="absolute bottom-0 right-0 m-0 max-w-[220px] text-right text-caption text-amb-ink-muted">
-                Ilustração com dados de exemplo.
-              </p>
-            </PalcoProfessores>
           </div>
-        </main>
-      </section>
-
-      <section id="recursos" aria-labelledby="rec" className="mx-auto w-full max-w-landing px-5 pb-6 pt-20 md:px-10">
-        <h2 id="rec" className={`${H2} mb-8 max-w-[680px]`}>
-          Tudo o que a sua rotina de aula pede.
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5 p-0">
-          {RECURSOS.map((r) => (
-            <li key={r.titulo} className="flex flex-col gap-2.5 rounded-[14px] border border-amb-line bg-amb-surface p-[26px]">
-              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-md bg-amb-accent">
-                <i className="block h-4 w-4 rounded-[4px] bg-amb-amber" />
-              </span>
-              <h3 className="m-0 font-display text-[21px] font-semibold leading-7">
-                {r.titulo}
-              </h3>
-              <p className="m-0 text-[16.5px] leading-[26px] text-amb-ink-muted">{r.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="antes" aria-labelledby="ant" className="mx-auto w-full max-w-landing px-5 pb-6 pt-[72px] md:px-10">
-        <h2 id="ant" className={`${H2} mb-8`}>
-          Antes e depois.
-        </h2>
-        <div className="flex flex-wrap overflow-hidden rounded-lg border border-amb-line bg-amb-surface">
-          <div className="flex flex-[1_1_380px] flex-col gap-3 p-8">
-            <h3 className="m-0 font-display text-[20px] font-semibold leading-[26px] text-amb-ink-muted">Hoje</h3>
-            <p className="m-0 text-[17px] leading-[27px] text-amb-ink-muted">
-              Se as notas estão numa planilha, a presença no caderno e os recados em grupos de mensagens, cada coisa mora em um lugar.
+        </section>
+        <section id="painel" className={styles.demoSection} aria-labelledby="painel-titulo">
+          <div className={styles.demoHeading}>
+            <h2 id="painel-titulo" data-prof-reveal>
+              Onde começa
+              <br />
+              <em>a dúvida?</em>
+            </h2>
+            <p>
+              Uma resolução, três pontos para investigar. Toque no trecho que chamaria sua atenção
+              e veja como ele pode abrir a conversa com o aluno.
             </p>
           </div>
-          <div className="flex flex-[1_1_380px] flex-col gap-3 bg-amb-accent p-8 text-amb-on-accent">
-            <h3 className="m-0 font-display text-[20px] font-semibold leading-[26px]">
-              Com o Nota A
-            </h3>
-            <p className="m-0 text-[17px] leading-[27px]">
-              Um cadastro por turma, presença e notas no mesmo lugar.
-            </p>
+          <div className={styles.dashboardReveal} data-prof-dashboard>
+            <PainelDemonstrativo />
           </div>
-        </div>
-      </section>
-
-      <section id="criar" aria-labelledby="cri" className="mx-auto w-full max-w-landing px-5 pb-20 pt-[72px] md:px-10">
-        <div className="flex flex-wrap items-center gap-10 rounded-[20px] border border-amb-line bg-amb-surface p-8 md:p-12">
-          <div className="flex flex-[1_1_360px] flex-col gap-3.5">
-            <span aria-hidden="true" className="block h-1.5 w-16 rounded-pill bg-amb-amber" />
-            <h2 id="cri" className="m-0 font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-amb-accent-hover">
-              Crie o seu painel de professor.
+          <p className={styles.demoNote}>
+            Dados fictícios. A demonstração não salva alterações nem substitui o ambiente
+            autenticado.
+          </p>
+        </section>
+        <section className={styles.teacherStatement}>
+          <span aria-hidden="true">✳</span>
+          <h2 data-prof-reveal>
+            A ferramenta organiza.
+            <br />
+            <em>O professor transforma.</em>
+          </h2>
+          <p>
+            Mais informação para apoiar o seu olhar.
+            <br />A decisão pedagógica continua com você.
+          </p>
+        </section>
+        <section id="contextos" className={styles.contexts} aria-labelledby="contextos-titulo">
+          <div className={styles.contextHeading}>
+            <h2 id="contextos-titulo" data-prof-reveal>
+              Dentro da escola.
+              <br />
+              <em>Ou no seu próprio caminho.</em>
             </h2>
           </div>
-          <Link href="/cadastro" className={BOTAO_PROFESSOR.primario}>
-            Criar meu painel
-          </Link>
-        </div>
-      </section>
-
-      <Rodape className="text-amb-ink-muted" classeDoLink="hover:text-amb-accent" />
-    </>
+          <div className={styles.contextGrid}>
+            <article data-prof-reveal>
+              <h3>Professor independente</h3>
+              <p>Para aulas particulares, cursos e grupos de estudo.</p>
+              <ul>
+                <li>
+                  <Check size={16} />
+                  Crie suas turmas.
+                </li>
+                <li>
+                  <Check size={16} />
+                  Compartilhe códigos de convite.
+                </li>
+                <li>
+                  <Check size={16} />
+                  Acompanhe os alunos vinculados.
+                </li>
+              </ul>
+              <Link href="/cadastro">
+                Criar meu acesso <ArrowUpRight size={22} />
+              </Link>
+            </article>
+            <article data-prof-reveal>
+              <h3>Professor de uma instituição</h3>
+              <p>Para quem leciona em uma instituição que usa a Nota A.</p>
+              <ul>
+                <li>
+                  <Check size={16} />
+                  Acesse as turmas vinculadas ao seu perfil.
+                </li>
+                <li>
+                  <Check size={16} />
+                  Consulte o acompanhamento dos alunos.
+                </li>
+                <li>
+                  <Check size={16} />
+                  Atue conforme suas permissões.
+                </li>
+              </ul>
+              <Link href="/login">
+                Acessar meu ambiente <ArrowUpRight size={22} />
+              </Link>
+            </article>
+          </div>
+          <p className={styles.contextNote}>
+            Na instituição, a equipe responsável organiza as turmas e os vínculos dos professores.
+          </p>
+        </section>
+        <section className={styles.faq} aria-labelledby="professor-duvidas">
+          <h2 id="professor-duvidas">
+            Uma última
+            <br />
+            <em>pergunta?</em>
+          </h2>
+          <div>
+            {FAQ.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <Plus size={20} />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className={styles.closing}>
+          <h2 data-prof-reveal>
+            Bora ensinar<span aria-hidden="true">?</span>
+          </h2>
+          <div>
+            <Link href="/cadastro" className={styles.button} data-prof-hover>
+              Criar meu acesso <ArrowUpRight size={20} />
+            </Link>
+            <Link href="/login" className={styles.inlineLink}>
+              Já tenho uma conta <ArrowRight size={17} />
+            </Link>
+          </div>
+          <div className={styles.closingDoodle} aria-hidden="true">
+            ↗
+          </div>
+        </section>
+      </main>
+      <footer className={styles.footer}>
+        <Link href="/" className={styles.brand}>
+          <NotaASimbolo />
+          <span>Nota A</span>
+        </Link>
+        <span>Para quem abre caminhos.</span>
+        <nav aria-label="Rodapé Professor">
+          <Link href="/">Início</Link>
+          <Link href="/aluno">Aluno</Link>
+          <Link href="/escola">Escola</Link>
+          <Link href="/faculdade">Faculdade</Link>
+          <Link href="/privacidade">Privacidade</Link>
+          <Link href="/termos">Termos de uso</Link>
+        </nav>
+        <small>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</small>
+      </footer>
+    </EstudioProfessor>
   );
 }

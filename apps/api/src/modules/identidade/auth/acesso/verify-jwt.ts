@@ -29,13 +29,12 @@ export async function verifySupabaseJwt(token: string, jwtSecret: string): Promi
     }
     payload = result.payload;
   } catch (cause) {
-    console.error('jwtVerify error:', cause);
+    // Tokens inválidos são entrada não confiável; não registrar token nem claims.
     throw new InvalidJwtError(cause);
   }
 
   const parsed = JwtClaimsSchema.safeParse(payload);
   if (!parsed.success) {
-    console.error('JwtClaimsSchema validation failed:', parsed.error);
     throw new InvalidJwtError(parsed.error);
   }
   return parsed.data;
