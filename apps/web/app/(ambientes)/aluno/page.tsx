@@ -2,8 +2,7 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   ArrowDown,
-  MoveUpRight,
-  Sparkles,
+  ArrowUp,
   Route,
   PencilLine,
   ScanLine,
@@ -13,8 +12,7 @@ import {
 import { NotaASimbolo } from '@notaa/ui';
 import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
 import { metadadosDaPagina } from '../../../lib/publico/site';
-import { PalcoAluno } from '../../_landing/componentes/Palcos';
-import { FallbackAluno } from '../../_landing/fallbacks/FallbackAluno';
+import { CadernoAluno } from './CadernoAluno';
 import { ExperienciaAluno, LaboratorioAluno } from './ExperienciaAluno';
 import { AberturaAmbiente } from '../AberturaAmbiente';
 import styles from './aluno.module.css';
@@ -32,24 +30,24 @@ const JORNADA = [
     numero: '01',
     nome: 'Comece com uma pergunta.',
     descricao:
-      'Pratique com questões e perceba quais assuntos merecem mais atenção. Não precisa saber tudo para começar.',
-    detalhe: 'Questões e simulados',
+      'Escolha uma área no quiz e confira o retorno a cada resposta.',
+    exemplo: 'Um exemplo de prática seria calcular o preço de um produto com 30% de desconto.',
     Icone: ScanLine,
   },
   {
     numero: '02',
-    nome: 'Encontre seu caminho.',
+    nome: 'Organize o que revisar.',
     descricao:
-      'Use as trilhas para organizar o próximo passo. Quando disponível, o tutor com IA ajuda você a explorar seu raciocínio.',
-    detalhe: 'Trilhas e tutor de estudo',
+      'Ao gerar a primeira trilha, o Nota A pode usar suas dificuldades e respostas anteriores para sugerir o que estudar.',
+    exemplo: 'Se porcentagem apareceu entre seus erros, o tema pode entrar na trilha.',
     Icone: Route,
   },
   {
     numero: '03',
-    nome: 'Volte. Tente. Avance.',
+    nome: 'Revise suas respostas.',
     descricao:
-      'Revise os temas, pratique a redação e acompanhe os resultados das suas atividades. Cada tentativa traz uma nova pista.',
-    detalhe: 'Revisão e acompanhamento',
+      'Ao terminar um simulado, abra o relatório e compare suas respostas com o gabarito.',
+    exemplo: 'Veja o que marcou numa questão de Matemática e confira a alternativa correta.',
     Icone: PencilLine,
   },
 ];
@@ -63,7 +61,7 @@ export default function Aluno() {
       </a>
       <CabecalhoAbertura />
       <main id="conteudo" tabIndex={-1}>
-        <section className={styles.hero} aria-labelledby="aluno-titulo">
+        <section id="inicio-aluno" className={styles.hero} aria-labelledby="aluno-titulo">
           <svg
             className={styles.heroWaves}
             viewBox="0 0 1440 900"
@@ -93,8 +91,8 @@ export default function Aluno() {
                 <Link href="/cadastro" className={styles.primary}>
                   Começar minha jornada <ArrowUpRight size={21} />
                 </Link>
-                <a href="#como" className={styles.textLink}>
-                  Explorar primeiro <ArrowDown size={16} />
+                <a href="#aluno-tab-0" className={styles.textLink}>
+                  Testar uma questão <ArrowDown size={16} />
                 </a>
               </div>
             </div>
@@ -105,16 +103,7 @@ export default function Aluno() {
                 <br />
                 de possibilidades aqui.
               </span>
-              <PalcoAluno fallback={<FallbackAluno />} className={styles.scene} />
-              <div className={styles.visualLabel}>
-                <span className={styles.labelIcon}>
-                  <Sparkles size={22} />
-                </span>
-                <div>
-                  <strong>Seu ponto de partida.</strong>
-                  <span>O resto, a gente constrói estudando.</span>
-                </div>
-              </div>
+              <CadernoAluno />
               <span className={styles.heroStar} aria-hidden="true">
                 ✳
               </span>
@@ -141,29 +130,34 @@ export default function Aluno() {
             <p data-reveal>
               Da primeira dúvida à próxima descoberta, o Nota A ajuda você a organizar o estudo.
             </p>
-            <svg className={styles.doodle} viewBox="0 0 300 130" aria-hidden="true">
+          </div>
+          <div className={styles.journeyTimeline}>
+            <svg
+              className={styles.journeyTrace}
+              viewBox="0 0 34 400"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
               <path
-                data-draw
-                d="M10 54C70 4 235 30 201 84C177 123 96 113 116 75C145 21 236 42 282 72M262 47Q276 63 282 72Q264 76 252 90"
+                data-draw-once
+                pathLength={1}
+                d="M31 6C10 10 9 46 14 79S23 136 13 166C5 189 4 217 22 216C34 215 29 194 17 199C7 203 10 230 15 250S18 306 11 329C2 355 10 385 30 392M24 385L30 392L22 396"
               />
             </svg>
+            <ol className={styles.journeySteps}>
+              {JORNADA.map(({ numero, nome, descricao, exemplo, Icone }) => (
+                <li key={numero} data-reveal>
+                  <div className={styles.stepTop} aria-hidden="true">
+                    <span>{numero}</span>
+                    <Icone size={28} strokeWidth={1.5} />
+                  </div>
+                  <h3>{nome}</h3>
+                  <p>{descricao}</p>
+                  <p className={styles.stepExample}>{exemplo}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className={styles.journeySteps}>
-            {JORNADA.map(({ numero, nome, descricao, detalhe, Icone }) => (
-              <li key={numero} data-reveal>
-                <div className={styles.stepTop}>
-                  <span>{numero}</span>
-                  <Icone size={28} strokeWidth={1.5} />
-                </div>
-                <h3>{nome}</h3>
-                <p>{descricao}</p>
-                <span className={styles.stepDetail}>
-                  {detalhe}
-                  <MoveUpRight size={17} />
-                </span>
-              </li>
-            ))}
-          </ol>
         </section>
         <section id="ferramentas" className={styles.tools} aria-labelledby="ferramentas-titulo">
           <div className={styles.sectionHeading}>
@@ -197,10 +191,6 @@ export default function Aluno() {
             <p data-reveal>
               Veja os resultados das atividades e identifique assuntos para retomar. Use o
               acompanhamento para decidir o que estudar depois.
-            </p>
-            <p className={styles.disclaimer} data-reveal>
-              A estimativa de desempenho é experimental, ainda não calibrada e não substitui o
-              resultado oficial do ENEM.
             </p>
             <Link href="/cadastro" className={styles.lightLink}>
               Conhecer meu ambiente <ArrowUpRight size={19} />
@@ -252,7 +242,8 @@ export default function Aluno() {
               ))}
             </ul>
             <p className={styles.chartNote}>
-              Ilustração demonstrativa. Estes dados não pertencem a um aluno.
+              A estimativa do Nota A é experimental, ainda não calibrada e não substitui a nota
+              oficial do ENEM.
             </p>
           </div>
         </section>
@@ -292,7 +283,7 @@ export default function Aluno() {
             ))}
           </div>
         </section>
-        <section className={styles.faq} aria-labelledby="aluno-duvidas">
+        <section id="duvidas" className={styles.faq} aria-labelledby="aluno-duvidas">
           <div>
             <p className={styles.eyebrow}>ANTES DO PRIMEIRO PASSO</p>
             <h2 id="aluno-duvidas">
@@ -304,16 +295,16 @@ export default function Aluno() {
           <div>
             {[
               {
-                p: 'Preciso saber por onde começar?',
-                r: 'Não. Você pode conhecer as questões, os simulados e as trilhas para escolher um ponto de partida. A ideia é usar suas tentativas para orientar as próximas revisões.',
+                p: 'Posso testar sem criar conta?',
+                r: 'Sim. Você pode explorar a demonstração desta página sem cadastro. Para usar o ambiente do aluno e guardar suas atividades, crie uma conta ou entre.',
               },
               {
-                p: 'A estimativa é minha nota oficial do ENEM?',
-                r: 'Não. A estimativa da plataforma é experimental e ainda não calibrada. Ela serve como referência de estudo e não garante nota, aprovação ou resultado oficial.',
+                p: 'O que posso estudar para o ENEM?',
+                r: 'Você pode praticar com o quiz por área, fazer simulados e treinar redação. As trilhas sugerem uma sequência de estudo para orientar suas revisões.',
               },
               {
-                p: 'O que eu experimentei aqui já fica salvo?',
-                r: 'Não. A atividade nesta página é apenas uma demonstração local. Para usar as ferramentas do ambiente do aluno e registrar atividades, crie sua conta ou entre com seu acesso.',
+                p: 'Como acompanho meu progresso?',
+                r: 'No ambiente do aluno, consulte o desempenho por área e os relatórios dos simulados. Eles ajudam a identificar o que vale revisar.',
               },
             ].map(({ p, r }) => (
               <details key={p}>
@@ -352,25 +343,38 @@ export default function Aluno() {
         </section>
       </main>
       <footer className={styles.footer}>
-        <Link href="/" className={styles.logo}>
-          <NotaASimbolo />
-          <span>Nota A</span>
-        </Link>
-        <p>
-          Tecnologia para aprender, ensinar
-          <br />e acompanhar a educação.
-        </p>
-        <nav aria-label="Rodapé Aluno">
-          <Link href="/">
-            Página inicial <ArrowUpRight size={14} />
-          </Link>
-          <Link href="/professores">Professor</Link>
-          <Link href="/escola">Escola</Link>
-          <Link href="/faculdade">Faculdade · em desenvolvimento</Link>
-          <Link href="/privacidade">Privacidade</Link>
-          <Link href="/termos">Termos de uso</Link>
-        </nav>
-        <span>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</span>
+        <div className={styles.footerMain}>
+          <div className={styles.footerBrand}>
+            <Link href="/" className={styles.logo} aria-label="Nota A, página inicial">
+              <NotaASimbolo />
+              <span>Nota A</span>
+            </Link>
+            <p>Questões, trilhas e redação para estudar para o ENEM no seu ritmo.</p>
+          </div>
+          <nav className={styles.footerGroup} aria-labelledby="aluno-footer-pagina">
+            <h2 id="aluno-footer-pagina">Nesta página</h2>
+            <a href="#como">Jornada de estudo</a>
+            <a href="#ferramentas">Demonstração</a>
+            <a href="#nota">Acompanhamento</a>
+            <a href="#duvidas">Perguntas frequentes</a>
+          </nav>
+          <nav className={styles.footerGroup} aria-labelledby="aluno-footer-ambientes">
+            <h2 id="aluno-footer-ambientes">Outros ambientes</h2>
+            <Link href="/professores">Professor</Link>
+            <Link href="/escola">Escola</Link>
+            <Link href="/faculdade">Faculdade</Link>
+          </nav>
+        </div>
+        <div className={styles.footerBottom}>
+          <p>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</p>
+          <nav aria-label="Informações legais">
+            <Link href="/privacidade">Privacidade</Link>
+            <Link href="/termos">Termos de uso</Link>
+          </nav>
+          <a className={styles.footerTopLink} href="#inicio-aluno">
+            Voltar ao topo <ArrowUp size={16} aria-hidden="true" />
+          </a>
+        </div>
       </footer>
     </ExperienciaAluno>
   );

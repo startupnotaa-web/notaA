@@ -236,18 +236,15 @@
   position: absolute;
   inset: 0 -8% 0 -14%;
   height: 100%;
-}
-.fallbackScene {
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
   perspective: 1000px;
 }
-.fallbackBook {
+.notebook {
   width: 55%;
   max-width: 350px;
   aspect-ratio: 3.1 / 4.25;
+  container-type: inline-size;
   transform: rotate(-12deg) rotateY(-16deg);
   border-radius: 12px;
   background: var(--paper);
@@ -256,7 +253,7 @@
     12px 12px 0 var(--home-navy),
     18px 24px 28px color-mix(in srgb, var(--home-navy) 17%, transparent);
 }
-.fallbackCover {
+.notebookCover {
   position: absolute;
   inset: 0;
   padding: 12% 9%;
@@ -268,66 +265,40 @@
     radial-gradient(ellipse at 130% 130%, var(--brand-violet) 0 40%, transparent 40.3%),
     radial-gradient(ellipse at 135% 135%, var(--primary) 0 55%, var(--home-navy) 55.3%);
 }
-.fallbackCover > span {
+.notebookCover > span {
   display: flex;
   gap: 8px;
   align-items: center;
   font-size: clamp(10px, 1.4vw, 18px);
   font-weight: 700;
 }
-.fallbackCover svg {
+.notebookCover svg {
   width: 25px;
   height: 20px;
 }
-.fallbackCover strong {
+.notebookCover strong {
   display: block;
-  font: 700 clamp(22px, 2.6vw, 37px)/1.12 var(--font-display);
+  font: 700 clamp(16px, 11cqi, 38px)/1.12 var(--font-display);
   letter-spacing: -0.04em;
-  margin-top: 23%;
+  margin-top: 18%;
 }
-.fallbackCover small {
+.notebookCover small {
   display: block;
   font-size: clamp(5px, 0.6vw, 8px);
   margin-top: 18px;
   letter-spacing: 0.08em;
   color: var(--home-lavender);
 }
-.fallbackCover > div {
+.notebookCover > div {
   margin-top: 25px;
   color: var(--home-lavender);
   letter-spacing: 0.1em;
   font-size: 14px;
 }
-.fallbackCover > p {
+.notebookCover > p {
   position: absolute;
   bottom: 10%;
   font-size: 7px;
-}
-.fallbackPen {
-  position: absolute;
-  right: 8%;
-  top: 30%;
-  width: 12px;
-  height: 44%;
-  background: linear-gradient(
-    90deg,
-    var(--primary-hover),
-    var(--home-lavender) 45%,
-    var(--brand-violet) 65%,
-    var(--home-navy)
-  );
-  border-radius: 7px 7px 3px 3px;
-  transform: rotate(19deg);
-  box-shadow: 4px 4px 6px color-mix(in srgb, var(--home-navy) 16%, transparent);
-}
-.fallbackPen::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 2px;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 20px solid var(--home-navy);
 }
 .handwritten,
 .ctaNote {
@@ -349,37 +320,6 @@
   border-radius: 50%;
   transform: rotate(-31deg);
   pointer-events: none;
-}
-.visualLabel {
-  position: absolute;
-  bottom: 50px;
-  left: 15%;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 22px;
-  background: var(--surface);
-  color: var(--home-navy);
-  border-radius: 16px;
-  box-shadow: 8px 10px 0 color-mix(in srgb, var(--home-navy) 16%, transparent);
-  transform: rotate(-5deg);
-}
-.visualLabel strong {
-  display: block;
-  font-size: 17px;
-}
-.visualLabel div > span {
-  font-size: 12px;
-}
-.labelIcon {
-  display: grid;
-  place-items: center;
-  background: var(--violet-tint);
-  border-radius: 12px;
-  width: 44px;
-  height: 44px;
-  color: var(--primary);
 }
 .heroStar {
   position: absolute;
@@ -439,15 +379,23 @@
   color: var(--ink-muted);
   font-size: 18px;
 }
-.doodle {
-  width: 235px;
-  height: 120px;
-  margin-top: 25px;
+.journeyTimeline {
+  position: relative;
+  --trace-gutter: clamp(24px, 3vw, 42px);
+  padding-inline-start: var(--trace-gutter);
+}
+.journeyTrace {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: var(--trace-gutter);
+  height: calc(100% - 90px);
   fill: none;
-  stroke: var(--brand-blue);
-  stroke-width: 4;
+  stroke: var(--primary);
+  stroke-width: 2.5px;
   stroke-linecap: round;
   stroke-linejoin: round;
+  pointer-events: none;
 }
 .journeySteps {
   margin: 0;
@@ -492,15 +440,13 @@
   line-height: 1.7;
   opacity: 0.86;
 }
-.stepDetail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 27px;
-  padding-top: 17px;
+.journeySteps .stepExample {
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
 }
 .tools {
   padding-bottom: 130px;
@@ -528,6 +474,9 @@
   display: grid;
   grid-template-columns: 31% 1fr;
   box-shadow: 0 15px 40px color-mix(in srgb, var(--home-navy) 4%, transparent);
+}
+.labSidebar [role='tab'] {
+  scroll-margin-top: 110px;
 }
 .labSidebar {
   position: relative;
@@ -798,12 +747,6 @@
   font-size: 17px;
   line-height: 1.7;
 }
-.progressCopy .disclaimer {
-  margin-top: 24px;
-  padding-left: 17px;
-  border-left: 2px solid var(--brand-blue);
-  font-size: 12px !important;
-}
 .lightLink {
   display: inline-flex;
   align-items: center;
@@ -904,9 +847,11 @@
   border-radius: 20px;
 }
 .progressCard .chartNote {
-  margin-top: 24px;
-  font-size: 10px;
-  line-height: 1.5;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
 }
 .rhythm {
   padding-block: 125px;
@@ -1025,32 +970,86 @@
   transform: rotate(-8deg);
 }
 .footer {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr 1.4fr auto;
-  align-items: start;
-  gap: 25px;
-  padding: 50px 5.5%;
+  margin-top: clamp(28px, 4vw, 48px);
+  background: var(--paper);
+  color: var(--home-navy);
 }
-.footer > p {
-  font-size: 12px;
+.footerMain,
+.footerBottom {
+  width: min(1420px, 89%);
+  margin-inline: auto;
+}
+.footerMain {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px;
+  padding-block: 32px 30px;
+  border-top: 1px solid var(--line);
+}
+.footerMain::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--brand-blue);
+}
+.footerBrand .logo {
+  font-size: clamp(23px, 2vw, 28px);
+}
+.footerBrand p {
+  max-width: 245px;
+  margin-top: 12px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--ink-muted);
 }
-.footer nav {
+.footerGroup {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  justify-items: start;
+  gap: 12px;
 }
-.footer nav a {
+.footer .footerGroup h2 {
+  margin-bottom: 2px;
+  font: 700 16px/1.3 var(--font-text);
+  letter-spacing: 0;
+}
+.footerGroup a {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.footerBottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.footerBottom a {
+  color: inherit;
+}
+.footer a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footerTopLink {
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--home-navy);
-  font-size: 12px;
-}
-.footer > span {
-  font-size: 10px;
-  color: var(--ink-muted);
+  font-weight: 700;
 }
 @keyframes panel-in {
   from {
@@ -1118,16 +1117,6 @@
     right: -6%;
     font-size: 18px;
   }
-  .visualLabel {
-    left: 0;
-    padding: 14px;
-  }
-  .visualLabel div > span {
-    font-size: 10px;
-  }
-  .visualLabel strong {
-    font-size: 14px;
-  }
   .journey {
     gap: 7%;
   }
@@ -1182,9 +1171,6 @@
     right: 3%;
     font-size: 17px;
   }
-  .footer {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 700px) {
   .header {
@@ -1215,18 +1201,31 @@
     font-size: 12px;
   }
   .hero {
-    padding: 122px 6% 24px;
+    padding: 110px 6% 24px;
   }
   .heroGrid {
     display: block;
   }
   .hero h1 {
     font-size: clamp(50px, 15.1vw, 96px);
-    margin-block: 26px;
+    margin-block: 20px;
   }
   .heroDescription {
     font-size: 17px;
     max-width: 340px;
+  }
+  .heroActions {
+    gap: 10px 14px;
+    margin-top: 22px;
+  }
+  .heroActions .primary {
+    padding: 14px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .heroActions .textLink {
+    gap: 6px;
+    font-size: 13px;
   }
   .hero .eyebrow {
     font-size: 8px;
@@ -1236,25 +1235,25 @@
     font-size: 11px;
   }
   .heroVisual {
-    height: 450px;
-    margin-top: 20px;
+    height: clamp(365px, 104vw, 450px);
+    margin-top: 12px;
   }
   .scene {
-    inset: 0 -5%;
+    inset: 14px -5% 0;
+    height: auto;
+  }
+  .notebook {
+    max-width: 270px;
   }
   .handwritten {
     right: 0;
-    top: 13px;
-    font-size: 19px;
+    top: 6px;
+    font-size: 17px;
   }
   .heroStar {
     top: 15%;
     left: 3%;
     font-size: 58px;
-  }
-  .visualLabel {
-    bottom: 20px;
-    left: 12%;
   }
   .heroBottom {
     margin-top: 15px;
@@ -1282,10 +1281,8 @@
   .journeyIntro > p:last-of-type {
     font-size: 16px;
   }
-  .doodle {
-    height: 75px;
-    width: 190px;
-    margin-top: 16px;
+  .journeyTimeline {
+    --trace-gutter: 19px;
   }
   .journeySteps {
     gap: 20px;
@@ -1434,22 +1431,19 @@
   .ctaNote {
     display: none;
   }
-  .footer {
-    padding: 35px 6%;
-    gap: 25px 20px;
+  .footerMain {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+    padding-bottom: 26px;
   }
-  .footer nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    gap: 14px;
-  }
-  .footer > span {
+  .footerBrand {
     grid-column: 1 / -1;
   }
-  .footer > p {
-    font-size: 10px;
+  .footerTopLink {
+    margin-inline-start: 0;
   }
-  .page section[id] {
+  .page section[id],
+  .labSidebar [role='tab'] {
     scroll-margin-top: 95px;
   }
 }

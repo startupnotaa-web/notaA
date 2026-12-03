@@ -36,6 +36,10 @@ export function HeroProfessor() {
     setInteracted(true);
     setFoco(index);
   };
+  const selectResponse = (index: number) => {
+    observe(index);
+    setEtapa(index);
+  };
   const leave = () => {
     cancelAnimationFrame(pointerFrame.current);
     nearest.current = null;
@@ -168,7 +172,6 @@ export function HeroProfessor() {
               Explorar primeiro <ArrowDown size={16} />
             </a>
           </div>
-          <p className={styles.footnote}>A ferramenta organiza. Você transforma.</p>
         </div>
         <div
           className={styles.visual}
@@ -187,7 +190,7 @@ export function HeroProfessor() {
           <svg
             className={styles.activity}
             viewBox="0 0 580 620"
-            role="img"
+            role="group"
             aria-labelledby="atividade-professor-titulo"
             onPointerMove={proximity}
             onPointerLeave={leave}
@@ -250,9 +253,6 @@ export function HeroProfessor() {
               {[164, 232, 300, 368, 436].map((y) => (
                 <circle key={y} cx="137" cy={y} r="5" fill="var(--enem-yellow)" />
               ))}
-              <text x="183" y="151" className={styles.paperKicker}>
-                UM NOVO JEITO DE OLHAR
-              </text>
               <text x="181" y="193" className={styles.paperTitle}>
                 Toda resposta
               </text>
@@ -272,9 +272,17 @@ export function HeroProfessor() {
                   className={`${styles.responseRow} ${ready && ativo === i ? styles.responseActive : ''}`}
                   data-response-row
                   data-prof-sheet-line
-                  onClick={() => {
-                    observe(i);
-                    setEtapa(i);
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Observar resposta ${i + 1}`}
+                  aria-pressed={ativo === i}
+                  onFocus={() => observe(i)}
+                  onClick={() => selectResponse(i)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      selectResponse(i);
+                    }
                   }}
                 >
                   <rect
@@ -382,9 +390,6 @@ export function HeroProfessor() {
                 fill="none"
                 strokeLinecap="round"
               />
-              <text x="183" y="504" className={styles.paperNote}>
-                Sua leitura faz a diferença.
-              </text>
             </g>
             <g className={styles.pencil} transform="translate(478 240) rotate(25)">
               <path d="M-10 0H10V154L0 186-10 154Z" fill="var(--home-navy)" />
@@ -415,34 +420,11 @@ export function HeroProfessor() {
           </svg>
           <span className={styles.interactionHint} data-dismissed={interacted} aria-hidden="true">
             <span>Passe pelas respostas</span>
-            <span>Toque nos números para explorar</span>
+            <span>Toque nas respostas</span>
           </span>
-          <div
-            className={styles.observationControls}
-            role="group"
-            aria-label="Explore as observações da atividade ilustrativa"
-          >
-            <span>OLHAR PARA A RESPOSTA</span>
-            {[0, 1, 2].map((index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Observar resposta ${index + 1}`}
-                aria-pressed={ativo === index}
-                onFocus={() => observe(index)}
-                onClick={() => {
-                  observe(index);
-                  setEtapa(index);
-                }}
-              >
-                0{index + 1}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
       <div className={styles.bottom}>
-        <span>PARA ENSINAR DO SEU JEITO.</span>
         <a href="#caminhos">
           Um novo olhar começa aqui <ArrowDown size={17} />
         </a>

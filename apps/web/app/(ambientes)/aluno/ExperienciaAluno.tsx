@@ -12,7 +12,6 @@ interface Engine {
   context: (fn: () => void, scope: Element) => Context;
   from: (target: object, vars: Record<string, unknown>) => unknown;
   fromTo: (target: object, from: Record<string, unknown>, to: Record<string, unknown>) => unknown;
-  to: (target: object, vars: Record<string, unknown>) => unknown;
 }
 type AnimationWindow = Window & { gsap?: Engine; ScrollTrigger?: { refresh: () => void } };
 let ready: Promise<Engine> | undefined;
@@ -82,26 +81,22 @@ export function ExperienciaAluno({ children }: { children: ReactNode }) {
                 scrollTrigger: { trigger: element, start: 'top 93%', once: true },
               });
             });
-            root.querySelectorAll<SVGPathElement>('[data-draw]').forEach((path) => {
-              const length = path.getTotalLength();
+            root.querySelectorAll<SVGPathElement>('[data-draw], [data-draw-once]').forEach((path) => {
+              const drawOnce = path.hasAttribute('data-draw-once');
+              const length = drawOnce ? 1 : path.getTotalLength();
               gsap.fromTo(
                 path,
                 { strokeDasharray: length, strokeDashoffset: length },
                 {
                   strokeDashoffset: 0,
-                  ease: 'none',
-                  scrollTrigger: { trigger: path, start: 'top 88%', end: 'top 35%', scrub: 1 },
+                  ease: drawOnce ? 'power2.out' : 'none',
+                  duration: drawOnce ? 1.1 : undefined,
+                  scrollTrigger: drawOnce
+                    ? { trigger: path.ownerSVGElement, start: 'top 84%', once: true }
+                    : { trigger: path, start: 'top 88%', end: 'top 35%', scrub: 1 },
                 },
               );
             });
-            const stage = root.querySelector('[data-aluno-stage]');
-            if (stage)
-              gsap.to(stage, {
-                y: -46,
-                rotation: -3,
-                ease: 'none',
-                scrollTrigger: { trigger: stage, start: 'top 15%', end: 'bottom top', scrub: 1.2 },
-              });
           }, root);
           (window as AnimationWindow).ScrollTrigger?.refresh();
         })
@@ -184,6 +179,7 @@ export function LaboratorioAluno() {
               aria-controls="aluno-panel"
               aria-selected={tab === index}
               tabIndex={tab === index ? 0 : -1}
+              onFocus={() => setTab(index)}
               onKeyDown={(event) => keyboard(event, index)}
               onClick={() => setTab(index)}
             >

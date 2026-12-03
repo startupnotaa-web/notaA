@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 155px 5.5% 27px;
+  padding: 110px 5.5% 23px;
   background: var(--enem-yellow);
   color: var(--home-navy);
   border-radius: 0 0 clamp(36px, 6vw, 90px) clamp(36px, 6vw, 90px);
@@ -25,10 +25,10 @@
   max-width: 1600px;
   margin: auto;
   display: grid;
-  grid-template-columns: 1.03fr 1fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
   align-items: center;
-  gap: 1%;
-  min-height: 630px;
+  gap: clamp(16px, 2vw, 34px);
+  min-height: 600px;
 }
 .copy {
   position: relative;
@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   font-weight: 700;
 }
@@ -49,25 +49,21 @@
   background: currentColor;
 }
 .hero h1 {
-  margin: 25px 0 28px !important;
-  font: 700 clamp(70px, 7.5vw, 132px)/1 var(--prof-title);
+  margin: 22px 0 23px !important;
+  font: 700 clamp(70px, 7.5vw, 132px)/0.92 var(--prof-title);
   letter-spacing: -0.04em;
 }
 .mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
 }
 .mask > span {
   display: inline-block;
 }
 .mask:first-child {
-  font-size: 0.74em;
-  margin-bottom: 0.13em;
-}
-.mask:nth-child(2) {
-  padding-left: 0.4em;
+  font-size: 0.8em;
 }
 .hero h1 em {
   font-style: normal;
@@ -87,7 +83,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 22px;
-  margin-top: 27px;
+  margin-top: 22px;
 }
 .primary,
 .secondary {
@@ -115,17 +111,16 @@
   border-bottom: 1px solid var(--home-navy);
   gap: 14px;
 }
-.footnote {
-  margin-top: 24px !important;
-  font-size: 12px;
-}
 .visual {
   position: relative;
   min-width: 0;
+  width: 100%;
+  max-width: min(43vw, 740px);
 }
 .activity {
   display: block;
   width: 100%;
+  margin-bottom: -14px;
   overflow: visible;
   user-select: none;
 }
@@ -145,11 +140,6 @@
   transform: rotate(-8deg);
   transform-origin: 50% 50%;
 }
-.paperKicker {
-  fill: var(--home-navy);
-  font: 8px var(--font-text);
-  letter-spacing: 1px;
-}
 .paperTitle {
   fill: var(--home-navy);
   font: 700 29px var(--prof-title);
@@ -163,31 +153,20 @@
   fill: var(--home-navy);
   font: 12px var(--font-text);
 }
-.paperNote {
-  fill: var(--home-navy);
-  font:
-    italic 12px Georgia,
-    serif;
-}
 .bottom {
   max-width: 1600px;
-  margin: 30px auto 0;
+  margin: 24px auto 0;
   border-top: 1px solid color-mix(in srgb, var(--home-navy) 24%, transparent);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 20px;
-  gap: 20px;
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.05em;
+  justify-content: flex-end;
+  padding-top: 16px;
 }
 .bottom a {
   display: flex;
   align-items: center;
   gap: 18px;
-  font: 12px var(--font-text);
+  font: 14px var(--font-text);
 }
 .hero a:focus-visible {
   outline: 3px solid var(--home-navy);
@@ -209,14 +188,14 @@
 }
 @media (max-width: 700px) {
   .hero {
-    padding: 130px 6% 25px;
+    padding: 106px 6% 21px;
   }
   .composition {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 24px;
   }
   .hero h1 {
-    font-size: clamp(64px, 13vw, 94px);
+    font-size: clamp(48px, 16vw, 91px);
   }
   .description {
     max-width: 390px;
@@ -224,19 +203,12 @@
   }
   .visual {
     max-width: 500px;
-    width: 100%;
-    margin: 15px auto 0;
+    margin-inline: auto;
   }
   .handwritten {
     font-size: 22px;
   }
-  .bottom > span {
-    max-width: 110px;
-    line-height: 1.7;
-    font-size: 8px;
-  }
   .bottom a {
-    font-size: 10px;
     gap: 10px;
   }
   .primary,
@@ -280,38 +252,6 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.observationControls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 5px;
-}
-.observationControls > span {
-  font:
-    7px ui-monospace,
-    monospace;
-  letter-spacing: 0.07em;
-  margin-right: 10px;
-}
-.observationControls button {
-  width: 31px;
-  height: 31px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--home-navy) 30%, transparent);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--home-navy);
-  cursor: pointer;
-  font-size: 9px;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.observationControls button[aria-pressed='true'] {
-  background: var(--home-navy);
-  color: var(--on-primary);
-}
 @keyframes observeInk {
   from {
     stroke-dashoffset: 1;
@@ -322,8 +262,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .responseRow,
-  .rowHighlight,
-  .observationControls button {
+  .rowHighlight {
     transition: none;
   }
   .responseActive .observationInk {
@@ -409,7 +348,7 @@
 .interactionHint {
   display: block;
   text-align: center;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--home-navy);
   margin: -4px 0 10px;
@@ -426,9 +365,11 @@
 .interactionHint > span:last-child {
   display: none;
 }
-.observationControls button:focus-visible {
-  outline: 2px solid var(--home-navy);
-  outline-offset: 4px;
+.responseRow:focus-visible .rowHighlight {
+  opacity: 1;
+  fill-opacity: 0.3;
+  stroke: var(--home-navy);
+  stroke-width: 2px;
 }
 @keyframes settleMark {
   0% {
@@ -471,10 +412,6 @@
   }
   .interactionHint > span:last-child {
     display: inline;
-  }
-  .observationControls button {
-    width: 44px;
-    height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

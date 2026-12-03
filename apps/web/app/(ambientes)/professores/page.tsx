@@ -44,16 +44,12 @@ export default function Professores() {
       <main id="conteudo" tabIndex={-1}>
         <HeroProfessor />
         <section className={styles.reading} aria-labelledby="professor-ideia">
-          <p>O QUE NOS MOVE</p>
           <h2 id="professor-ideia" data-prof-reading>
             <span>Uma</span> <span>turma</span> <span>não</span> <span>é</span> <span>um</span>{' '}
             <span>número.</span> <span>É</span> <span>um</span> <span>mundo</span> <span>de</span>{' '}
             <span>possibilidades.</span>
           </h2>
-          <div>
-            <span>01 — UM NOVO JEITO DE ACOMPANHAR</span>
-            <p>Conhecer o conjunto. Perceber os detalhes. Escolher o próximo passo.</p>
-          </div>
+          <p>Conhecer o conjunto. Perceber os detalhes. Escolher o próximo passo.</p>
         </section>
         <section
           id="caminhos"
@@ -61,7 +57,6 @@ export default function Professores() {
           aria-label="Três formas de acompanhar a aprendizagem"
         >
           <div className={styles.journeyHeading}>
-            <span>SEU OLHAR, EM TRÊS TEMPOS</span>
             <h2>
               Do todo
               <br />
@@ -73,7 +68,6 @@ export default function Professores() {
             <div className={styles.journeyTrack}>
               <article className={styles.journeyPanel} data-prof-layer>
                 <div className={styles.journeyCopy} data-prof-reveal>
-                  <span>01 / O CONJUNTO</span>
                   <h2>
                     Antes de tudo,
                     <br />
@@ -83,12 +77,8 @@ export default function Professores() {
                     Reúna os alunos e consulte o panorama das atividades. Um ponto de partida para
                     perceber o que a turma está vivendo.
                   </p>
-                  <span className={styles.scrollPrompt}>
-                    CONTINUE EXPLORANDO <ArrowRight size={17} />
-                  </span>
                 </div>
                 <div className={styles.classArt} data-prof-parallax aria-hidden="true">
-                  <div className={styles.classArtTitle}>PRESENTES NA MESMA HISTÓRIA.</div>
                   <div>
                     {['Ana', 'Bruno', 'Clara', 'Davi', 'Eva', 'Felipe'].map((name, i) => (
                       <span key={name} style={{ '--i': i } as CSSProperties}>
@@ -108,7 +98,6 @@ export default function Professores() {
                 data-prof-layer
               >
                 <div className={styles.journeyCopy} data-prof-reveal>
-                  <span>02 / O DETALHE</span>
                   <h2>
                     De perto,
                     <br />
@@ -118,12 +107,8 @@ export default function Professores() {
                     Consulte o acompanhamento individual: desempenho por área, temas de dificuldade
                     e redações. Os detalhes ajudam a formular novas perguntas.
                   </p>
-                  <span className={styles.scrollPrompt}>
-                    CADA ALUNO IMPORTA <ArrowRight size={17} />
-                  </span>
                 </div>
                 <div className={styles.individualArt} data-prof-parallax aria-hidden="true">
-                  <span>OLHAR INDIVIDUAL</span>
                   <strong>Bruno.</strong>
                   <div>
                     {['Linguagens', 'Humanas', 'Natureza', 'Matemática'].map((name, i) => (
@@ -134,12 +119,11 @@ export default function Professores() {
                     ))}
                   </div>
                   <p>O que merece uma nova explicação?</p>
-                  <small>COMPOSIÇÃO ILUSTRATIVA / DADOS FICTÍCIOS</small>
+                  <small>Dados fictícios.</small>
                 </div>
               </article>
               <article className={`${styles.journeyPanel} ${styles.nextPanel}`} data-prof-layer>
                 <div className={styles.journeyCopy} data-prof-reveal>
-                  <span>03 / O PRÓXIMO PASSO</span>
                   <h2>
                     Outra tentativa.
                     <br />
@@ -172,14 +156,11 @@ export default function Professores() {
         </section>
         <section id="painel" className={styles.demoSection} aria-labelledby="painel-titulo">
           <div className={styles.demoHeading}>
-            <div>
-              <span>OLHE O CAMINHO, NÃO SÓ O RESULTADO</span>
-              <h2 id="painel-titulo" data-prof-reveal>
-                Onde começa
-                <br />
-                <em>a dúvida?</em>
-              </h2>
-            </div>
+            <h2 id="painel-titulo" data-prof-reveal>
+              Onde começa
+              <br />
+              <em>a dúvida?</em>
+            </h2>
             <p>
               Uma resolução, três pontos para investigar. Toque no trecho que chamaria sua atenção
               e veja como ele pode abrir a conversa com o aluno.
@@ -207,7 +188,6 @@ export default function Professores() {
         </section>
         <section id="contextos" className={styles.contexts} aria-labelledby="contextos-titulo">
           <div className={styles.contextHeading}>
-            <span>O SEU JEITO DE ENSINAR</span>
             <h2 id="contextos-titulo" data-prof-reveal>
               Dentro da escola.
               <br />
@@ -216,11 +196,7 @@ export default function Professores() {
           </div>
           <div className={styles.contextGrid}>
             <article data-prof-reveal>
-              <span>PROFESSOR INDEPENDENTE</span>
-              <h3>
-                Você organiza.
-                <br />A turma acontece.
-              </h3>
+              <h3>Professor independente</h3>
               <p>Para aulas particulares, cursos e grupos de estudo.</p>
               <ul>
                 <li>
@@ -241,12 +217,7 @@ export default function Professores() {
               </Link>
             </article>
             <article data-prof-reveal>
-              <span>PROFESSOR DE UMA INSTITUIÇÃO</span>
-              <h3>
-                Parte da escola.
-                <br />
-                Perto de cada aluno.
-              </h3>
+              <h3>Professor de uma instituição</h3>
               <p>Para quem leciona em uma instituição que usa a Nota A.</p>
               <ul>
                 <li>
@@ -290,7 +261,6 @@ export default function Professores() {
           </div>
         </section>
         <section className={styles.closing}>
-          <span>SEU PRÓXIMO CAPÍTULO COMEÇA COM UMA TURMA.</span>
           <h2 data-prof-reveal>
             Bora ensinar<span aria-hidden="true">?</span>
           </h2>

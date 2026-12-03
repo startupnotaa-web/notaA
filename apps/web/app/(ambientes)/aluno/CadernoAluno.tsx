@@ -1,12 +1,11 @@
-import styles from '../../(ambientes)/aluno/aluno.module.css';
 import { NotaASimbolo } from '@notaa/ui';
+import styles from './aluno.module.css';
 
-/** Matching vector/CSS notebook while WebGL loads, and for reduced motion. */
-export function FallbackAluno() {
+export function CadernoAluno() {
   return (
-    <div className={styles.fallbackScene}>
-      <div className={styles.fallbackBook}>
-        <div className={styles.fallbackCover}>
+    <div className={styles.scene} aria-hidden="true">
+      <div className={styles.notebook}>
+        <div className={styles.notebookCover}>
           <span>
             <NotaASimbolo />
             Nota A
@@ -21,7 +20,6 @@ export function FallbackAluno() {
           <p>QUESTÕES · TRILHAS · REDAÇÃO</p>
         </div>
       </div>
-      <div className={styles.fallbackPen} />
     </div>
   );
 }

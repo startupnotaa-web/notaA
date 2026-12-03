@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import styles from './professor.module.css';
 
 type Context = { revert: () => void };
@@ -395,13 +395,8 @@ export function PainelDemonstrativo() {
 
   return (
     <div className={styles.caseExperience}>
-      <div className={styles.caseTopline}>
-        <span>DESAFIO DE LEITURA <b>01 / 01</b></span>
-        <span>RESOLUÇÃO FICTÍCIA</span>
-      </div>
       <div className={styles.caseGrid}>
         <section className={styles.caseQuestion} aria-labelledby="case-question-title">
-          <span className={styles.caseEyebrow}>MATEMÁTICA · PORCENTAGEM</span>
           <h3 id="case-question-title">Quanto é 30% de 80?</h3>
           <div className={styles.caseEquation} aria-hidden="true">
             <span>30<small>%</small></span>
@@ -410,7 +405,7 @@ export function PainelDemonstrativo() {
             <i>?</i>
           </div>
           <div className={styles.caseQuote}>
-            <span>RESPOSTA DE UMA ALUNA</span>
+            <span>Resposta fictícia de uma aluna</span>
             <blockquote>“30% é 30. Então fiz 80 menos 30 e deu 50.”</blockquote>
           </div>
           <p className={styles.caseQuestionNote}>
@@ -418,10 +413,6 @@ export function PainelDemonstrativo() {
           </p>
         </section>
         <section className={styles.caseInvestigation} aria-labelledby="case-investigation-title">
-          <div className={styles.caseInvestigationHeading}>
-            <span>TOQUE EM UM TRECHO</span>
-            <span>{etapa ? 'LEITURA 01 / 01' : 'ESCOLHA UM PASSO'}</span>
-          </div>
           <h4 id="case-investigation-title">Onde você investigaria primeiro?</h4>
           <div className={styles.caseSteps} role="group" aria-label="Trechos da resolução da aluna">
             {ETAPAS_RESOLUCAO.map((item) => (
@@ -442,11 +433,10 @@ export function PainelDemonstrativo() {
           </div>
           {leitura ? (
             <div className={styles.caseReading} aria-live="polite">
-              <span className={styles.caseReadingLabel}>UM CAMINHO PARA A CONVERSA</span>
               <h5>{leitura.titulo}</h5>
               <p>{leitura.texto}</p>
               <div className={styles.caseQuestionToAsk}>
-                <span>VOCÊ PODERIA PERGUNTAR</span>
+                <span>Sugestão de pergunta</span>
                 <p>{leitura.pergunta}</p>
               </div>
               <p className={styles.caseFollowup}>
@@ -457,10 +447,6 @@ export function PainelDemonstrativo() {
             <p className={styles.caseHint}>Escolha uma etapa para descobrir o que ela pode revelar.</p>
           )}
         </section>
-      </div>
-      <div className={styles.caseFooter}>
-        <BookOpen size={16} aria-hidden="true" />
-        <span>Os dados dão pistas. A decisão pedagógica continua sendo sua.</span>
       </div>
     </div>
   );

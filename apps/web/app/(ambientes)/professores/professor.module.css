@@ -568,19 +568,9 @@
   padding: 85px 7%;
   min-height: 670px;
 }
-.journeyCopy > span:first-child {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-  color: var(--on-primary);
-}
 .page h2 {
   font: 700 clamp(48px, 5.7vw, 83px)/1.04 var(--prof-title);
   letter-spacing: -0.04em;
-}
-.journeyCopy h2 {
-  margin-top: 30px;
 }
 .journeyCopy em {
   font-style: normal;
@@ -593,17 +583,6 @@
   margin-top: 26px;
   color: var(--on-primary);
 }
-.scrollPrompt {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font:
-    8px ui-monospace,
-    monospace;
-  letter-spacing: 0.06em;
-  margin-top: 35px;
-  color: var(--on-primary);
-}
 .classArt {
   transform: rotate(5deg);
   padding: 32px;
@@ -611,19 +590,10 @@
   color: var(--home-navy);
   box-shadow: 12px 14px 0 color-mix(in srgb, var(--home-navy) 55%, transparent);
 }
-.classArtTitle {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.06em;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 20px;
-}
-.classArt > div:nth-child(2) {
+.classArt > div {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px 18px;
-  margin-top: 30px;
 }
 .classArt > div > span {
   display: flex;
@@ -666,9 +636,7 @@
     italic 25px Georgia,
     serif;
 }
-.individualPanel .journeyCopy > span:first-child,
-.individualPanel .journeyCopy > p,
-.individualPanel .scrollPrompt {
+.individualPanel .journeyCopy > p {
   color: var(--ink-muted);
 }
 .individualPanel .journeyCopy em {
@@ -682,11 +650,6 @@
   border: 1px solid var(--line);
   box-shadow: 12px 12px 0 var(--enem-yellow);
 }
-.individualPanel .individualArt > span {
-  display: block;
-  background: var(--enem-yellow);
-  padding: 12px;
-}
 .individualArt {
   position: relative;
   background: var(--surface);
@@ -695,16 +658,9 @@
   transform: rotate(-5deg);
   box-shadow: 12px 12px 0 color-mix(in srgb, var(--home-navy) 30%, transparent);
 }
-.individualArt > span {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.1em;
-}
 .individualArt > strong {
   display: block;
   font: 700 58px var(--prof-title);
-  margin-top: 25px;
 }
 .individualArt > div {
   display: grid;
@@ -730,14 +686,10 @@
 }
 .individualArt > small {
   display: block;
-  font:
-    6px/1.7 ui-monospace,
-    monospace;
-  letter-spacing: 0.05em;
-  margin-top: 18px;
+  font-size: 12px;
+  margin-top: 12px;
   color: var(--ink-muted);
 }
-.nextPanel .journeyCopy > span:first-child,
 .nextPanel .journeyCopy > p {
   color: var(--home-navy);
 }
@@ -792,15 +744,6 @@
   align-items: end;
   margin-bottom: 40px;
 }
-.demoHeading > div > span {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.07em;
-}
-.demoHeading h2 {
-  margin-top: 20px;
-}
 .demoHeading em {
   font-style: normal;
   color: var(--home-navy);
@@ -811,7 +754,7 @@
   color: var(--ink-muted);
 }
 .demoNote {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--ink-muted);
   margin-top: 20px !important;
@@ -904,14 +847,7 @@
   max-width: 1560px;
   margin: auto;
 }
-.contextHeading > span {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-}
 .contextHeading h2 {
-  margin-top: 25px;
   font-size: clamp(40px, 4.6vw, 66px);
 }
 .contextHeading em {
@@ -933,16 +869,9 @@
   background: var(--home-navy);
   color: var(--on-primary);
 }
-.contextGrid article > span {
-  font:
-    8px ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-}
 .contextGrid h3 {
   font: 700 38px/1.1 var(--prof-title);
   letter-spacing: -0.03em;
-  margin-top: 30px;
 }
 .contextGrid article > p {
   font-size: 14px;
@@ -1035,17 +964,8 @@
   padding: 60px 6% 70px;
   background: var(--enem-yellow);
 }
-.closing > span {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.07em;
-  position: relative;
-  z-index: 1;
-}
 .closing h2 {
   font-size: clamp(60px, 10.1vw, 150px);
-  margin-top: 30px;
   position: relative;
   z-index: 1;
   letter-spacing: -0.055em;
@@ -1134,7 +1054,7 @@
     width: 45px;
     font-size: 27px;
   }
-  .classArt > div:nth-child(2) {
+  .classArt > div {
     gap: 20px 13px;
   }
   .individualArt {
@@ -1229,29 +1149,17 @@
     gap: 35px;
     padding: 50px 8%;
   }
-  .journeyCopy > span:first-child {
-    font-size: 8px;
-  }
   .page h2 {
     font-size: clamp(37px, 9.4vw, 56px);
-  }
-  .journeyCopy h2 {
-    margin-top: 22px;
   }
   .journeyCopy > p {
     font-size: 14px;
     margin-top: 20px;
   }
-  .scrollPrompt {
-    display: none;
-  }
   .classArt {
     padding: 24px;
     max-width: 440px;
     margin: 0 8px 10px;
-  }
-  .classArtTitle {
-    font-size: 7px;
   }
   .classArt b {
     width: 48px;
@@ -1273,9 +1181,6 @@
   }
   .individualArt > strong {
     font-size: 50px;
-  }
-  .individualArt > span {
-    font-size: 8px;
   }
   .individualArt > div {
     gap: 13px;
@@ -1305,12 +1210,6 @@
     grid-template-columns: 1fr;
     gap: 25px;
     margin-bottom: 30px;
-  }
-  .demoHeading > div > span {
-    font-size: 8px;
-  }
-  .demoHeading h2 {
-    margin-top: 20px;
   }
   .demoHeading > p {
     font-size: 14px;
@@ -1467,9 +1366,6 @@
   .contexts {
     padding: 60px 6%;
   }
-  .contextHeading > span {
-    font-size: 8px;
-  }
   .contextHeading h2 {
     font-size: 36px;
     margin-top: 22px;
@@ -1483,12 +1379,8 @@
     padding: 28px 25px;
     border-radius: 20px;
   }
-  .contextGrid article > span {
-    font-size: 7px;
-  }
   .contextGrid h3 {
     font-size: 31px;
-    margin-top: 25px;
   }
   .contextGrid article > p {
     font-size: 13px;
@@ -1520,14 +1412,7 @@
   .closing {
     padding: 45px 6% 55px;
   }
-  .closing > span {
-    font-size: 7px;
-    line-height: 1.8;
-    max-width: 230px;
-    display: block;
-  }
   .closing h2 {
-    margin-top: 25px;
     letter-spacing: -0.045em;
   }
   .closing > div:not(.closingDoodle) {
@@ -1586,42 +1471,20 @@
   max-width: 1600px;
   margin: auto;
 }
-.reading > p {
-  font:
-    9px ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
 .reading h2 {
   font: 600 clamp(43px, 5.4vw, 82px)/1.18 var(--font-display);
   letter-spacing: -0.055em;
-  margin-top: 35px;
   max-width: 1200px;
 }
 .reading h2 > span {
   display: inline-block;
 }
-.reading > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 35px;
+.reading > p {
   margin-top: 45px;
   padding-top: 25px;
   border-top: 1px solid var(--line);
-  align-items: start;
-}
-.reading > div > span {
-  font:
-    8px/1.8 ui-monospace,
-    monospace;
-  letter-spacing: 0.07em;
-  color: var(--ink-muted);
-}
-.reading > div > p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
-  max-width: 320px;
   color: var(--ink-muted);
 }
 .journey {
@@ -1633,19 +1496,10 @@
   max-width: 1380px;
   margin: 0 auto 50px;
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 35px;
   align-items: end;
   padding: 30px 2%;
-}
-.journeyHeading > span {
-  font:
-    8px/1.8 ui-monospace,
-    monospace;
-  letter-spacing: 0.08em;
-  align-self: start;
-  padding-top: 10px;
-  color: var(--ink-muted);
 }
 .journeyHeading h2 {
   font-size: clamp(50px, 6vw, 88px);
@@ -1688,11 +1542,6 @@
   background: var(--enem-yellow);
   color: var(--home-navy);
 }
-.journeyPanel .journeyCopy > span:first-child {
-  display: inline-block;
-  padding-bottom: 15px;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-}
 .classArt,
 .individualArt {
   box-shadow: 9px 11px 0 color-mix(in srgb, var(--on-primary) 12%, transparent);
@@ -1702,9 +1551,6 @@
 }
 .individualArt i {
   transform-origin: 0 50%;
-}
-.journeyCopy .scrollPrompt {
-  display: none;
 }
 .dashboardReveal {
   perspective: 1400px;
@@ -1755,11 +1601,7 @@
 }
 @media (max-width: 1100px) {
   .journeyHeading {
-    grid-template-columns: 0.8fr 1.4fr;
     gap: 25px;
-  }
-  .journeyHeading > p {
-    grid-column: 2;
   }
   .journeyPanel {
     min-height: 610px;
@@ -1781,25 +1623,13 @@
   .reading {
     padding: 55px 6%;
   }
-  .reading > p {
-    font-size: 7px;
-  }
   .reading h2 {
     font-size: clamp(31px, 8.2vw, 47px);
     line-height: 1.2;
-    margin-top: 25px;
   }
-  .reading > div {
-    display: block;
+  .reading > p {
     margin-top: 30px;
     padding-top: 20px;
-  }
-  .reading > div > span {
-    font-size: 7px;
-  }
-  .reading > div > p {
-    font-size: 12px;
-    margin-top: 18px;
   }
   .journey {
     padding: 0 5% 45px;
@@ -1809,12 +1639,8 @@
     margin-bottom: 25px;
     padding: 0 2% 10px;
   }
-  .journeyHeading > span {
-    font-size: 7px;
-  }
   .journeyHeading h2 {
     font-size: 48px;
-    margin-top: 22px;
   }
   .journeyHeading > p {
     font-size: 12px;
@@ -1838,23 +1664,17 @@
   .journeyCopy > p {
     font-size: 13px;
   }
-  .journeyCopy > span:first-child {
-    font-size: 7px;
-  }
   .classArt {
     padding: 20px;
     margin: 0 3px 8px;
   }
-  .classArt > div:nth-child(2) {
+  .classArt > div {
     gap: 17px 10px;
   }
   .classArt b {
     width: 42px;
     height: 42px;
     font-size: 24px;
-  }
-  .classArtTitle {
-    font-size: 6px;
   }
   .classArt > div > span {
     font-size: 10px;
@@ -1968,21 +1788,6 @@
   background: var(--home-navy);
   box-shadow: 0 26px 80px color-mix(in srgb, var(--home-navy) 17%, transparent);
 }
-.caseTopline {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding: 16px 24px;
-  border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 18%, transparent);
-  color: var(--on-primary);
-  font: 8px ui-monospace, monospace;
-  letter-spacing: 0.08em;
-}
-.caseTopline b {
-  margin-left: 8px;
-  color: var(--enem-yellow);
-}
 .caseGrid {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -1998,17 +1803,14 @@
   background: var(--enem-yellow);
   color: var(--home-navy);
 }
-.caseEyebrow,
 .caseQuote > span,
-.caseInvestigationHeading,
-.caseReadingLabel,
 .caseQuestionToAsk > span {
-  font: 8px ui-monospace, monospace;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 .caseQuestion h3 {
   max-width: 400px;
-  margin-top: 25px;
   font: 700 clamp(30px, 3.8vw, 49px)/1.02 var(--prof-title);
   letter-spacing: -0.045em;
 }
@@ -2052,7 +1854,6 @@
 }
 .caseQuote > span {
   display: block;
-  color: var(--ink-muted);
 }
 .caseQuote blockquote {
   margin: 13px 0 0;
@@ -2061,7 +1862,7 @@
 }
 .caseQuestionNote {
   margin-top: 28px !important;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 .caseQuestionNote strong {
@@ -2075,27 +1876,9 @@
   padding: clamp(28px, 4.5vw, 56px);
   background: var(--surface);
 }
-.caseInvestigationHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  color: var(--ink-muted);
-}
-.caseInvestigationHeading > span:first-child::before {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--primary);
-  content: '';
-  animation: casePulse 1.8s ease-in-out infinite;
-}
 .caseInvestigation h4 {
   max-width: 450px;
-  margin: 25px 0 18px;
+  margin: 0 0 18px;
   font: 700 clamp(29px, 3.5vw, 43px)/1.05 var(--prof-title);
   letter-spacing: -0.04em;
 }
@@ -2143,7 +1926,7 @@
 }
 .caseStepBody small {
   color: var(--ink-muted);
-  font-size: 9px;
+  font-size: 13px;
 }
 .caseStepBody strong {
   font: 700 19px/1.1 var(--prof-title);
@@ -2155,7 +1938,7 @@
   margin-top: auto !important;
   padding-top: 23px;
   color: var(--ink-muted);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 .caseReading {
@@ -2165,19 +1948,15 @@
   border-top: 1px solid var(--line);
   animation: caseReveal 240ms ease both;
 }
-.caseReadingLabel,
-.caseQuestionToAsk > span {
-  color: var(--ink-muted);
-}
 .caseReading h5 {
-  margin: 8px 0 6px;
+  margin: 0 0 6px;
   font: 700 23px/1.15 var(--prof-title);
   letter-spacing: -0.02em;
 }
 .caseReading > p,
 .caseQuestionToAsk > p,
 .caseFollowup {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
 }
 .caseReading > p {
@@ -2191,30 +1970,10 @@
 .caseQuestionToAsk > span {
   display: block;
   margin-bottom: 5px;
-  font: 8px ui-monospace, monospace;
-  letter-spacing: 0.07em;
 }
 .caseFollowup {
   margin-top: 11px !important;
   color: var(--ink-muted);
-}
-.caseFooter {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 14px 24px;
-  border-top: 1px solid color-mix(in srgb, var(--on-primary) 18%, transparent);
-  color: var(--on-primary);
-  font-size: 10px;
-}
-.caseFooter > svg {
-  color: var(--enem-yellow);
-  flex: 0 0 auto;
-}
-@keyframes casePulse {
-  50% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
-  }
 }
 @keyframes caseReveal {
   from {
@@ -2227,7 +1986,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .caseInvestigationHeading > span:first-child::before,
   .caseSteps button,
   .caseReading {
     transition: none;
@@ -2235,10 +1993,6 @@
   }
 }
 @media (max-width: 700px) {
-  .caseTopline {
-    padding: 13px 16px;
-    font-size: 7px;
-  }
   .caseGrid {
     grid-template-columns: 1fr;
   }
@@ -2248,7 +2002,6 @@
   }
   .caseQuestion h3 {
     max-width: 340px;
-    margin-top: 19px;
     font-size: clamp(32px, 9vw, 46px);
   }
   .caseEquation {
@@ -2272,7 +2025,6 @@
     margin-top: 20px !important;
   }
   .caseInvestigation h4 {
-    margin-top: 19px;
     font-size: clamp(30px, 8vw, 40px);
   }
   .caseSteps button {
@@ -2281,9 +2033,5 @@
   }
   .caseStepBody strong {
     font-size: 18px;
-  }
-  .caseFooter {
-    padding: 13px 16px;
-    font-size: 9px;
   }
 }
