@@ -22,7 +22,6 @@ export const metadata = metadadosDaPagina({
   descricao:
     'Prepare-se para o ENEM com questões, simulados, trilhas de estudo e apoio à redação. Conheça o ambiente do aluno no Nota A.',
   caminho: '/aluno',
-  imagem: 'aluno',
 });
 
 const JORNADA = [

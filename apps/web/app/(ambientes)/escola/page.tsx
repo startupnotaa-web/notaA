@@ -22,7 +22,6 @@ export const metadata = metadadosDaPagina({
   descricao:
     'Organize turmas, regras de avaliação, importações e boletins no ambiente da instituição. Explore a proposta do Nota A para a gestão escolar.',
   caminho: '/escola',
-  imagem: 'escola',
 });
 const FAQ = [
   [

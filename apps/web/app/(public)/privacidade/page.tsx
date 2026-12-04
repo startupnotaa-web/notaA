@@ -12,7 +12,6 @@ export const metadata = metadadosDaPagina({
   titulo: 'Política de privacidade do Nota A',
   descricao: 'Como o Nota A trata os dados enviados nos formulários de contato, demonstração e lista de espera.',
   caminho: '/privacidade',
-  imagem: 'home',
   semIndexacao: !completa,
 });
 

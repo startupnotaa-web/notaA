@@ -25,7 +25,6 @@ export const metadata = metadadosDaPagina({
   descricao:
     'O Nota A reúne o aluno que se prepara para o ENEM, o professor, a escola e, em breve, a faculdade. Um ambiente para cada papel, todos com a mesma base.',
   caminho: '/',
-  imagem: 'home',
 });
 
 const AMBIENTES = [

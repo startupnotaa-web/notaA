@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { corDoToken } from '@notaa/ui';
 import { AuthProvider } from '../lib/auth/auth-context';
 import { ContextoDeAcessoProvider } from '../lib/acesso/contexto-de-acesso-provider';
-import { URL_DO_SITE } from '../lib/publico/site';
+import { IMAGEM_DE_COMPARTILHAMENTO, URL_DO_SITE } from '../lib/publico/site';
 import { ErrorSuppressor } from './components/feedback/ErrorSuppressor';
 import './globals.css';
 import './lenis.css';
@@ -25,6 +25,8 @@ const atkinson = Atkinson_Hyperlegible_Next({
 export const metadata: Metadata = {
   // Base dos caminhos relativos de canonical e Open Graph das páginas públicas.
   metadataBase: new URL(URL_DO_SITE),
+  openGraph: { images: [IMAGEM_DE_COMPARTILHAMENTO] },
+  twitter: { card: 'summary_large_image', images: [IMAGEM_DE_COMPARTILHAMENTO] },
   title: 'Nota A — Aprenda jogando. Evolua estudando.',
   description:
     'Plataforma gamificada de preparação para o ENEM com IA adaptativa e personalização inclusiva.',

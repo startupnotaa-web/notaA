@@ -12,7 +12,6 @@ export const metadata = metadadosDaPagina({
   descricao:
     'Conheça a proposta da Nota A para o ensino superior. Módulo ENADE em desenvolvimento, sem data de lançamento.',
   caminho: '/faculdade',
-  imagem: 'faculdade',
 });
 const CAMINHOS = [
   {

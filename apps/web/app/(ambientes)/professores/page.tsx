@@ -13,7 +13,6 @@ export const metadata = metadadosDaPagina({
   descricao:
     'Um espaço para organizar turmas e acompanhar cada aluno. Explore o ambiente do professor da Nota A e uma demonstração com dados fictícios.',
   caminho: '/professores',
-  imagem: 'professores',
 });
 const FAQ = [
   [

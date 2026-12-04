@@ -11,7 +11,6 @@ export const metadata = metadadosDaPagina({
   titulo: 'Termos de uso do Nota A',
   descricao: 'Termos de uso do Nota A.',
   caminho: '/termos',
-  imagem: 'home',
   semIndexacao: !completa,
 });
 
