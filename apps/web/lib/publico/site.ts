@@ -22,7 +22,7 @@ export function metadadosDaPagina({ titulo, descricao, caminho, imagem, semIndex
   const emProducao = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === 'production' : process.env.NODE_ENV === 'production';
   const imagemSocial =
     imagem === 'home'
-      ? { url: '/og/home.png', width: 1661, height: 947, alt: 'Logotipo do Nota A' }
+      ? { url: '/og/nota-a.jpg', width: 1200, height: 684, alt: 'Logotipo do Nota A' }
       : { url: `/og/${imagem}.png`, width: 1200, height: 630, alt: titulo };
   return {
     title: titulo,
