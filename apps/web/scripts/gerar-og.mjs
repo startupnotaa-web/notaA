@@ -1,5 +1,5 @@
 // Gera as imagens de compartilhamento (Open Graph, 1200×630) dos ambientes em public/og.
-// A arte oficial da home (public/og/home.png) é mantida separadamente.
+// A imagem de compartilhamento da home (public/og/nota-a.jpg) é mantida separadamente.
 //
 //   pnpm --filter @notaa/web og
 //
