@@ -384,7 +384,10 @@ export default function Home() {
               <Link href="/" className={`${styles.footerSignatureLogo} ${FOCO}`} aria-label="Nota A, página inicial">
                 <NotaASimbolo className="h-auto w-8" /> Nota A
               </Link>
-              <p>Tecnologia para aprender, ensinar e acompanhar a educação.</p>
+              <p>
+                Desenvolvido no Programa Startup Lab, promovido pelo Núcleo de Empreendedorismo e Inovação (NEI) do
+                Uniaene.
+              </p>
             </div>
             <nav aria-label="Rodapé" className={styles.footerNav}>
               <a href="#sobre" className={FOCO}>
