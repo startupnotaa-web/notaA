@@ -1,4 +1,5 @@
-// Gera as imagens de compartilhamento (Open Graph, 1200×630) das páginas públicas em public/og.
+// Gera as imagens de compartilhamento (Open Graph, 1200×630) dos ambientes em public/og.
+// A arte oficial da home (public/og/home.png) é mantida separadamente.
 //
 //   pnpm --filter @notaa/web og
 //
@@ -18,11 +19,9 @@ const saida = join(aqui, '../public/og');
 const tokens = JSON.parse(readFileSync(join(ui, 'tokens/tokens.json'), 'utf8'));
 const simbolo = readFileSync(join(ui, 'assets/nota-a-simbolo.svg'));
 
-const sistema = (nome) => tokens.color.tokens.find((t) => t.name === nome).value.light;
 const ambiente = (grupo, nome) => tokens.ambientes.groups.find((g) => g.id === grupo).tokens.find((t) => t.name === `amb-${nome}`).value;
 
 const PAGINAS = [
-  { slug: 'home', titulo: 'Nota A', sub: 'Um ambiente para cada papel', fundo: sistema('paper'), tinta: sistema('ink'), apoio: sistema('ink-muted') },
   { slug: 'aluno', titulo: 'Aluno', sub: 'Um passo por dia até o ENEM', fundo: ambiente('aluno', 'bg'), tinta: ambiente('aluno', 'ink'), apoio: ambiente('aluno', 'accent') },
   { slug: 'professores', titulo: 'Professor', sub: 'Turmas e alunos em um painel só', fundo: ambiente('professor', 'bg'), tinta: ambiente('professor', 'accent-hover'), apoio: ambiente('professor', 'ink-muted') },
   { slug: 'escola', titulo: 'Escola', sub: 'Boletim e frequência com a sua regra de média', fundo: ambiente('escola', 'navy'), tinta: ambiente('escola', 'on-navy'), apoio: ambiente('escola', 'on-navy-muted') },

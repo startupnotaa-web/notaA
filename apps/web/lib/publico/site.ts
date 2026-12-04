@@ -20,6 +20,10 @@ interface DadosDaPagina {
  */
 export function metadadosDaPagina({ titulo, descricao, caminho, imagem, semIndexacao = false }: DadosDaPagina): Metadata {
   const emProducao = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === 'production' : process.env.NODE_ENV === 'production';
+  const imagemSocial =
+    imagem === 'home'
+      ? { url: '/og/home.png', width: 1661, height: 947, alt: 'Logotipo do Nota A' }
+      : { url: `/og/${imagem}.png`, width: 1200, height: 630, alt: titulo };
   return {
     title: titulo,
     description: descricao,
@@ -32,8 +36,8 @@ export function metadadosDaPagina({ titulo, descricao, caminho, imagem, semIndex
       title: titulo,
       description: descricao,
       url: caminho,
-      images: [{ url: `/og/${imagem}.png`, width: 1200, height: 630, alt: titulo }],
+      images: [imagemSocial],
     },
-    twitter: { card: 'summary_large_image', title: titulo, description: descricao, images: [`/og/${imagem}.png`] },
+    twitter: { card: 'summary_large_image', title: titulo, description: descricao, images: [imagemSocial] },
   };
 }
