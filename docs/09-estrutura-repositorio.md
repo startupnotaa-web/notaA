@@ -22,7 +22,7 @@ Este mapa acompanha o código do Nota A. O [README](../README.md) reúne os coma
 
 ## 2. Fronteiras entre camadas
 
-- `aardvark-frontend/` guarda o clone de referência usado durante o desenvolvimento visual. Não faz parte dos workspaces nem do aplicativo Nota A. É preservado fora do lint e da formatação automática.
+- Os quadros dos livros da abertura ficam em `apps/web/public/images/aardvark-sequence/`. O clone visual de referência permanece no histórico do Git.
 - As heroes atuais de Professor, Escola e Faculdade ficam junto das respectivas rotas em `(ambientes)/`. A cena Three.js compartilhada em `_landing/cenas/` é usada pela página Aluno; os livros da home usam sua própria sequência de imagens e worker.
 
 - A web usa os pacotes compartilhados de UI e contratos. O acesso a dados e a IA passam pela API.

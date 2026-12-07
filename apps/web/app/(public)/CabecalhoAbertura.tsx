@@ -100,6 +100,7 @@ export function CabecalhoAbertura() {
   useEffect(() => {
     let ultimaPosicao = window.scrollY;
     let deslocamentoAcumulado = 0;
+    const telaCompacta = window.matchMedia('(max-width: 1023px)');
 
     function acompanharRolagem() {
       const posicaoAtual = window.scrollY;
@@ -116,7 +117,7 @@ export function CabecalhoAbertura() {
         deslocamentoAcumulado = 0;
       }
 
-      if (menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.querySelector(':focus-visible')) {
+      if ((pathname === '/' && telaCompacta.matches) || menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.querySelector(':focus-visible')) {
         setNavbarRecolhida(false);
         deslocamentoAcumulado = 0;
       } else {
@@ -135,8 +136,12 @@ export function CabecalhoAbertura() {
     }
 
     window.addEventListener('scroll', acompanharRolagem, { passive: true });
-    return () => window.removeEventListener('scroll', acompanharRolagem);
-  }, [menuAberto, ambientesAberto]);
+    telaCompacta.addEventListener('change', acompanharRolagem);
+    return () => {
+      window.removeEventListener('scroll', acompanharRolagem);
+      telaCompacta.removeEventListener('change', acompanharRolagem);
+    };
+  }, [menuAberto, ambientesAberto, pathname]);
 
   const fecharMenus = () => { setMenuAberto(false); setAmbientesAberto(false); };
   const navegarParaSecao = (evento: MouseEvent<HTMLAnchorElement>) => {
@@ -183,6 +188,11 @@ export function CabecalhoAbertura() {
       ))}
     </div>
   );
+  const secoesMobile = SECOES.map(({ href, nome }) => (
+    <a key={href} className={styles.notaMobileLink} href={href} onClick={navegarParaSecao}>
+      {nome}<ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  ));
 
   return (
     <header
@@ -237,10 +247,13 @@ export function CabecalhoAbertura() {
 
         {menuAberto && (
           <nav id="nota-menu-mobile" className={styles.notaMobilePanel} aria-label="Menu principal">
-            {SECOES.map(({ href, nome }) => <a key={href} className={styles.notaMobileLink} href={href} onClick={navegarParaSecao}>{nome}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
-            <div className={styles.notaMobileAmbientes}>
-              {botaoAmbientes('nota-ambientes-mobile')}
-              {listaAmbientes('nota-ambientes-mobile')}
+            <div className={styles.notaMobileLinks}>
+              {pathname !== '/' && secoesMobile}
+              <div className={styles.notaMobileAmbientes}>
+                {botaoAmbientes('nota-ambientes-mobile')}
+                {listaAmbientes('nota-ambientes-mobile')}
+              </div>
+              {pathname === '/' && secoesMobile}
             </div>
             <div className={styles.notaMobileActions}>
               <Link className={styles.notaMobileLogin} href="/login" onClick={fecharMenus}>Entrar</Link>

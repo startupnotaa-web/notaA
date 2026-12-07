@@ -53,12 +53,9 @@ Este modo não foi executado contra um ambiente real ao ser escrito.
 
 ## Páginas públicas (landing)
 
-- `landing.spec.ts`: metadados (título, canonical, Open Graph), CSP com nonce sem nenhuma violação, o three fora do
-  JS que carrega antes do `load`, os fallbacks do 3D (movimento reduzido, sem WebGL, aparelho com 4 núcleos ou menos),
-  pausa da cena fora da viewport, os três formulários de lead (a API é simulada na rota) e o teclado. O WebGL roda por
-  software (SwiftShader), configurado em `playwright.config.ts`.
-- `pnpm --filter @notaa/web verificar:bundle` (depois do build) falha se o `three` entrar no JS inicial de uma rota.
-- `pnpm --filter @notaa/web og` regenera as imagens de compartilhamento em `public/og/` a partir dos tokens.
+- `landing.spec.ts` cobre metadados, CSP com nonce, reaproveitamento dos scripts de animação ao navegar,
+  movimento reduzido, o formulário de contato (com API simulada) e navegação por teclado.
+- As páginas públicas compartilham `public/og/nota-a.jpg`. Os caminhos antigos em PNG redirecionam para essa imagem.
 - O Lighthouse exige LCP de até 2,5 s nas páginas públicas.
 
 Variáveis da landing: `NEXT_PUBLIC_API_URL` (destino do formulário), `NEXT_PUBLIC_SITE_URL` (canonical; padrão

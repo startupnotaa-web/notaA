@@ -66,7 +66,7 @@ export function DesenhoRolagem() {
     const pencil = svg?.querySelector<SVGGElement>('[data-pencil]');
     const safeMask = svg?.querySelector<SVGGElement>('[data-safe-mask]');
     if (!svg || !host || !ink || !pencil || !safeMask) return;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const preference = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)');
     let disposed = false;
     let timer = 0;
     let timeline: Timeline | undefined;
@@ -191,9 +191,19 @@ export function DesenhoRolagem() {
     const observer = new ResizeObserver(schedule);
     observer.observe(host);
     window.addEventListener('resize', schedule, { passive: true });
-    const changePreference = () => { lastSize = ''; rebuild(); };
+    const changePreference = () => {
+      lastSize = '';
+      if (engine) rebuild();
+      else if (!preference.matches) {
+        loadEngine().then((gsap) => {
+          if (disposed || engine) return;
+          engine = gsap;
+          rebuild();
+        }).catch(() => { /* Decoration fails closed; content stays usable. */ });
+      }
+    };
     preference.addEventListener('change', changePreference);
-    loadEngine().then((gsap) => { if (!disposed) { engine = gsap; rebuild(); } }).catch(() => { /* Decoration fails closed; content stays usable. */ });
+    changePreference();
     document.fonts.ready.then(() => { if (!disposed) { lastSize = ''; schedule(); } });
     return () => {
       disposed = true;

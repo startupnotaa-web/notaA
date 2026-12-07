@@ -98,8 +98,8 @@ export function MapaHome() {
         </mask>
         <mask id={`${id}-ondas`} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="320">
           <circle cx="248" cy="151" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} />
-          <circle cx="125" cy="92" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} style={{ animationDelay: '-2.5s' }} />
-          <circle cx="202" cy="218" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} style={{ animationDelay: '-5s' }} />
+          <circle cx="125" cy="92" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} />
+          <circle cx="202" cy="218" r="70" fill={`url(#${id}-onda-gradiente)`} className={styles.signalRipple} />
         </mask>
         <radialGradient id={`${id}-halo`}>
           <stop stopColor="var(--surface)" />

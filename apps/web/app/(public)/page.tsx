@@ -16,6 +16,9 @@ import { ConexoesHome } from './ConexoesHome';
 import { FaqEstavel } from './FaqEstavel';
 import { EfeitosRodape } from './EfeitosRodape';
 import { DesenhoRolagem } from './DesenhoRolagem';
+import { EntradasHome } from './EntradasHome';
+import { PrecarregamentoHome } from './PrecarregamentoHome';
+import { ArteAberturaHome } from './ArteAberturaHome';
 
 // A CSP com nonce exige HTML gerado por requisição.
 export const dynamic = 'force-dynamic';
@@ -84,24 +87,20 @@ function CaixaHome() {
 
 export default function Home() {
   return (
-    <div data-pencil-page data-theme="light" className="relative min-h-screen overflow-x-clip bg-surface font-text text-ink">
+    <div data-pencil-page data-theme="light" className={`${styles.home} relative min-h-screen overflow-x-clip bg-surface font-text text-ink`}>
+      <link rel="preload" as="image" href="/images/aardvark-sequence/frame_000.webp" media="(max-width: 1023px)" fetchPriority="high" />
+      <link rel="preload" as="font" href="/brand/aardvark-champ.woff" type="font/woff" crossOrigin="anonymous" media="(max-width: 1023px)" />
+      <PrecarregamentoHome />
       <RolagemLenis />
       <DesenhoRolagem />
+      <EntradasHome />
       <div className={styles.homeIntro} aria-hidden="true">
-        <svg className={styles.homeIntroRibbon} viewBox="0 0 1000 1000" preserveAspectRatio="none">
-          <path
-            d="M-75 -140C-41 65 22 523 135 542C251 560 229 71 355 77C478 83 410 820 523 900C650 988 638 409 773 425C884 438 866 968 1010 1125"
-            pathLength="1"
-          />
-        </svg>
-        <div className={styles.homeIntroMark}>
-          <NotaASimbolo className="h-auto w-full" />
-        </div>
+        <ArteAberturaHome />
       </div>
       <div>
         <CabecalhoAbertura />
         <main id="conteudo" tabIndex={-1}>
-          <section id="sobre" className={styles.clubHero}>
+          <section id="sobre" className={styles.clubHero} tabIndex={-1}>
             <div className={styles.clubHeroContainer}>
               <div className={styles.clubHeroInner}>
                 <div className={styles.clubHeroContent}>
@@ -121,7 +120,7 @@ export default function Home() {
                       Começar minha jornada <ArrowUpRight size={21} aria-hidden="true" />
                     </Link>
                     <a className={styles.clubHeroSecondary} href="#ambientes">
-                      Explorar primeiro <ArrowDown size={16} aria-hidden="true" />
+                      Explorar ambientes <ArrowDown size={16} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
@@ -165,7 +164,7 @@ export default function Home() {
               <h2 id="manifesto" className={TITULO}>
                 De quem aprende
                 <br />
-                <span className="text-primary">para quem ensina</span>
+                <span data-home-entrada className={`${styles.ribbonEmphasis} text-primary`}>para quem ensina</span>
                 <br />e quem transforma.
               </h2>
               <p className="border-l border-primary pl-5 text-lead text-ink-muted">
@@ -176,7 +175,7 @@ export default function Home() {
 
           <ConexoesHome />
 
-          <section id="ambientes" aria-labelledby="como-titulo" className={styles.guide}>
+          <section id="ambientes" aria-labelledby="como-titulo" className={styles.guide} tabIndex={-1}>
             <div className={LARGURA}>
               <div id="como-funciona" className={styles.guidePanel}>
                 <div className={styles.guideBackdrop} aria-hidden="true">
@@ -211,7 +210,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="base" aria-labelledby="bas" className={styles.impact}>
+          <section id="base" aria-labelledby="bas" className={styles.impact} tabIndex={-1}>
             <svg
               className={styles.wave}
               viewBox="0 0 1440 70"
@@ -242,15 +241,15 @@ export default function Home() {
               <div className={styles.impactStats}>
                 <MapaHome />
                 <dl className={styles.impactFigures}>
-                  <div>
+                  <div data-home-entrada>
                     <dt>Preparação para o ENEM</dt>
                     <dd>Estudar</dd>
                   </div>
-                  <div>
+                  <div data-home-entrada>
                     <dt>Acompanhamento das turmas</dt>
                     <dd>Ensinar</dd>
                   </div>
-                  <div>
+                  <div data-home-entrada>
                     <dt>Gestão acadêmica</dt>
                     <dd>Organizar</dd>
                   </div>
@@ -260,7 +259,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="perguntas" aria-labelledby="perguntas-titulo" className={styles.faqSection}>
+          <section id="perguntas" aria-labelledby="perguntas-titulo" className={styles.faqSection} tabIndex={-1}>
             <svg
               className={`${styles.scrollRibbon} ${styles.faqScrollRibbon}`}
               viewBox="0 0 1440 320"
@@ -347,7 +346,12 @@ export default function Home() {
               Conhecer os ambientes <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-          <section id="contato" aria-labelledby="con" className={styles.footerFeatureContact}>
+          <div className={styles.footerPackageVisual} aria-hidden="true" data-home-entrada>
+            <div className={styles.footerPackagePosition}>
+              <CaixaHome />
+            </div>
+          </div>
+          <section id="contato" aria-labelledby="con" className={styles.footerFeatureContact} tabIndex={-1}>
             <h2 id="con">Conheça o projeto.</h2>
             <p>Explore a proposta do Nota A e os recursos de cada ambiente.</p>
             <FormularioLead
@@ -424,11 +428,6 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-        <div className={styles.footerPackageVisual} aria-hidden="true">
-          <div className={styles.footerPackagePosition}>
-            <CaixaHome />
           </div>
         </div>
       </footer>

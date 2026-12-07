@@ -12,7 +12,6 @@ dist-vercel/
 .turbo/
 coverage/
 tmp/
-aardvark-frontend/
 apps/web/public/vendor/
 apps/web/test-results/
 apps/web/playwright-report/
