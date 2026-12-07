@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Lightbulb, PencilLine, Sparkles, MessagesSquare, RotateCcw, MoveUpRight } from 'lucide-react';
+import { Check, Lightbulb, PencilLine, Sparkles, MessagesSquare, RotateCcw, MoveUpRight } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import styles from './conexoes.module.css';
 
@@ -48,10 +48,22 @@ function carregarMotor() {
 
 export function ConexoesHome() {
   const [ativa, setAtiva] = useState(0);
+  const [permiteArraste, setPermiteArraste] = useState(false);
   const [arrastePronto, setArrastePronto] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const restaurarRef = useRef<() => void>(() => undefined);
   const ideia = IDEIAS[ativa] ?? IDEIAS[0]!;
+
+  useEffect(() => {
+    const ponteiroPreciso = window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)');
+    const atualizar = () => {
+      setPermiteArraste(ponteiroPreciso.matches);
+      if (!ponteiroPreciso.matches) setArrastePronto(false);
+    };
+    atualizar();
+    ponteiroPreciso.addEventListener('change', atualizar);
+    return () => ponteiroPreciso.removeEventListener('change', atualizar);
+  }, []);
 
   useEffect(() => {
     const secao = ref.current;
@@ -102,7 +114,7 @@ export function ConexoesHome() {
     }, { threshold: 0.12 });
     visibilidade.observe(secao);
     atualizarLinhas();
-    void carregarMotor().then(({ motor: gsap, arrastar }) => {
+    if (permiteArraste) void carregarMotor().then(({ motor: gsap, arrastar }) => {
       if (encerrado) return;
       motor = gsap;
       animarEntrada = () => {
@@ -151,21 +163,16 @@ export function ConexoesHome() {
       delete secao.dataset.inView;
       restaurarRef.current = () => undefined;
     };
-  }, []);
+  }, [permiteArraste]);
 
   return (
-    <section id="possibilidades" ref={ref} className={styles.section} aria-labelledby="conexoes-titulo">
+    <section id="possibilidades" ref={ref} className={styles.section} aria-labelledby="conexoes-titulo" tabIndex={-1}>
       <div className={styles.intro}>
         <h2 id="conexoes-titulo">Aprender é fazer <span>conexões.</span></h2>
         <p className={styles.lead}>Uma pergunta encontra uma tentativa. Uma descoberta encontra alguém. E algo novo começa.</p>
-        <div id="conexoes-mensagem" className={styles.message} key={ativa} aria-live="polite">
-          <span className={styles.index}>0{ativa + 1} / {ideia.nome.toLocaleUpperCase('pt-BR')}</span>
-          <h3>{ideia.titulo}</h3>
-          <p>{ideia.texto}</p>
-        </div>
       </div>
       <div className={styles.experiment}>
-        <div data-conexoes-palco className={styles.stage}>
+        <div data-conexoes-palco data-home-entrada className={styles.stage}>
           <svg className={styles.halo} viewBox="0 0 640 590" preserveAspectRatio="none" aria-hidden="true">
             <path d="M72 168C44 81 177 35 267 93S426 133 485 91S638 137 591 239S525 322 572 422S424 567 346 482S225 463 137 488S-8 367 78 305S91 227 72 168Z" />
             <path d="M-14 354C118 442 154 200 271 259S429 462 488 316S595 141 660 219" />
@@ -178,18 +185,28 @@ export function ConexoesHome() {
           {IDEIAS.map(({ nome, curto, Icone }, indice) => (
             <button key={nome} data-conexoes-no type="button" className={styles.node}
               aria-pressed={ativa === indice} aria-label={`Explorar ${nome}`} aria-controls="conexoes-mensagem"
-              onClick={() => setAtiva(indice)} onFocus={() => setAtiva(indice)}>
+              onClick={() => setAtiva(indice)}>
               <span data-conexoes-face className={styles.face}>
                 <Icone size={29} strokeWidth={1.5} aria-hidden="true" />
                 <strong>{nome}</strong><span>{curto}</span>
+                {ativa === indice && <Check className={styles.selectedMark} aria-hidden="true" />}
               </span>
             </button>
           ))}
           <span className={styles.corner} aria-hidden="true"><MoveUpRight size={15} /> EXPLORE. CONECTE. DESCUBRA.</span>
         </div>
-        <div className={styles.controls}>
-          <p>{arrastePronto ? 'Arraste as ideias ou toque para explorar.' : 'Selecione uma ideia para explorar.'}</p>
-          {arrastePronto && <button type="button" onClick={() => restaurarRef.current()}><RotateCcw size={14} aria-hidden="true" /> Reorganizar</button>}
+        {arrastePronto && (
+          <div className={styles.controls}>
+            <p>Arraste as ideias ou selecione uma para explorar.</p>
+            <button type="button" onClick={() => restaurarRef.current()}><RotateCcw size={14} aria-hidden="true" /> Reorganizar</button>
+          </div>
+        )}
+      </div>
+      <div id="conexoes-mensagem" className={styles.message} aria-live="polite" aria-atomic="true">
+        <div key={ativa} className={styles.messageContent}>
+          <span className={styles.index}>{ideia.nome}</span>
+          <h3>{ideia.titulo}</h3>
+          <p>{ideia.texto}</p>
         </div>
       </div>
     </section>

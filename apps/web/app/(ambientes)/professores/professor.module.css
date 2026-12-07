@@ -601,8 +601,13 @@
   flex-direction: column;
   gap: 9px;
   font-size: 12px;
-  transform: rotate(calc((var(--i) - 3) * 3deg));
+  transform: rotate(var(--inclinacao, 0deg));
 }
+.classArt > div > span:nth-child(1) { --inclinacao: -9deg; }
+.classArt > div > span:nth-child(2) { --inclinacao: -6deg; }
+.classArt > div > span:nth-child(3) { --inclinacao: -3deg; }
+.classArt > div > span:nth-child(5) { --inclinacao: 3deg; }
+.classArt > div > span:nth-child(6) { --inclinacao: 6deg; }
 .classArt b {
   display: grid;
   place-items: center;
@@ -677,6 +682,10 @@
   background: linear-gradient(to right, var(--home-navy) var(--bar), var(--line) var(--bar));
   border-radius: 5px;
 }
+.individualArt > div > div:nth-child(1) { --bar: 76%; }
+.individualArt > div > div:nth-child(2) { --bar: 65%; }
+.individualArt > div > div:nth-child(3) { --bar: 58%; }
+.individualArt > div > div:nth-child(4) { --bar: 43%; }
 .individualArt > p {
   font-size: 14px;
   line-height: 1.6;

@@ -18,6 +18,13 @@ const nextConfig = {
   reactStrictMode: true,
   // @notaa/ui e @notaa/contracts — garante transpilação mesmo sem dist/ prévio.
   transpilePackages: ['@notaa/ui', '@notaa/contracts'],
+  async redirects() {
+    return [{
+      source: '/og/:pagina(home|aluno|professores|escola|faculdade).png',
+      destination: '/og/nota-a.jpg',
+      permanent: true,
+    }];
+  },
 };
 
 export default function config(phase) {

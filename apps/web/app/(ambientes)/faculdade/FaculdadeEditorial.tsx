@@ -2,100 +2,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import styles from './faculdade.module.css';
 
-type Context = { revert: () => void };
-type Engine = {
-  registerPlugin: (plugin: object) => void;
-  context: (fn: () => void, root: Element) => Context;
-  from: (target: object, vars: Record<string, unknown>) => unknown;
-  fromTo: (target: object, from: Record<string, unknown>, to: Record<string, unknown>) => unknown;
-  to: (target: object, vars: Record<string, unknown>) => unknown;
-  ticker: {
-    add: (fn: (time: number) => void) => void;
-    remove: (fn: (time: number) => void) => void;
-  };
-};
-type MotionControl = { cancel: () => void };
-type MotionEngine = {
-  animate: (
-    target: Element | Element[],
-    values: Record<string, unknown>,
-    options: Record<string, unknown>,
-  ) => MotionControl;
-  hover: (target: Element[], callback: (el: Element) => () => void) => () => void;
-};
-type Trigger = {
-  create: (vars: Record<string, unknown>) => { kill: () => void };
-  refresh: () => void;
-  update: () => void;
-};
-type SmoothScroll = {
-  destroy: () => void;
-  raf: (time: number) => void;
-  on: (event: string, callback: () => void) => void;
-  off: (event: string, callback: () => void) => void;
-};
-type BrowserAnimation = {
-  gsap?: Engine;
-  ScrollTrigger?: Trigger;
-  Motion?: MotionEngine;
-  Lenis?: new (options: Record<string, unknown>) => SmoothScroll;
-};
-const browser = () => window as unknown as BrowserAnimation;
-const scripts = new Map<string, Promise<void>>();
-function vendor(name: string) {
-  const available = () =>
-    name === 'lenis'
-      ? !!browser().Lenis
-      : name === 'motion'
-        ? !!browser().Motion
-        : name === 'gsap'
-          ? !!browser().gsap
-          : !!browser().ScrollTrigger;
-  if (available()) return Promise.resolve();
-  if (scripts.has(name)) return scripts.get(name)!;
-  const promise = new Promise<void>((resolve, reject) => {
-    const found = document.querySelector<HTMLScriptElement>(`script[src="/vendor/${name}.min.js"]`);
-    const el = found ?? document.createElement('script');
-    el.addEventListener(
-      'load',
-      () => {
-        if (available()) resolve();
-        else {
-          scripts.delete(name);
-          reject(new Error('Animation unavailable'));
-        }
-      },
-      { once: true },
-    );
-    el.addEventListener(
-      'error',
-      () => {
-        scripts.delete(name);
-        el.remove();
-        reject(new Error('Animation unavailable'));
-      },
-      { once: true },
-    );
-    if (!found) {
-      el.src = `/vendor/${name}.min.js`;
-      el.async = true;
-      document.head.appendChild(el);
-    }
-  });
-  scripts.set(name, promise);
-  return promise;
-}
-async function load() {
-  await vendor('gsap');
-  await vendor('ScrollTrigger');
-  const gsap = browser().gsap!;
-  gsap.registerPlugin(browser().ScrollTrigger!);
-  return gsap;
-}
-async function loadMotion() {
-  await vendor('motion');
-  return browser().Motion!;
-}
+import {
+  animacoesDoNavegador,
+  carregarGsap,
+  carregarLenis,
+  carregarMotion,
+  type Context,
+  type Engine,
+  type MotionControl,
+  type SmoothScroll,
+} from '../../../lib/publico/animacoes';
 
 export function FaculdadeEditorial({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -125,7 +41,7 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
       const ticket = ++epoch;
       stop();
       if (reduced.matches) return;
-      load()
+      carregarGsap()
         .then((gsap) => {
           if (disposed || ticket !== epoch || reduced.matches) return;
           gsapEngine = gsap;
@@ -193,16 +109,14 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
               }),
             );
           }, root);
-          browser().ScrollTrigger?.refresh();
+          animacoesDoNavegador().ScrollTrigger?.refresh();
           if (fine.matches)
-            vendor('lenis')
-              .then(() => {
+            carregarLenis()
+              .then((Lenis) => {
                 if (disposed || ticket !== epoch || reduced.matches) return;
-                const Lenis = browser().Lenis;
-                if (!Lenis) return;
                 smooth = new Lenis({ lerp: 0.2, autoRaf: false, anchors: false, syncTouch: false });
                 document.documentElement.style.scrollBehavior = 'auto';
-                smooth.on('scroll', () => browser().ScrollTrigger?.update());
+                smooth.on('scroll', () => animacoesDoNavegador().ScrollTrigger?.update());
                 const instance = smooth;
                 tick = (time) => instance.raf(time * 1000);
                 gsap.ticker.add(tick);
@@ -215,7 +129,7 @@ export function FaculdadeEditorial({ children }: { children: ReactNode }) {
       if (refreshFrame) return;
       refreshFrame = requestAnimationFrame(() => {
         refreshFrame = 0;
-        if (!disposed) browser().ScrollTrigger?.refresh();
+        if (!disposed) animacoesDoNavegador().ScrollTrigger?.refresh();
       });
     });
     resize.observe(root);
@@ -281,7 +195,7 @@ export function PropostaFaculdade() {
     let animation: MotionControl | undefined;
     const stop = () => animation?.cancel();
     reduced.addEventListener('change', stop);
-    loadMotion()
+    carregarMotion()
       .then((motion) => {
         if (alive && !reduced.matches)
           animation = motion.animate(

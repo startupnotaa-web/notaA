@@ -1,6 +1,5 @@
 import { HeroProfessor } from './HeroProfessor';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { ArrowUpRight, ArrowDown, ArrowRight, Plus, Check } from 'lucide-react';
 import { NotaASimbolo } from '@notaa/ui';
 import { CabecalhoAbertura } from '../../(public)/CabecalhoAbertura';
@@ -79,8 +78,8 @@ export default function Professores() {
                 </div>
                 <div className={styles.classArt} data-prof-parallax aria-hidden="true">
                   <div>
-                    {['Ana', 'Bruno', 'Clara', 'Davi', 'Eva', 'Felipe'].map((name, i) => (
-                      <span key={name} style={{ '--i': i } as CSSProperties}>
+                    {['Ana', 'Bruno', 'Clara', 'Davi', 'Eva', 'Felipe'].map((name) => (
+                      <span key={name}>
                         <b>{name.slice(0, 1)}</b>
                         {name}
                       </span>
@@ -110,10 +109,10 @@ export default function Professores() {
                 <div className={styles.individualArt} data-prof-parallax aria-hidden="true">
                   <strong>Bruno.</strong>
                   <div>
-                    {['Linguagens', 'Humanas', 'Natureza', 'Matemática'].map((name, i) => (
+                    {['Linguagens', 'Humanas', 'Natureza', 'Matemática'].map((name) => (
                       <div key={name}>
                         <span>{name}</span>
-                        <i style={{ '--bar': `${[76, 65, 58, 43][i]}%` } as CSSProperties} />
+                        <i />
                       </div>
                     ))}
                   </div>

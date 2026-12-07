@@ -1,21 +1,24 @@
 .section {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas: "intro experiment" "message experiment";
   align-items: center;
-  gap: clamp(24px, 5vw, 88px);
+  gap: 28px clamp(24px, 5vw, 88px);
   max-width: 1440px;
   margin: 0 auto;
   padding: 52px clamp(20px, 4vw, 64px) 64px;
   color: var(--home-navy);
 }
+.intro { grid-area: intro; align-self: end; }
 .intro h2 { max-width: 12ch; margin: 0; font-family: 'NotaAardvarkChamp', var(--font-display); font-size: clamp(42px, 4.8vw, 72px); font-weight: 700; line-height: 0.96; letter-spacing: -0.025em; }
 .intro h2 > span { color: var(--primary); }
 .lead { max-width: 35ch; margin: 22px 0 0; color: var(--ink-muted); font-size: 16px; line-height: 1.7; }
-.message { min-height: 200px; margin-top: 30px; border-left: 3px solid var(--home-purple); padding: 2px 0 0 20px; animation: reveal 350ms ease both; }
-.index { color: var(--primary); font-size: 10px; font-weight: 700; letter-spacing: 0.13em; }
+.message { grid-area: message; align-self: start; min-height: 152px; border-left: 3px solid var(--home-purple); padding: 2px 0 0 20px; }
+.index { color: var(--primary); font-size: 12px; font-weight: 700; }
 .message h3 { max-width: 27ch; margin: 12px 0 8px; font-size: 21px; letter-spacing: -0.035em; line-height: 1.3; }
 .message p { max-width: 40ch; margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
-.experiment { min-width: 0; }
+.experiment { grid-area: experiment; min-width: 0; }
 .stage { position: relative; isolation: isolate; height: clamp(470px, 43vw, 590px); }
 .halo { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .halo path:first-child { fill: color-mix(in srgb, var(--home-lavender) 36%, white); }
@@ -34,16 +37,20 @@
 .face { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 2px solid transparent; border-radius: 50%; background: var(--orb); box-shadow: 5px 7px 0 color-mix(in srgb, var(--home-navy) 13%, transparent); transition: box-shadow 300ms ease, border-color 300ms ease; }
 .face strong { font-family: 'NotaAardvarkChamp', var(--font-display); font-size: clamp(14px, 1.35vw, 20px); font-weight: 700; letter-spacing: -0.015em; }
 .face > span { font-size: 11px; opacity: 0.85; }
+.selectedMark { display: none; }
 .node[aria-pressed='true'] .face { border-color: var(--home-navy); box-shadow: 7px 9px 0 color-mix(in srgb, var(--home-navy) 20%, transparent); }
 .node:focus-visible { outline: 3px solid var(--primary); outline-offset: 7px; }
 .corner { position: absolute; top: 0; left: 3%; display: flex; align-items: center; gap: 6px; font-size: 8px; letter-spacing: 0.13em; color: var(--ink-muted); pointer-events: none; }
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid color-mix(in srgb, var(--home-navy) 12%, transparent); padding-top: 14px; }
 .controls p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-muted); }
-.controls button { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border: 1px solid var(--home-lavender); border-radius: 999px; background: white; color: var(--primary); font: inherit; font-size: 11px; cursor: pointer; }
+.controls button { display: inline-flex; min-height: 44px; gap: 6px; align-items: center; padding: 8px 12px; border: 1px solid var(--home-lavender); border-radius: 999px; background: white; color: var(--primary); font: inherit; font-size: 11px; cursor: pointer; }
 .controls button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 960px) {
-  .section { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-block: 40px 64px; }
+  .section {
+    grid-template: "intro" auto "experiment" auto "message" auto / minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 40px 56px;
+  }
   .intro { max-width: 640px; }
   .intro h2 { max-width: 17ch; }
   .lead { max-width: 48ch; }
@@ -52,23 +59,6 @@
   .stage { height: 470px; }
   .node { width: 126px; height: 126px; }
 }
-@media (max-width: 480px) {
-  .stage { height: 400px; }
-  .node { width: 106px; height: 106px; }
-  .node:nth-of-type(2) { left: 64%; }
-  .node:nth-of-type(3) { left: 64%; top: 67%; }
-  .center { width: 96px; height: 96px; }
-  .face { gap: 5px; }
-  .face svg { width: 24px; height: 24px; }
-  .face strong { font-size: 14px; }
-  .face > span { font-size: 9px; }
-  .controls { align-items: flex-start; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .message { animation: none; }
-  .face, .connections path { transition: none; }
-}
-
 .face { animation: float 5.5s ease-in-out infinite; animation-play-state: paused; }
 .node:nth-of-type(2) .face { animation-duration: 6.2s; animation-delay: -2s; }
 .node:nth-of-type(3) .face { animation-duration: 5.8s; animation-delay: -3.5s; }
@@ -90,8 +80,57 @@
 .center[data-idea='2'] { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--home-blue-tint) 90%, var(--primary))); }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .messageContent { animation: resposta-entra 320ms ease-out; }
+  .selectedMark { animation: selecao-entra 300ms cubic-bezier(0.2, 0.8, 0.3, 1.25); }
+}
+
+@keyframes resposta-entra {
+  from { opacity: 0.55; translate: 0 7px; }
+  to { opacity: 1; translate: 0; }
+}
+
+@keyframes selecao-entra {
+  from { opacity: 0; scale: 0.4; }
+  to { opacity: 1; scale: 1; }
+}
+@media (max-width: 640px), (max-width: 960px) and (pointer: coarse) {
+  .intro h2 { font-size: clamp(2.2rem, 8vw, 3.25rem); line-height: 1.02; }
+  .lead { margin-top: 12px; }
+  .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; height: auto; }
+  .halo, .connections, .center, .corner { display: none; }
+  .stage .node { position: relative; inset: auto; width: 100%; height: auto; min-height: 62px; border-radius: 14px; }
+  .stage .face { flex-direction: row; gap: 8px; padding: 8px; border-radius: inherit; animation: none; box-shadow: none; }
+  .face svg { flex: none; width: 19px; height: 19px; }
+  .face strong { font-size: clamp(0.9rem, 4vw, 1.1rem); }
+  .face > span { display: none; }
+  .stage .node:is(:hover, :focus-visible, [aria-pressed='true']) .face { scale: none; box-shadow: none; }
+  .stage .node[aria-pressed='true'] { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .stage .node:focus-visible { outline: 3px solid var(--home-navy); outline-offset: 2px; }
+  .face .selectedMark { position: absolute; top: 5px; right: 7px; display: block; width: 15px; height: 15px; }
+  .message {
+    min-height: 0;
+    border-radius: 0 14px 14px 0;
+    padding: 14px;
+    background: color-mix(in srgb, var(--home-lavender) 26%, var(--surface));
+  }
+  .message h3 { margin-top: 5px; font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 640px), (max-width: 960px) and (pointer: coarse) {
+    .stage[data-home-entrou] .node:not(:focus-visible):not(:active) {
+      animation: resposta-entra 440ms calc(var(--idea-order, 0) * 55ms) both;
+    }
+    .node:nth-of-type(2) { --idea-order: 1; }
+    .node:nth-of-type(3) { --idea-order: 2; }
+    .node:nth-of-type(4) { --idea-order: 3; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section .face { animation: none; }
   .connections .flow { display: none; animation: none; }
-  .node .face, .center { transition: none; }
+  .node .face, .center, .connections path { transition: none; }
 }

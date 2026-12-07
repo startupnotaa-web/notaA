@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import styles from './home.module.css';
 
 export function CartoesHome({ children }: { children: ReactNode[] }) {
   const lista = useRef<HTMLUListElement>(null);
-  const [entrou, setEntrou] = useState(false);
   const [ponteiro, setPonteiro] = useState<number | null>(null);
   const [foco, setFoco] = useState<number | null>(null);
   const ativo = foco ?? ponteiro;
@@ -13,24 +12,29 @@ export function CartoesHome({ children }: { children: ReactNode[] }) {
   useEffect(() => {
     const elemento = lista.current;
     if (!elemento || !('IntersectionObserver' in window)) return;
-
     const observador = new IntersectionObserver(
-      ([entrada]) => {
-        if (!entrada?.isIntersecting) return;
-        setEntrou(true);
-        observador.disconnect();
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (!entrada.isIntersecting) continue;
+          entrada.target.setAttribute('data-entered', 'true');
+          observador.unobserve(entrada.target);
+        }
       },
-      { rootMargin: '0px 0px -15% 0px' },
+      { threshold: 0.15 },
     );
-    observador.observe(elemento);
-    return () => observador.disconnect();
+    const cartoes = [...elemento.children];
+    cartoes.forEach((cartao) => observador.observe(cartao));
+    return () => {
+      observador.disconnect();
+      cartoes.forEach((cartao) => cartao.removeAttribute('data-entered'));
+    };
   }, []);
 
   return (
     <ul
       ref={lista}
       className={styles.guideCards}
-      data-entered={entrou}
+      data-active-index={ativo ?? undefined}
       onPointerMove={(event) => {
         if (event.pointerType !== 'mouse' || !window.matchMedia('(min-width: 961px)').matches)
           return;
@@ -40,26 +44,18 @@ export function CartoesHome({ children }: { children: ReactNode[] }) {
       }}
       onPointerLeave={() => setPonteiro(null)}
     >
-      {children.map((cartao, index) => {
-        const distancia = ativo === null ? 0 : index - ativo;
-        const estilo = {
-          '--card-index': index,
-          '--card-shift': distancia ? `${19 / distancia}%` : '0%',
-        } as CSSProperties;
-        return (
-          <li
-            key={index}
-            data-active={index === ativo}
-            style={estilo}
-            onFocus={(event) => {
-              if (event.target.matches(':focus-visible')) setFoco(index);
-            }}
-            onBlur={() => setFoco(null)}
-          >
-            {cartao}
-          </li>
-        );
-      })}
+      {children.map((cartao, index) => (
+        <li
+          key={index}
+          data-active={index === ativo}
+          onFocus={(event) => {
+            if (event.target.matches(':focus-visible')) setFoco(index);
+          }}
+          onBlur={() => setFoco(null)}
+        >
+          {cartao}
+        </li>
+      ))}
     </ul>
   );
 }
