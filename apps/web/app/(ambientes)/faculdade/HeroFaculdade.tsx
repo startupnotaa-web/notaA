@@ -55,7 +55,7 @@ export function HeroFaculdade() {
               Conhecer a proposta <ArrowUpRight size={19} />
             </a>
             <a href="#ideia" className={styles.secondary}>
-              Ler a ideia por trás do projeto <ArrowDown size={16} />
+              Entender o projeto <ArrowDown size={16} />
             </a>
           </div>
         </div>

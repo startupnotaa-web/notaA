@@ -27,6 +27,7 @@ export function HeroProfessor() {
   const [foco, setFoco] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   const [interacted, setInteracted] = useState(false);
+  const [controlesVisiveis, setControlesVisiveis] = useState(false);
   const ativo = foco ?? etapa;
   const rowY = [292, 350, 408][ativo] ?? 292;
   const observe = (index: number) => {
@@ -85,6 +86,10 @@ export function HeroProfessor() {
     const visual = visualRef.current;
     if (!visual) return;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const controles = matchMedia('(max-width: 700px), (max-width: 1023px) and (pointer: coarse)');
+    const atualizarControles = () => setControlesVisiveis(controles.matches);
+    atualizarControles();
+    controles.addEventListener('change', atualizarControles);
     let timer: ReturnType<typeof setTimeout> | undefined;
     let visible = false;
     let introduced = false;
@@ -128,6 +133,7 @@ export function HeroProfessor() {
       cancelAnimationFrame(pointerFrame.current);
       observer.disconnect();
       reduced.removeEventListener('change', start);
+      controles.removeEventListener('change', atualizarControles);
     };
   }, []);
   return (
@@ -169,7 +175,7 @@ export function HeroProfessor() {
               Começar a ensinar <ArrowUpRight size={20} />
             </a>
             <a href="#painel" className={styles.secondary}>
-              Explorar primeiro <ArrowDown size={16} />
+              Ver o painel <ArrowDown size={16} />
             </a>
           </div>
         </div>
@@ -192,6 +198,7 @@ export function HeroProfessor() {
             viewBox="0 0 580 620"
             role="group"
             aria-labelledby="atividade-professor-titulo"
+            aria-hidden={controlesVisiveis || undefined}
             onPointerMove={proximity}
             onPointerLeave={leave}
           >
@@ -273,7 +280,7 @@ export function HeroProfessor() {
                   data-response-row
                   data-prof-sheet-line
                   role="button"
-                  tabIndex={0}
+                  tabIndex={controlesVisiveis ? undefined : 0}
                   aria-label={`Observar resposta ${i + 1}`}
                   aria-pressed={ativo === i}
                   onFocus={() => observe(i)}
@@ -422,6 +429,14 @@ export function HeroProfessor() {
             <span>Passe pelas respostas</span>
             <span>Toque nas respostas</span>
           </span>
+          <div className={styles.touchResponses} role="group" aria-label="Respostas da atividade">
+            {COMENTARIOS.map((_, indice) => (
+              <button type="button" key={indice} aria-pressed={ativo === indice} onClick={() => selectResponse(indice)}>
+                Resposta {indice + 1}
+              </button>
+            ))}
+            <p aria-live="polite">{COMENTARIOS[ativo]!.join(' ')}</p>
+          </div>
         </div>
       </div>
       <div className={styles.bottom}>

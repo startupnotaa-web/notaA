@@ -616,14 +616,16 @@
     gap: 6px;
   }
   .tabs button {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
     text-align: center;
     padding: 15px 10px;
     font-size: 12px;
   }
   .tabContent {
-    min-height: 480px;
-    padding: 25px;
+    min-height: 0;
+    padding: clamp(18px, 6vw, 25px);
   }
   .tabText h3 {
     font-size: 30px;

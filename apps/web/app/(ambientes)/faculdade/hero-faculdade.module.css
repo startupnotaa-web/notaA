@@ -176,6 +176,15 @@
   position: relative;
   min-width: 0;
 }
+.bookControls { display: none; }
+.bookStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .handwritten {
   text-align: right;
   margin: 0 11% -12px 0;
@@ -466,7 +475,7 @@
 }
 @media (max-width: 700px) {
   .hero {
-    padding: 130px 6% 20px;
+    padding: 94px 6% 20px;
     background: linear-gradient(
       165deg,
       color-mix(in srgb, var(--enem-pink) 52%, var(--surface)),
@@ -475,10 +484,12 @@
   }
   .composition {
     grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    min-height: 0;
+    gap: 12px;
   }
   .hero h1 {
-    font-size: clamp(42px, 16vw, 104px);
+    font-size: clamp(2.65rem, 13.75vw, 5.4rem);
+    margin-block: 14px 18px;
   }
   .mask:nth-child(2) {
     padding-left: 0.35em;
@@ -486,7 +497,10 @@
   .description {
     font-size: 15px;
     max-width: 420px;
+    margin-top: 12px !important;
   }
+  .actions { gap: 6px 14px; margin-top: 16px; }
+  .actions a { min-height: 44px; }
   .heroBottom {
     margin-top: 32px;
     font-size: 9px;
@@ -495,7 +509,7 @@
   .visual {
     width: 100%;
     max-width: 500px;
-    margin: 10px auto 0;
+    margin: 0 auto;
   }
   .bookStage {
     width: 114%;
@@ -511,6 +525,73 @@
   .bridge {
     opacity: 0.2;
   }
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .bookControls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    max-width: 25rem;
+    margin-inline: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .bookControls button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-inline: 5px;
+    border: 1px solid var(--home-navy);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--home-navy);
+    font: inherit;
+  }
+  .bookControls button[aria-disabled='true'] { opacity: 0.58; }
+  .bookControls button svg { flex: none; }
+  .bookStatus {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin: 8px auto 0 !important;
+    max-width: 34ch;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 84px 4% 24px; }
+  .composition {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: 0;
+    gap: 14px;
+    align-items: start;
+  }
+  .hero h1 { font-size: clamp(1.75rem, 5.55vw, 3.5rem); margin-block: 8px 12px; }
+  .mask:nth-child(-n + 2) { display: inline-block; padding-inline-start: 0; }
+  .mask:first-child { margin-inline-end: 0.18em; }
+  .description { font-size: 14px; line-height: 1.35; margin-top: 8px !important; }
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    justify-items: start;
+    gap: 6px 8px;
+    margin-top: 10px;
+  }
+  .button, .secondary { min-width: 0; max-width: 100%; min-height: 44px; padding-block: 8px; line-height: 1.2; }
+  .button { gap: 7px; padding-inline: 10px; }
+  .secondary { gap: 6px; font-size: 12px; }
+  .actions svg { width: 16px; flex: none; }
+  .visual { margin: 0; }
+  .bookStage { width: 100%; margin-inline: 0; }
+  .handwritten, .heroBottom { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .button {
