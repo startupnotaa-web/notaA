@@ -16,7 +16,7 @@ const withSerwist = withSerwistInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // @notaa/ui e @notaa/contracts — garante transpilação mesmo sem dist/ prévio.
+  // A web transpila o código-fonte da UI e dos contratos no mesmo build.
   transpilePackages: ['@notaa/ui', '@notaa/contracts'],
   async redirects() {
     return [{
