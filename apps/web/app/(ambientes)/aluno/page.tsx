@@ -365,7 +365,7 @@ export default function Aluno() {
           </nav>
         </div>
         <div className={styles.footerBottom}>
-          <p>© {new Date().getFullYear()} Nota A · Feito pela SH1FT</p>
+          <p>© {new Date().getFullYear()} Nota A · Design por SH1FT</p>
           <nav aria-label="Informações legais">
             <Link href="/privacidade">Privacidade</Link>
             <Link href="/termos">Termos de uso</Link>
