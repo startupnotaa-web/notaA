@@ -1,0 +1,9 @@
+.paginas main :is(section[id], [role='tab'][id]) {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 1023px) {
+  .paginas main :is(section[id], [role='tab'][id]) {
+    scroll-margin-top: 5.25rem;
+  }
+}

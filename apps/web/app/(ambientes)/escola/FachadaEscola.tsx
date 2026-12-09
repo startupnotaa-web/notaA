@@ -274,7 +274,9 @@ export function FachadaEscola() {
             }}
             onFocus={() => explorar(index)}
             onClick={() => explorar(index)}
-          />
+          >
+            <span>{espaco.nome}</span>
+          </button>
         ))}
       </div>
       <div className={styles.caption} id="escola-sala-legenda" aria-live="polite">

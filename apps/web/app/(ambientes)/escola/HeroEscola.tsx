@@ -84,14 +84,6 @@ export function HeroEscola() {
         <path d="M-75 504C116 334 287 462 178 634S226 855 434 815" />
       </svg>
       <div className={styles.composition}>
-        <div className={styles.art} data-school-graphic>
-          <span className={styles.handwritten}>
-            Cada detalhe no seu lugar.
-            <br />
-            Cada pessoa, mais perto.
-          </span>
-          <CenaEscola />
-        </div>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span /> NOTA A / ESCOLA
@@ -120,9 +112,17 @@ export function HeroEscola() {
               Conhecer o ambiente <ArrowUpRight size={19} />
             </a>
             <a href="#regra" className={styles.secondary}>
-              Explorar primeiro <ArrowDown size={16} />
+              Testar a média <ArrowDown size={16} />
             </a>
           </div>
+        </div>
+        <div className={styles.art} data-school-graphic>
+          <span className={styles.handwritten}>
+            Cada detalhe no seu lugar.
+            <br />
+            Cada pessoa, mais perto.
+          </span>
+          <CenaEscola />
         </div>
       </div>
     </section>

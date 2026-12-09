@@ -142,6 +142,14 @@ export function LaboratorioAluno() {
   const [steps, setSteps] = useState<boolean[]>([false, false, false]);
   const tabsRef = useRef<HTMLDivElement>(null);
   const answersRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const abrirQuestao = () => {
+      if (window.location.hash === '#aluno-tab-0') setTab(0);
+    };
+    abrirQuestao();
+    window.addEventListener('hashchange', abrirQuestao);
+    return () => window.removeEventListener('hashchange', abrirQuestao);
+  }, []);
   const answerKeyboard = (event: KeyboardEvent, index: number) => {
     if (checked || event.altKey || event.ctrlKey || event.metaKey) return;
     const direction = ['ArrowRight', 'ArrowDown'].includes(event.key)

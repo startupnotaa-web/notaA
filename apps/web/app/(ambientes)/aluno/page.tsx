@@ -76,9 +76,9 @@ export default function Aluno() {
                 <span /> PARA QUEM ESTÁ SÓ COMEÇANDO. E CONTINUANDO.
               </p>
               <h1 id="aluno-titulo" data-hero-title>
-                O próximo
+                <span>O próximo</span>
                 <br />
-                capítulo
+                <span>capítulo</span>
                 <br />
                 <em>é seu.</em>
               </h1>

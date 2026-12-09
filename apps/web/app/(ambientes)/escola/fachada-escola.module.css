@@ -213,6 +213,7 @@
   cursor: pointer;
   min-height: 44px;
 }
+.hotspot > span { display: none; }
 .hotspot[data-room='0'] {
   left: 17.8%;
   top: 39.6%;
@@ -323,20 +324,62 @@
     stroke-dashoffset: 0;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-width: 1023px) and (pointer: coarse) {
   .scene {
-    width: 104%;
-    margin-left: -2%;
+    width: 100%;
+    aspect-ratio: auto;
+    margin: 0;
   }
+  .sceneInner, .campus, .hotspots, .caption { position: static; }
+  .drawing {
+    height: auto;
+    aspect-ratio: 600 / 550;
+    margin-block-start: -12%;
+    margin-block-end: -4%;
+  }
+  .hotspots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hotspots .hotspot[data-room] {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    clip-path: none;
+    padding: 5px;
+    border: 1px solid var(--home-lavender-end);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--home-navy);
+    font: 700 0.75rem/1.2 var(--font-text);
+  }
+  .hotspots .hotspot[data-room][aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .hotspots .hotspot[data-room]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .hotspot > span { display: inline; }
   .caption {
-    top: 90%;
+    width: auto;
+    margin-top: 12px;
   }
-  .caption p {
-    max-width: 290px;
-  }
-  .hint {
-    font-size: 8px;
-  }
+  .captionTitle { font-size: 0.88rem; }
+  .caption p { font-size: 0.875rem; }
+  .hint { display: none; }
+}
+
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .drawing { max-height: 155px; margin-block-start: -14px; }
+}
+
+@media (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  .hotspots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hotspots .hotspot:last-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .campus * {

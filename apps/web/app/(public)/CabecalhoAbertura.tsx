@@ -117,7 +117,7 @@ export function CabecalhoAbertura() {
         deslocamentoAcumulado = 0;
       }
 
-      if ((pathname === '/' && telaCompacta.matches) || menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.querySelector(':focus-visible')) {
+      if (telaCompacta.matches || menuAberto || ambientesAberto || posicaoAtual < 96 || headerRef.current?.querySelector(':focus-visible')) {
         setNavbarRecolhida(false);
         deslocamentoAcumulado = 0;
       } else {
@@ -141,7 +141,7 @@ export function CabecalhoAbertura() {
       window.removeEventListener('scroll', acompanharRolagem);
       telaCompacta.removeEventListener('change', acompanharRolagem);
     };
-  }, [menuAberto, ambientesAberto, pathname]);
+  }, [menuAberto, ambientesAberto]);
 
   const fecharMenus = () => { setMenuAberto(false); setAmbientesAberto(false); };
   const navegarParaSecao = (evento: MouseEvent<HTMLAnchorElement>) => {
@@ -189,7 +189,7 @@ export function CabecalhoAbertura() {
     </div>
   );
   const secoesMobile = SECOES.map(({ href, nome }) => (
-    <a key={href} className={styles.notaMobileLink} href={href} onClick={navegarParaSecao}>
+    <a key={href} className={styles.notaMobileLink} href={pathname === '/' ? href : `/${href}`} onClick={navegarParaSecao}>
       {nome}<ArrowUpRight size={16} aria-hidden="true" />
     </a>
   ));

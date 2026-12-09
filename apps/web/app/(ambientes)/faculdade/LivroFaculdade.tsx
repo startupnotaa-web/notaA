@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Book } from '@openpageflip/core';
 import '@openpageflip/core/styles.css';
 import { AcabamentoCaderno, ArtePagina } from './ArteCadernoFaculdade';
@@ -38,7 +39,7 @@ export function LivroFaculdade() {
           autoSize: false,
           cover: false,
           startPage: currentPage.current * 2,
-          flipDuration: 900,
+          flipDuration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 900,
           shadows: false,
           click: 'anywhere',
           drag: false,
@@ -202,7 +203,16 @@ export function LivroFaculdade() {
       <p id={`${papelId}-instrucoes`} className="sr-only">
         Use as setas esquerda e direita para folhear.
       </p>
-      <p aria-live="polite" aria-atomic="true" className="sr-only">
+      <div className={styles.bookControls}>
+        <button type="button" aria-disabled={busy || page === 0} onClick={() => move(-1)}>
+          <ArrowLeft size={17} aria-hidden="true" /> Anterior
+        </button>
+        <span aria-hidden="true">{page + 1} de {IDEIAS.length}</span>
+        <button type="button" aria-disabled={busy || atEnd} onClick={() => move(1)}>
+          Próxima <ArrowRight size={17} aria-hidden="true" />
+        </button>
+      </div>
+      <p aria-live="polite" aria-atomic="true" className={styles.bookStatus}>
         {page + 1} de {IDEIAS.length}. E se {ideia.linhas.join(' ')}
       </p>
     </div>
